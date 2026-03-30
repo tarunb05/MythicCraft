@@ -1,0 +1,5 @@
+RewardsInfo:
+  ==: net.playavalon.mythicdungeons.dungeons.rewards.PlayerLootData
+  Player: VIP_op
+  UUID: 41ce176f-5b36-3e5d-af09-ec930c0623ad
+  Loot: []

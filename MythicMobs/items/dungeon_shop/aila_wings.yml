@@ -1,0 +1,47 @@
+aila_wings:
+  Id: GHAST_TEAR
+  EquipSlot: HEAD
+  Model: 1
+  Equippable:
+    Slot: HEAD
+    Dispensable: true
+    Swappable: true
+    DamageOnHurt: false
+    EquipSound: "item.armor.equip_iron"
+    EntityTypes: 
+      - "PLAYER"
+  Attributes:
+    Head:
+      AttackSpeed: -0.7
+      Armor: 30
+      ArmorToughness: 10
+      Damage: 50
+      Health: 80
+      MovementSpeed: 0.3 MULTIPLY
+  Options:
+    PreventStacking: true
+  Display: "&dAioul"
+  Lore:
+    - '&7Persecuted, but not forsaken;'
+    - '&7Struck down, but not destroyed.'
+  Skills:
+    - skill{s=wavedash_start} ~onCrouch
+    - effect:particles{particle=CRIMSON_SPORE;amount=200;hS=7;vS=1;speed=5} @self ~onTimer:20
+    - potion{type=REGENERATION;duration=40;level=3;p=false;i=false} @self ~onTimer:20
+    - potion{type=SATURATION;duration=40;level=99;p=false;i=false} @self ~onTimer:20
+    - potion{type=ABSORPTION;duration=40;level=4;p=false;i=false} @self ~onTimer:20
+    #- potion{type=DARKNESS;duration=32;level=0;p=false;i=false} @self ~onTimer:20
+
+aila_stick:
+  Id: BOOK
+  Options:
+    PreventStacking: true
+    ItemModel: item/minecraft:LEATHER
+  Display: "&dAioul Skills"
+  Lore:
+    - '&7Persecuted, but not forsaken;'
+    - '&7Struck down, but not destroyed.'
+  Skills:
+    - skill{s=AILA_DASH} ~onUse
+    - skill{s=AILA_RANGE} ~onSwing
+    - skill{s=AILA_SPECIAL} ~onUse

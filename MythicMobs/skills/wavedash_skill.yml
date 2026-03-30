@@ -1,0 +1,19 @@
+wavedash_skill1:
+  Cooldown: 0.5
+  Conditions:
+  - equipslot{slot=HAND} true
+  - OnGround true
+  Skills:
+  - summon{type=wavedash_mob;amount=1;radius=0} @SelfLocation{y=0.1}
+  - potion{type=WEAKNESS;duration=200;level=254;p=false;i=false} @self
+  #- sethealth{a=4} @self
+  #- potion{type=INSTANT_DAMAGE;duration=2;level=0;p=false;i=false} @self
+  - effect:particles{particle=CLOUD;amount=10;hS=0.3;vS=0.5;speed=0;repeat=2;repeatinterval=1} @self
+  - sound{s=entity.bat.takeoff;v=1;soundcategory=PLAYERS} @self
+
+wavedash_skill2:
+  Skills:
+  - delay 1
+  - throw{velocity=8;velocityY=-20} @parent
+  - delay 1
+  - suicide

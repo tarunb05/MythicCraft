@@ -1,0 +1,27 @@
+gs_shrinkscale:
+  TargetConditions:
+  - isPlayer false
+  Conditions:
+  - equipslot{slot=HAND} true
+  - itemrecharging false
+  - crouching false
+  Skills:
+  - sound{s=block.anvil.land;p=2} @self
+  - raytrace{md=4;entitySkill=[- attribute{attribute=GENERIC_SCALE;a=0.5}]} @MIR{r=0.01}
+  - delay 1
+  - attribute{attribute=GENERIC_SCALE;a=1} @PIR{r=6}
+  
+gs_largescale:
+  TargetConditions:
+  - isPlayer false
+  Conditions:
+  - equipslot{slot=HAND} true
+  - itemrecharging false
+  - crouching false
+  Skills:
+  - sound{s=block.anvil.land;p=0} @self
+  - raytrace{md=4;entitySkill=[- attribute{attribute=GENERIC_SCALE;a=1.5}]} @MIR{r=0.01}
+  - delay 1
+  - attribute{attribute=GENERIC_SCALE;a=1} @PIR{r=6}
+  
+

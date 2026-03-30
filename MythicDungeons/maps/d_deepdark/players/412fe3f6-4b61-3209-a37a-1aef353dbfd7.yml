@@ -1,0 +1,15 @@
+RewardsInfo:
+  ==: net.playavalon.mythicdungeons.dungeons.rewards.PlayerLootData
+  Player: acalmaind
+  UUID: 412fe3f6-4b61-3209-a37a-1aef353dbfd7
+  Loot:
+  - ==: net.playavalon.mythicdungeons.dungeons.rewards.LootCooldown
+    LootedTime: 1736497710696
+    LootLocation:
+      ==: org.bukkit.Location
+      x: 38.0
+      y: 21.0
+      z: -16.0
+      pitch: 0.0
+      yaw: 0.0
+    ResetTime: 1736497710696

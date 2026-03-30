@@ -1,0 +1,35 @@
+RewardsInfo:
+  ==: net.playavalon.mythicdungeons.dungeons.rewards.PlayerLootData
+  Player: Reque_
+  UUID: cf017d73-bdb8-36c2-8b6e-29ff54138af9
+  Loot:
+  - ==: net.playavalon.mythicdungeons.dungeons.rewards.LootCooldown
+    LootedTime: 1732951915740
+    LootLocation:
+      ==: org.bukkit.Location
+      x: 38.0
+      y: 21.0
+      z: -16.0
+      pitch: 0.0
+      yaw: 0.0
+    ResetTime: 1732951915740
+  - ==: net.playavalon.mythicdungeons.dungeons.rewards.LootCooldown
+    LootedTime: 1732951979772
+    LootLocation:
+      ==: org.bukkit.Location
+      x: 80.0
+      y: 3.0
+      z: -4.0
+      pitch: 0.0
+      yaw: 0.0
+    ResetTime: 1732951979772
+  - ==: net.playavalon.mythicdungeons.dungeons.rewards.LootCooldown
+    LootedTime: 1732952260856
+    LootLocation:
+      ==: org.bukkit.Location
+      x: 35.0
+      y: 4.0
+      z: -13.0
+      pitch: 0.0
+      yaw: 0.0
+    ResetTime: 1732952260856

@@ -1,0 +1,251 @@
+Version: 1
+Functions:
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionTeleport
+  targetType: &id001
+    ==: net.playavalon.mythicdungeons.api.parents.FunctionTargetType
+    value: PLAYER
+  location:
+    ==: org.bukkit.Location
+    x: 41.0
+    y: 114.0
+    z: -7.0
+    pitch: 0.0
+    yaw: 0.0
+  teleportTarget: &id002
+    ==: org.bukkit.Location
+    x: -31.729493103906947
+    y: 113.0
+    z: 1.0268374418126267
+    pitch: -9.2999525
+    yaw: -90.599365
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerDistance
+    forEachPlayer: false
+    limitToRoom: false
+    count: 1
+    allowRetrigger: true
+    radius: 2.0
+    conditions: []
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionTeleport
+  targetType: *id001
+  location:
+    ==: org.bukkit.Location
+    x: 41.0
+    y: 114.0
+    z: -2.0
+    pitch: 0.0
+    yaw: 0.0
+  teleportTarget: *id002
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerDistance
+    forEachPlayer: false
+    limitToRoom: false
+    count: 1
+    allowRetrigger: true
+    radius: 2.0
+    conditions: []
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionTeleport
+  targetType: *id001
+  location:
+    ==: org.bukkit.Location
+    x: 41.0
+    y: 114.0
+    z: 0.0
+    pitch: 0.0
+    yaw: 0.0
+  teleportTarget: *id002
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerDistance
+    forEachPlayer: false
+    limitToRoom: false
+    count: 1
+    allowRetrigger: true
+    radius: 2.0
+    conditions: []
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionTeleport
+  targetType: *id001
+  location:
+    ==: org.bukkit.Location
+    x: 41.0
+    y: 114.0
+    z: 2.0
+    pitch: 0.0
+    yaw: 0.0
+  teleportTarget: *id002
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerDistance
+    forEachPlayer: false
+    limitToRoom: false
+    count: 1
+    allowRetrigger: true
+    radius: 2.0
+    conditions: []
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionTeleport
+  targetType: *id001
+  location:
+    ==: org.bukkit.Location
+    x: 41.0
+    y: 114.0
+    z: -5.0
+    pitch: 0.0
+    yaw: 0.0
+  teleportTarget: *id002
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerDistance
+    forEachPlayer: false
+    limitToRoom: false
+    count: 1
+    allowRetrigger: true
+    radius: 2.0
+    conditions: []
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionTeleport
+  targetType: *id001
+  location:
+    ==: org.bukkit.Location
+    x: 41.0
+    y: 114.0
+    z: -6.0
+    pitch: 0.0
+    yaw: 0.0
+  teleportTarget: *id002
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerDistance
+    forEachPlayer: false
+    limitToRoom: false
+    count: 1
+    allowRetrigger: true
+    radius: 2.0
+    conditions: []
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionTeleport
+  targetType: *id001
+  location:
+    ==: org.bukkit.Location
+    x: 41.0
+    y: 114.0
+    z: -4.0
+    pitch: 0.0
+    yaw: 0.0
+  teleportTarget: *id002
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerDistance
+    forEachPlayer: false
+    limitToRoom: false
+    count: 1
+    allowRetrigger: true
+    radius: 2.0
+    conditions: []
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionTeleport
+  targetType: *id001
+  location:
+    ==: org.bukkit.Location
+    x: 41.0
+    y: 114.0
+    z: -1.0
+    pitch: 0.0
+    yaw: 0.0
+  teleportTarget: *id002
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerDistance
+    forEachPlayer: false
+    limitToRoom: false
+    count: 1
+    allowRetrigger: true
+    radius: 2.0
+    conditions: []
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionTeleport
+  targetType: *id001
+  location:
+    ==: org.bukkit.Location
+    x: 41.0
+    y: 114.0
+    z: 1.0
+    pitch: 0.0
+    yaw: 0.0
+  teleportTarget: *id002
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerDistance
+    forEachPlayer: false
+    limitToRoom: false
+    count: 1
+    allowRetrigger: true
+    radius: 2.0
+    conditions: []
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionRemoteTrigger
+  triggerName: waveStart
+  range: 0.0
+  targetType: &id003
+    ==: net.playavalon.mythicdungeons.api.parents.FunctionTargetType
+    value: NONE
+  location:
+    ==: org.bukkit.Location
+    x: -35.0
+    y: 112.0
+    z: -3.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerDistance
+    forEachPlayer: false
+    limitToRoom: false
+    count: 0
+    allowRetrigger: false
+    radius: 10.0
+    conditions: []
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionSpawnMythicMob
+  mob: wave_proxyMob
+  delay: 0
+  levelString: '0'
+  interval: 0
+  targetType: *id003
+  location:
+    ==: org.bukkit.Location
+    x: 0.0
+    y: 112.0
+    z: 0.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerRemote
+    triggerName: waveStart
+    limitToRoom: false
+    allowRetrigger: false
+    awaitConditions: true
+    conditions: []
+  maxCount: 1
+  yaw: 88.0
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionTeleport
+  targetType: *id001
+  location:
+    ==: org.bukkit.Location
+    x: 41.0
+    y: 114.0
+    z: -3.0
+    pitch: 0.0
+    yaw: 0.0
+  teleportTarget: *id002
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerDistance
+    forEachPlayer: false
+    limitToRoom: false
+    count: 1
+    allowRetrigger: true
+    radius: 2.0
+    conditions: []
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionTeleport
+  targetType: *id001
+  location:
+    ==: org.bukkit.Location
+    x: 41.0
+    y: 114.0
+    z: 3.0
+    pitch: 0.0
+    yaw: 0.0
+  teleportTarget: *id002
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerDistance
+    forEachPlayer: false
+    limitToRoom: false
+    count: 1
+    allowRetrigger: true
+    radius: 2.0
+    conditions: []

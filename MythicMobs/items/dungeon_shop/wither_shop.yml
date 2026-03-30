@@ -1,0 +1,39 @@
+wither_helmet:
+  Id: NETHERITE_HELMET
+  Display: "&6ᴅᴜɴɢᴇᴏɴ ᴍᴀꜱᴛᴇʀ"
+  Lore:
+    - '&7Ignores one instance of damage'
+  Skills:
+    - cancelevent{cooldown=60} @self ~onDamaged
+    - aura{bartimer=true;d=1200;cod=false;bartimercolor=WHITE;bartimerdisplay="&7Twitter Safespace Cooldown";cooldown=60} @self ~onAttack
+
+wither_chestplate:
+  Id: NETHERITE_CHESTPLATE
+  Display: "&6ᴋɴɪɢʜᴛ'ꜱ ᴅᴇᴍɪꜱᴇ"
+  Lore:
+    - '&7Wither away the attackers'
+  Skills:
+    - potion{type=WITHER;duration=60;level=2;cooldown=60} @trigger ~onDamaged
+    - aura{bartimer=true;d=1200;cod=false;bartimercolor=WHITE;bartimerdisplay="&7Curse Cooldown";cooldown=60} @self ~onAttack
+
+wither_pickaxe:
+  Id: NETHERITE_PICKAXE
+  Attributes:
+    MainHand:
+      BlockInteractionRange: 2 ADD
+  Display: '&6ᴅᴇʀᴀɴɢᴇᴅ ᴘɪᴄᴋᴀxᴇ'
+  Lore:
+    - '&7Possibly this might be cursed'
+  Skills:
+    - skill{s=witherSkullLaucnher} ~onUse
+
+wither_shovel:
+  Id: NETHERITE_SHOVEL
+  Attributes:
+    MainHand:
+      BlockInteractionRange: 2 ADD
+  Display: '&6ᴜɴʜɪɴɢᴇᴅ ꜱʜᴏᴠᴇʟ'
+  Lore:
+    - '&7Dig up a dead cat!'
+  Skills:
+    - skill{s=CatPuker} ~onRightClick

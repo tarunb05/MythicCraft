@@ -1,0 +1,31 @@
+wave_proxyMob:
+  Type: ZOMBIE
+  Health: 1500
+  Damage: 0
+  
+  AIGoalSelectors:
+  - 0 clear
+  AITargetSelectors:
+  - 0 clear
+ 
+  Options:
+    Invisible: true
+    Invincible: true
+    Collidable: false
+    Despawn: persistent
+    PreventOtherDrops: true
+    Silent: true
+    PreventItemPickup: true
+    PreventRandomEquipment: true
+    MovementSpeed: 0.0
+    KnockbackResistance: 1
+    PreventJockeyMounts: true
+    
+  Skills:
+  - cancelevent{sync=true} @self ~onDamaged
+  - skill{s=waveInitializer} @Self ~onSpawn
+  - skill{s=waveStart} ~onSpawn
+  - skill{s=counters} @Self ~onSignal:loopWave
+  - delay 0
+  - skill{s=waveAura} ~onSignal:loopWave
+  #- skill{s=waveTimerDecrementer} @PiR{r=20} ~onTimer:20

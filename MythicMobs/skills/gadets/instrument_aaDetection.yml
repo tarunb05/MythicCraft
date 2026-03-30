@@ -1,0 +1,179 @@
+skill_instrument:
+  Conditions:
+  - equipslot{slot=HAND} true
+  Skills:
+  - skill{skill=detection_00} @self
+  - skill{skill=detection_01} @self
+  - skill{skill=detection_02} @self
+  - skill{skill=detection_03} @self
+  - skill{skill=detection_04} @self
+  - skill{skill=detection_05} @self
+  - skill{skill=detection_06} @self
+  - skill{skill=detection_07} @self
+  - skill{skill=detection_08} @self
+  - skill{skill=detection_09} @self
+  - skill{skill=detection_10} @self
+  - skill{skill=detection_11} @self
+  - skill{skill=detection_12} @self
+  - skill{skill=detection_13} @self
+  - skill{skill=detection_14} @self
+  - skill{skill=detection_15} @self
+  - skill{skill=detection_16} @self
+  - skill{skill=detection_17} @self
+  - skill{skill=detection_18} @self
+  - skill{skill=detection_19} @self
+  - skill{skill=detection_20} @self
+  - skill{skill=detection_21} @self
+  - skill{skill=detection_22} @self
+  - skill{skill=detection_23} @self
+  - skill{skill=detection_24} @self
+
+detection_00:
+  Conditions:
+  - pitch{p=90to82.5} true
+  Skills:
+  - am{m="<#77D700>F#"} @self
+
+detection_01:
+  Conditions:
+  - pitch{p=82.4to75} true
+  Skills:
+  - am{m="<#95C000>G"} @self
+
+detection_02:
+  Conditions:
+  - pitch{p=74.9to67.5} true
+  Skills:
+  - am{m="<#B2A500>G#"} @self
+
+detection_03:
+  Conditions:
+  - pitch{p=67.4to60} true
+  Skills:
+  - am{m="<#CC8600>A"} @self
+
+detection_04:
+  Conditions:
+  - pitch{p=59.9to52.5} true
+  Skills:
+  - am{m="<#E26500>A#"} @self
+
+detection_05:
+  Conditions:
+  - pitch{p=52.4to45} true
+  Skills:
+  - am{m="<#F34100>B"} @self
+
+detection_06:
+  Conditions:
+  - pitch{p=44.9to37.5} true
+  Skills:
+  - am{m="<#FC1E00>C"} @self
+
+detection_07:
+  Conditions:
+  - pitch{p=37.4to30} true
+  Skills:
+  - am{m="<#FE000F>C#"} @self
+
+detection_08:
+  Conditions:
+  - pitch{p=29.9to22.5} true
+  Skills:
+  - am{m="<#F70033>D"} @self
+
+detection_09:
+  Conditions:
+  - pitch{p=22.4to15} true
+  Skills:
+  - am{m="<#E8005A>D#"} @self
+
+detection_10:
+  Conditions:
+  - pitch{p=14.9to7.5} true
+  Skills:
+  - am{m="<#CF0083>E"} @self
+
+detection_11:
+  Conditions:
+  - pitch{p=7.4to-0.0} true
+  Skills:
+  - am{m="<#AE00A9>F"} @self
+
+detection_12:
+  Conditions:
+  - pitch{p=-0.1to-7.5} true
+  Skills:
+  - am{m="<#8600CC>F#"} @self
+
+detection_13:
+  Conditions:
+  - pitch{p=-7.6to-15} true
+  Skills:
+  - am{m="<#5B00E7>G"} @self
+
+detection_14:
+  Conditions:
+  - pitch{p=-15.1to-22.5} true
+  Skills:
+  - am{m="<#2D00F9>G#"} @self
+
+detection_15:
+  Conditions:
+  - pitch{p=-22.6to-30} true
+  Skills:
+  - am{m="<#020AFE>A"} @self
+
+detection_16:
+  Conditions:
+  - pitch{p=-30.1to-37.5} true
+  Skills:
+  - am{m="<#0037F6>A#"} @self
+
+detection_17:
+  Conditions:
+  - pitch{p=-37.6to-45} true
+  Skills:
+  - am{m="<#0068E0>B"} @self
+
+detection_18:
+  Conditions:
+  - pitch{p=-45.1to-52.5} true
+  Skills:
+  - am{m="<#009ABC>C"} @self
+
+detection_19:
+  Conditions:
+  - pitch{p=-52.6to-60} true
+  Skills:
+  - am{m="<#00C68D>C#"} @self
+
+detection_20:
+  Conditions:
+  - pitch{p=-60.1to-67.5} true
+  Skills:
+  - am{m="<#00E958>D"} @self
+
+detection_21:
+  Conditions:
+  - pitch{p=-67.6to-75} true
+  Skills:
+  - am{m="<#00FC21>D#"} @self
+
+detection_22:
+  Conditions:
+  - pitch{p=-75.1to-82.5} true
+  Skills:
+  - am{m="<#1FFC00>E"} @self
+
+detection_23:
+  Conditions:
+  - pitch{p=-82.6to-89.9} true
+  Skills:
+  - am{m="<#59E800>F"} @self
+
+detection_24:
+  Conditions:
+  - pitch{p=-90} true
+  Skills:
+  - am{m="<#94C100>F#"} @self

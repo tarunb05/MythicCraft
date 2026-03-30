@@ -1,0 +1,49 @@
+Functions: []
+Bounds:
+  Corner1:
+    x: -204.0
+    y: -32.0
+    z: -112.0
+    pitch: 0.0
+    yaw: 0.0
+  Corner2:
+    x: -90.0
+    y: -19.0
+    z: -74.0
+    pitch: 0.0
+    yaw: 0.0
+Config:
+  Occurrences: 0+
+  Depth: 0+
+  Weight: 1.0
+  Blacklist: []
+  Whitelist: []
+Connectors:
+  '0':
+    roomWhitelist: []
+    door:
+      disableSound: false
+      namespace: Door_-90,-29,-93
+      locations: []
+      startOpen: true
+    successChance: 0.5
+    roomBlacklist: []
+    location:
+      x: -90.0
+      y: -29.0
+      z: -93.0
+      direction: EAST
+  '1':
+    roomWhitelist: []
+    door:
+      disableSound: false
+      namespace: Door_-204,-29,-93
+      locations: []
+      startOpen: true
+    successChance: 0.5
+    roomBlacklist: []
+    location:
+      x: -204.0
+      y: -29.0
+      z: -93.0
+      direction: WEST

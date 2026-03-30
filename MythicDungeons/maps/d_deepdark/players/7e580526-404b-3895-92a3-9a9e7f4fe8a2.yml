@@ -1,0 +1,55 @@
+RewardsInfo:
+  ==: net.playavalon.mythicdungeons.dungeons.rewards.PlayerLootData
+  Player: Rexy_05
+  UUID: 7e580526-404b-3895-92a3-9a9e7f4fe8a2
+  Loot:
+  - ==: net.playavalon.mythicdungeons.dungeons.rewards.LootCooldown
+    LootedTime: 1735410073468
+    LootLocation:
+      ==: org.bukkit.Location
+      x: 38.0
+      y: 21.0
+      z: -16.0
+      pitch: 0.0
+      yaw: 0.0
+    ResetTime: 1735410073468
+  - ==: net.playavalon.mythicdungeons.dungeons.rewards.LootCooldown
+    LootedTime: 1735410299615
+    LootLocation:
+      ==: org.bukkit.Location
+      x: 35.0
+      y: 4.0
+      z: -13.0
+      pitch: 0.0
+      yaw: 0.0
+    ResetTime: 1735410299615
+  - ==: net.playavalon.mythicdungeons.dungeons.rewards.LootCooldown
+    LootedTime: 1735410316668
+    LootLocation:
+      ==: org.bukkit.Location
+      x: 31.0
+      y: 4.0
+      z: -5.0
+      pitch: 0.0
+      yaw: 0.0
+    ResetTime: 1735410316668
+  - ==: net.playavalon.mythicdungeons.dungeons.rewards.LootCooldown
+    LootedTime: 1735410324765
+    LootLocation:
+      ==: org.bukkit.Location
+      x: 35.0
+      y: 4.0
+      z: -31.0
+      pitch: 0.0
+      yaw: 0.0
+    ResetTime: 1735410324765
+  - ==: net.playavalon.mythicdungeons.dungeons.rewards.LootCooldown
+    LootedTime: 1735410348070
+    LootLocation:
+      ==: org.bukkit.Location
+      x: 44.0
+      y: 4.0
+      z: -14.0
+      pitch: 0.0
+      yaw: 0.0
+    ResetTime: 1735410348070

@@ -1,0 +1,8 @@
+wavedash_mob:
+  Type: marker
+  AIGoalSelectors:
+  - clear
+  AITargetSelectors:
+  - clear
+  Skills:
+  - skill{s=wavedash_skill2} ~onSpawn

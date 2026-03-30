@@ -1,0 +1,5 @@
+RewardsInfo:
+  ==: net.playavalon.mythicdungeons.dungeons.rewards.PlayerLootData
+  Player: EliteMasterGold
+  UUID: 4ec2fdd7-c2cf-3199-bd32-801d36f9c37c
+  Loot: []

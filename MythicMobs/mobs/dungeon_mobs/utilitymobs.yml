@@ -1,0 +1,48 @@
+iron_gate: 
+  Damage: 0 
+  Display: '&aIron Gate'
+  Health: 100
+  Type: SLIME
+  Faction: WARDEN
+  Options: 
+    Despawn: persistent
+    Silent: true
+    KnockbackResistance: 1
+    MovementSpeed: 0
+    Collidable: false
+    PreventOtherDrops: true
+    NoGravity: true
+    PreventSlimeSplit: true
+    Size: 5
+    Invisible: true
+  DamageModifiers: 
+    - FALL -0.001
+  Skills:
+    - command{c="minecraft:fill ~-1 ~ ~-1 ~1 ~2 ~1 air replace minecraft:iron_bars";asTarget=true} @self ~onDeath
+    #- model{mid=walker;n=false;drive=true;ride=true;step=2} @self ~onSpawn
+    #- mountmodel{mid=walker;mode=walking;driver=true} @trigger ~onInteract
+
+debug_mob_a:
+  Type: husk
+  Display: '&Debug Mob A'
+  Health: 1
+  Damage: 1 # adjust damage here
+  Faction: DUNGEON
+  AIGoalSelectors:
+  - 0 clear
+  - 1 meleeattack
+  AITargetSelectors:
+  - 0 clear
+  Modules:
+    ThreatTable: true
+  Options:
+    Collidable: false
+    Despawn: persistent
+    AlwaysShowName: true
+    PreventOtherDrops: true
+    Silent: true
+    PreventItemPickup: true
+    PreventRandomEquipment: true
+    MovementSpeed: 0.0
+    KnockbackResistance: 1
+    PreventJockeyMounts: true

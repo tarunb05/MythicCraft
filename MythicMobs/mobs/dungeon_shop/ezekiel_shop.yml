@@ -1,0 +1,4 @@
+wavedash_mob:
+  Type: marker
+  Skills:
+  - skill{s=wavedash_end} ~onSpawn

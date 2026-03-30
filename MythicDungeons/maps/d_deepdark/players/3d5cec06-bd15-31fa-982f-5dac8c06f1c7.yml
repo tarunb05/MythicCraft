@@ -1,0 +1,5 @@
+RewardsInfo:
+  ==: net.playavalon.mythicdungeons.dungeons.rewards.PlayerLootData
+  Player: abc
+  UUID: 3d5cec06-bd15-31fa-982f-5dac8c06f1c7
+  Loot: []

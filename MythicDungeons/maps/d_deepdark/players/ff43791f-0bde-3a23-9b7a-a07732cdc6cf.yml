@@ -1,0 +1,15 @@
+RewardsInfo:
+  ==: net.playavalon.mythicdungeons.dungeons.rewards.PlayerLootData
+  Player: Pako_sama
+  UUID: ff43791f-0bde-3a23-9b7a-a07732cdc6cf
+  Loot:
+  - ==: net.playavalon.mythicdungeons.dungeons.rewards.LootCooldown
+    LootedTime: 1733628300745
+    LootLocation:
+      ==: org.bukkit.Location
+      x: 80.0
+      y: 3.0
+      z: -4.0
+      pitch: 0.0
+      yaw: 0.0
+    ResetTime: 1733628300745

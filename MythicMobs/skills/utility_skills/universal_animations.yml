@@ -1,0 +1,41 @@
+animation_reverse:
+  Conditions:
+  - hasaura{aura=reverse} false
+  - hasaura{aura=jump_1} false
+  - hasaura{aura=jump_2} false
+  - hasaura{aura=jump_3} false
+  Skills:
+  - state{s=reverse;li=3;lo=3} @self
+  - Aura{auraName=reverse;interval=1;duration=1200} @self
+animation_stop:
+  Skills:
+  - state{s=reverse;r=true} @self
+  - auraremove{aura=reverse} @self
+
+animation_turn_left:
+  Conditions:
+  - hasaura{aura=turning} castInstead movement_turn_left
+  Skills:
+  - setrotation{yaw=-6;relative=true}
+  - state{s=turn_left;li=2;lo=2} @self
+  - Aura{auraName=turning;interval=1;duration=10} @self
+
+movement_turn_left:
+  Conditions:
+  - variableEquals{var=skill.meg:side;value=0.98}
+  Skills:
+  - setrotation{yaw=-6;relative=true}
+
+animation_turn_right:
+  Conditions:
+  - hasaura{aura=turning} castInstead movement_turn_right
+  Skills:
+  - setrotation{yaw=6;relative=true}
+  - state{s=turn_right;li=2;lo=2} @self
+  - Aura{auraName=turning;interval=1;duration=10} @self
+
+movement_turn_right:
+  Conditions:
+  - variableEquals{var=skill.meg:side;value=-0.98}
+  Skills:
+  - setrotation{yaw=6;relative=true}

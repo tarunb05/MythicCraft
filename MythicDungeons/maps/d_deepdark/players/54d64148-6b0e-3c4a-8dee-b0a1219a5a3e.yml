@@ -1,0 +1,5 @@
+RewardsInfo:
+  ==: net.playavalon.mythicdungeons.dungeons.rewards.PlayerLootData
+  Player: CastVoice
+  UUID: 54d64148-6b0e-3c4a-8dee-b0a1219a5a3e
+  Loot: []

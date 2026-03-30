@@ -1,0 +1,15 @@
+RewardsInfo:
+  ==: net.playavalon.mythicdungeons.dungeons.rewards.PlayerLootData
+  Player: Flertic
+  UUID: a6487645-a619-3b95-bde0-e6ac62160274
+  Loot:
+  - ==: net.playavalon.mythicdungeons.dungeons.rewards.LootCooldown
+    LootedTime: 1736321295829
+    LootLocation:
+      ==: org.bukkit.Location
+      x: 80.0
+      y: 3.0
+      z: -4.0
+      pitch: 0.0
+      yaw: 0.0
+    ResetTime: 1736321295829

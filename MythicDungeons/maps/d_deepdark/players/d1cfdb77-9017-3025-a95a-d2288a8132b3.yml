@@ -1,0 +1,25 @@
+RewardsInfo:
+  ==: net.playavalon.mythicdungeons.dungeons.rewards.PlayerLootData
+  Player: NcOnToP
+  UUID: d1cfdb77-9017-3025-a95a-d2288a8132b3
+  Loot:
+  - ==: net.playavalon.mythicdungeons.dungeons.rewards.LootCooldown
+    LootedTime: 1733651868050
+    LootLocation:
+      ==: org.bukkit.Location
+      x: 38.0
+      y: 21.0
+      z: -16.0
+      pitch: 0.0
+      yaw: 0.0
+    ResetTime: 1733651868050
+  - ==: net.playavalon.mythicdungeons.dungeons.rewards.LootCooldown
+    LootedTime: 1733651994803
+    LootLocation:
+      ==: org.bukkit.Location
+      x: 80.0
+      y: 3.0
+      z: -4.0
+      pitch: 0.0
+      yaw: 0.0
+    ResetTime: 1733651994803

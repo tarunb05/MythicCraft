@@ -1,0 +1,49 @@
+AILA_DASH:
+  Cooldown: 0.5
+  Conditions:
+  - crouching false
+  Skills:
+  - particles{p=FLASH;a=100} @Self
+  - sound{s=weapon_smash5;v=2;p=2} @Self
+  - lunge{velocity=7;velocityY=0;repeat=2;repeatinterval=1} @forward{y=-0.1}
+  - delay 5
+  - lunge{velocity=0;velocityY=0;repeat=1;repeatinterval=1} @forward{f=2;y=-0.1}
+
+AILA_RANGE:
+  Conditions:
+  - crouching true
+  - itemrecharging false
+  Skills:
+  - sound{s=magic_shoot7;p=0.8;v=2} @origin
+  - projectile{onTick=AILA_RANGE_HIT;onEnd=AILA_RANGE_HIT;v=25;i=1;hR=1;vR=1;d=50;hnp=true;sE=false;sB=true;hs=true;hO=0} @Forward{f=20;y=0}
+
+AILA_RANGE_HIT:
+  Cooldown: 0.1
+  Skills:
+  - blockwave{r=3;s=sphere;v=1.5;vh=0.1;hsb=false}
+  - sound{s=weapon_smash4;v=2;p=0}
+  - throw{vy=1}
+  - summon{type=toro_wither_pool;amount=1;radius=0} @origin{y=-1}
+  - summon{type=toro_deep_shine;amount=1;radius=0} @origin{y=-1}
+  - summon{type=toro_deep_creature_debris_large;amount=1;radius=0} @origin{y=-1}
+  #- effect:particlesphere{particle=REDSTONE;amount=1;radius=0} @origin
+  #- particlering{particle=trial_spawner_detection;radius=2;points=32;amount=20;hS=0;vS=0} @origin{y=-1}
+  - damage{a="<caster.damage>";pi=true;ia=true} @ENO{r=3}
+  - ignite{ticks=40} @ENO{r=3}
+
+AILA_SPECIAL:
+  Conditions:
+  - crouching true
+  Cooldown: 1
+  Skills:
+  - summon{type=toro_deep_creature_dust_ring;amount=1;radius=0} @self
+  - lunge{v=0;vy=0;repeat=30;repeatinterval=1} @Self
+  - sound{s=magic_charge1;v=2} @Self
+  - pull{velocity=7;repeat=20;repeatinterval=1} @EIR{r=10}
+  - potion{type=SLOW;d=30;l=10} @EIR{r=10}
+  - delay 30
+  - summon{type=toro_blue_explosion_large;amount=1;radius=0} @self{y=-1}
+  - throw{v=25;vy=10} @EIR{r=5}
+  - sound{s=aila_ultragravity;v=2} @Self
+  - damagepercent{p=0.4;ch=true;ai=true;pkb=true;pi=true} @EIR{r=10}
+

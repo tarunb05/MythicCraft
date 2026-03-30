@@ -1,0 +1,5 @@
+RewardsInfo:
+  ==: net.playavalon.mythicdungeons.dungeons.rewards.PlayerLootData
+  Player: luck_opman
+  UUID: 2e9ce728-215f-3502-8a7f-d43b550e9941
+  Loot: []

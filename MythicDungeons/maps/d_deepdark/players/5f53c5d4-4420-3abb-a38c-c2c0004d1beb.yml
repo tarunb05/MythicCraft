@@ -1,0 +1,45 @@
+RewardsInfo:
+  ==: net.playavalon.mythicdungeons.dungeons.rewards.PlayerLootData
+  Player: Morp1y
+  UUID: 5f53c5d4-4420-3abb-a38c-c2c0004d1beb
+  Loot:
+  - ==: net.playavalon.mythicdungeons.dungeons.rewards.LootCooldown
+    LootedTime: 1733132700054
+    LootLocation:
+      ==: org.bukkit.Location
+      x: 38.0
+      y: 21.0
+      z: -16.0
+      pitch: 0.0
+      yaw: 0.0
+    ResetTime: 1733132700054
+  - ==: net.playavalon.mythicdungeons.dungeons.rewards.LootCooldown
+    LootedTime: 1733132787856
+    LootLocation:
+      ==: org.bukkit.Location
+      x: 80.0
+      y: 3.0
+      z: -4.0
+      pitch: 0.0
+      yaw: 0.0
+    ResetTime: 1733132787856
+  - ==: net.playavalon.mythicdungeons.dungeons.rewards.LootCooldown
+    LootedTime: 1733133058287
+    LootLocation:
+      ==: org.bukkit.Location
+      x: 44.0
+      y: 4.0
+      z: -14.0
+      pitch: 0.0
+      yaw: 0.0
+    ResetTime: 1733133058287
+  - ==: net.playavalon.mythicdungeons.dungeons.rewards.LootCooldown
+    LootedTime: 1733133100268
+    LootLocation:
+      ==: org.bukkit.Location
+      x: 35.0
+      y: 4.0
+      z: -31.0
+      pitch: 0.0
+      yaw: 0.0
+    ResetTime: 1733133100268

@@ -1,0 +1,19 @@
+warp_sword:
+  Id: NETHERITE_SWORD
+  Options:
+    Repairable: false
+    Unbreakable: false
+  Attributes:
+    MainHand:
+      damage: 7
+  Enchantments:
+  Display: "&6Warp Sword"
+  Lore:
+    - '&7Right click to warp forward/damage enemies'
+    - '&7Chance for enemies to warp back to you on hit'
+  Skills:
+#    - projectile{onHit=warp_sword1;oE=warp_sword2;v=100;i=1;hR=1;vR=1;hnp=true;MaxRange=3} @Forward{f=20;y=0} ~onUse
+    - projectile{onTick=skill_warpB;onEnd=warp_sword2;onHit=warp_sword1;g=0;v=50;i=1;mr=3;sE=false;sB=true;syo=1.5;pav=false;hnp=true} @Forward{f=20;y=0} ~onUse
+
+    - forcepull{chance=0.14;delay=50} @target ~onAttack
+#    - cancelevent{sync=true} @self ~onAttackt

@@ -1,0 +1,13 @@
+SmokeBombSkill:
+  Skills:
+    - projectile{onTick=Ptick;onHit=PHit;onEnd=PEnd;g=0;v=50;i=1;mr=8;v=3} @origin
+Ptick:
+  Skills:
+    - effect:particles{p=SMOKE;amount=20;speed=0;hS=0.2;vS=0.2} @target
+PHit:
+  Skills:
+  # commented out by neo, error in console 
+    #- explosion(yeild=4) @origin
+PEnd:
+  Skills:
+    - effect:particle{p=large_explosion;a=30;hs=0.5;vs=0.5} @origin

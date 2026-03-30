@@ -1,0 +1,24 @@
+Version: 1
+Functions:
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionSpawnMythicMob
+  mob: toro_wither_still
+  delay: 0
+  levelString: '0'
+  interval: 0
+  targetType:
+    ==: net.playavalon.mythicdungeons.api.parents.FunctionTargetType
+    value: NONE
+  location:
+    ==: org.bukkit.Location
+    x: 13.0
+    y: -62.0
+    z: 0.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerDungeonStart
+    limitToRoom: false
+    allowRetrigger: false
+    conditions: []
+  maxCount: 1
+  yaw: -90.0

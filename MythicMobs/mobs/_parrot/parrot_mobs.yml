@@ -1,0 +1,40 @@
+LEGION:
+  Type: ZOMBIE
+  Display: '&4&lPengu The Destroyer'
+  Health: 10
+  Damage: 1
+  Armour: 0
+  Options:
+    Scale: 2
+    PreventSunburn: true
+    AlwaysShowName: true
+    PreventItemPickup: true
+    PreventOtherDrops: true
+    PreventRandomEquiptment: true
+    Despawn: false
+    Persistent: true
+    Invincible: false
+    KnockbackResistance: 1
+    MaxCombatDistance: 30
+    FollowRange: 30
+    MovementSpeed: 0.15
+    Silent: true
+    NoAI: false
+  Conditions:
+  - lastdamagecause{c=ENTITY_ATTACK} true
+  AIGoalSelectors:
+    - clear
+    - lookAtTarget{r=11;h=true}
+    - randomstroll
+    - rangedAttack{speed=1.17;smax=80;amin=40;radius=25}
+    - meleeattack
+  AITargetSelectors:
+    - clear
+    - damager
+  DamageModifiers:
+    - PROJECTILE 0.01
+    - FIRE_TICK 0.01
+  Skills:
+    - model{mid=e_penguin;usestatemachine=true} @self ~onSpawn
+    - skill{s=PenguBall} @PIR{r>5} ~onTimer:50
+    #- damage(a=1) @PIR{r=5} ~onDamaged <90% 0.3 #damage playerInRadius whenDamaged whenBelow90%Health chanceToDoIt30%

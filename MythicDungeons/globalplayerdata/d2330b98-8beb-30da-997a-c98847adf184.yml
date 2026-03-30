@@ -1,0 +1,8 @@
+StoredExitLocation:
+  ==: org.bukkit.Location
+  world: new
+  x: 1262.3794617413837
+  y: 137.9375
+  z: 88.31037600613125
+  pitch: 10.496136
+  yaw: -65.225975

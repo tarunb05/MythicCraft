@@ -1,0 +1,45 @@
+RewardsInfo:
+  ==: net.playavalon.mythicdungeons.dungeons.rewards.PlayerLootData
+  Player: erdenebulgan
+  UUID: 91a1e19d-d46f-3d04-90d7-96090795fb87
+  Loot:
+  - ==: net.playavalon.mythicdungeons.dungeons.rewards.LootCooldown
+    LootedTime: 1733382061696
+    LootLocation:
+      ==: org.bukkit.Location
+      x: 35.0
+      y: 4.0
+      z: -13.0
+      pitch: 0.0
+      yaw: 0.0
+    ResetTime: 1733382061696
+  - ==: net.playavalon.mythicdungeons.dungeons.rewards.LootCooldown
+    LootedTime: 1733382065097
+    LootLocation:
+      ==: org.bukkit.Location
+      x: 44.0
+      y: 4.0
+      z: -14.0
+      pitch: 0.0
+      yaw: 0.0
+    ResetTime: 1733382065097
+  - ==: net.playavalon.mythicdungeons.dungeons.rewards.LootCooldown
+    LootedTime: 1733382073045
+    LootLocation:
+      ==: org.bukkit.Location
+      x: 31.0
+      y: 4.0
+      z: -5.0
+      pitch: 0.0
+      yaw: 0.0
+    ResetTime: 1733382073045
+  - ==: net.playavalon.mythicdungeons.dungeons.rewards.LootCooldown
+    LootedTime: 1733382083097
+    LootLocation:
+      ==: org.bukkit.Location
+      x: 35.0
+      y: 4.0
+      z: -31.0
+      pitch: 0.0
+      yaw: 0.0
+    ResetTime: 1733382083097

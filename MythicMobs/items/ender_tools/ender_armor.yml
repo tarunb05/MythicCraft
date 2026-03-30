@@ -1,0 +1,18 @@
+ender_elytra:
+  Id: ELYTRA
+  Options:
+    Repairable: false
+    PreventStacking: true
+    Unbreakable: true
+  Attributes:
+    chest:
+      Armor: 8
+      ArmorToughness: 3
+      Scale: 0.1 MULTIPLY
+      KnockbackResistance: 0.1
+  Display: "&5Dragon Wings"
+  Lore:
+    - '&7Forged from dragon scales.'
+#  Skills:
+#    - skill{s=gs_shrinkscale} @target ~onAttack
+#    - cancelevent{sync=true} @self ~onAttack

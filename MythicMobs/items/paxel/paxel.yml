@@ -1,0 +1,12 @@
+paxel:
+  Id: diamond_pickaxe
+  Display: '&4&l◆ Paxel ◆'
+  Lore:
+  - ''
+  - '&aAn all-in-one tool, forged for efficiency.'
+  - ''
+  Options:
+    Unbreakable: true
+  Attributes:
+    All:
+      BlockBreakSpeed: 8 ADD

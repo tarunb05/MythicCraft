@@ -1,0 +1,58 @@
+spiderSpitAttack:
+  Skills:
+  - state{mid=spider;s=attack} @self
+  - delay 10
+  - particle{p=reverse_portal;a=200;s=3;hS=1;vS=1} @targetlocation
+  - particle{p=sneeze;a=50;hS=1;vS=1} @targetlocation
+  - basedamage{m=1} @target
+  - throw{v=2} @target 0.5
+  - potion{type=POISON;duration=100;level=1} @PIR{r=3}
+  
+spiderWebAttack:
+  Conditions:
+  - playersnotwithin{d=5} true
+  Skills:
+  - leap{v=200} @forward
+  - delay 10
+  - sound{s=entity.spider.ambient} @self
+  - projectile{bulletType=BLOCK;mat=COBWEB;onTick=spiderWebTick;onHit=spiderWebHit;onEnd=spiderWebHit;v=30;i=1;syo=1.5;hnp=false;sB=true;hp=true;mr=20} @target
+  
+spiderWebTick:
+  Skills:
+  - particle{p=small_gust;a=50;hS=1;vS=1} @origin
+  
+spiderWebHit:
+  Skills:
+  - setblock{m=COBWEB;sync=true} @blocksnearorigin{r=1;blocktypes=AIR;radiusy=1;noair=false} 
+  - delay 80
+  - setblock{m=AIR;sync=true} @blocksnearorigin{r=1;blocktypes=COBWEB;radiusy=1}
+  - particle{p=snowflake;a=10;hS=1.5;vS=1.5;s=2} @blocksnearorigin
+  
+spiderFinalAttack:
+  Skills:
+  - stun{d=90;f=true} @target
+  - delay 10
+  - teleport @target
+  - mount{type=spider_mount} @self
+  - state{mid=spider;s=grab} @self
+  - projectile{bulletType=BLOCK;mat=COBWEB;onTick=spiderWebTick;onHit=spiderWebHit;onEnd=spiderWebHit;v=25;i=1;syo=1.5;hnp=false;sB=true;hp=true;mr=10} @target
+  - Aura{d=81;i=1;onTick=spiderFinalSkill;onEnd=spiderEndSkill} @target
+  
+spiderFinalSkill:
+  Skills:
+  - potion{type=POISON;duration=100;level=2} @target
+  - particle{p=dragon_breath;a=10;hS=1;vS=1} @self
+  - sound{s=entity.spider.ambient;v=0.3} @self 0.3
+  - summon{type=toro_deep_creature_dust_ring;amount=1;radius=0} @target 0.3
+  
+
+spiderEndSkill:
+  Skills:
+  - remove @MIR{t=spider_mount;r=3;a=1}
+  - summon{t=CAVE_SPIDER;a=5} @self
+  - particle{p=sculk_charge_pop;rotation=0;a=200;hS=1.5;vS=1.5} @self
+  - remove @self
+  
+   
+ 
+  

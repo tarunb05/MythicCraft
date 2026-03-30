@@ -1,0 +1,9 @@
+alt_creeper: 
+  Damage: 0 
+  Health: 20
+  Type: CREEPER
+  Display: Creeper Loli
+  Skills:
+    - model{mid=c_crep;n=false} @self ~onSpawn
+    - model{mid=c_crep;n=false} @self ~onLoad
+    - skill{s=alt_creeper_skill;sync=true} ~onExplode

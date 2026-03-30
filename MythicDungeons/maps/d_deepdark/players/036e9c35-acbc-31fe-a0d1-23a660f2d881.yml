@@ -1,0 +1,35 @@
+RewardsInfo:
+  ==: net.playavalon.mythicdungeons.dungeons.rewards.PlayerLootData
+  Player: MANMEET
+  UUID: 036e9c35-acbc-31fe-a0d1-23a660f2d881
+  Loot:
+  - ==: net.playavalon.mythicdungeons.dungeons.rewards.LootCooldown
+    LootedTime: 1738837899622
+    LootLocation:
+      ==: org.bukkit.Location
+      x: 38.0
+      y: 21.0
+      z: -16.0
+      pitch: 0.0
+      yaw: 0.0
+    ResetTime: 1738837899622
+  - ==: net.playavalon.mythicdungeons.dungeons.rewards.LootCooldown
+    LootedTime: 1738838266508
+    LootLocation:
+      ==: org.bukkit.Location
+      x: 35.0
+      y: 4.0
+      z: -31.0
+      pitch: 0.0
+      yaw: 0.0
+    ResetTime: 1738838266508
+  - ==: net.playavalon.mythicdungeons.dungeons.rewards.LootCooldown
+    LootedTime: 1738838277108
+    LootLocation:
+      ==: org.bukkit.Location
+      x: 31.0
+      y: 4.0
+      z: -5.0
+      pitch: 0.0
+      yaw: 0.0
+    ResetTime: 1738838277108

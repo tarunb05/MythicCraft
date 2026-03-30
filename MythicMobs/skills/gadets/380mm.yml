@@ -1,0 +1,40 @@
+380_totem:
+  Skills:
+  - totem{ot=380_summon;i=30;d=800}
+
+380_summon:
+  Skills:
+  - summon{type=380mm_barrage;amount=1;radius=40;os=true} 
+
+380mm_skill:
+  Skills:
+  - delay 20
+  - sound{s=entity.generic.explode;v=3;p=0;soundcategory=PLAYERS} @self
+  - throw{v=50;vy=5} @PIR{r=10}
+  #- blockwave{duration=200;radius=10;radiusY=5;velocity=10;shape=sphere} @selflocation
+  - effect:blockmask{m=magma_block;d=200;r=15;n=0.5} @origin
+  - effect:blockmask{m=coal_block;d=200;r=15;n=0.5} @origin
+  - effect:blockmask{m=netherrack;d=200;r=15;n=0.5} @origin
+  - effect:blockmask{m=deepslate;d=200;r=15;n=0.5} @origin
+  - effect:blockmask{m=barrier;d=200;r=15;n=0.5} @origin
+  - effect:particlesphere{particle=LAVA;amount=100;radius=15} @origin
+  - effect:particlesphere{particle=EXPLOSION_NORMAL;amount=50;radius=15} @origin
+  - effect:particlesphere{particle=EXPLOSION_HUGE;amount=1;radius=10} @origin
+  #- damage{a=50;pi=true;ia=true;targetsamefaction=false} @ENO{r=15}
+  - ignite{ticks=40} @ENO{r=15}
+  - effect:particlesphere{particle=LAVA;radius=10;amount=30}
+  - delay 1
+  - effect:particlesphere{particle=LAVA;radius=10;amount=60}
+  - delay 1
+  - effect:particlesphere{particle=redstone;color=#ffe261;radius=10;amount=90}
+  - delay 1
+  - effect:particlesphere{particle=redstone;color=#ffe261;radius=13;amount=120}
+  - delay 1
+  - effect:particlesphere{particle=redstone;color=#ffe261;radius=15;amount=160}
+  - delay 1
+  - effect:particlesphere{particle=redstone;color=#ffe261;radius=17;amount=200}
+  - delay 1
+  - effect:particlesphere{particle=redstone;color=#ffe261;radius=19;amount=260}
+  #- explosion{yield=12;bd=true;f=true} @origin #20 for 500kg bomb #10 120mm barrage
+  - delay 1
+  - suicide

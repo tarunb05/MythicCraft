@@ -1,0 +1,45 @@
+RewardsInfo:
+  ==: net.playavalon.mythicdungeons.dungeons.rewards.PlayerLootData
+  Player: KDAFlex35
+  UUID: 20e028bd-467a-3611-b751-fb0135ad27fd
+  Loot:
+  - ==: net.playavalon.mythicdungeons.dungeons.rewards.LootCooldown
+    LootedTime: 1734200342140
+    LootLocation:
+      ==: org.bukkit.Location
+      x: 35.0
+      y: 4.0
+      z: -13.0
+      pitch: 0.0
+      yaw: 0.0
+    ResetTime: 1734200342140
+  - ==: net.playavalon.mythicdungeons.dungeons.rewards.LootCooldown
+    LootedTime: 1734200352438
+    LootLocation:
+      ==: org.bukkit.Location
+      x: 44.0
+      y: 4.0
+      z: -14.0
+      pitch: 0.0
+      yaw: 0.0
+    ResetTime: 1734200352438
+  - ==: net.playavalon.mythicdungeons.dungeons.rewards.LootCooldown
+    LootedTime: 1734200384689
+    LootLocation:
+      ==: org.bukkit.Location
+      x: 35.0
+      y: 4.0
+      z: -31.0
+      pitch: 0.0
+      yaw: 0.0
+    ResetTime: 1734200384689
+  - ==: net.playavalon.mythicdungeons.dungeons.rewards.LootCooldown
+    LootedTime: 1734200402943
+    LootLocation:
+      ==: org.bukkit.Location
+      x: 31.0
+      y: 4.0
+      z: -5.0
+      pitch: 0.0
+      yaw: 0.0
+    ResetTime: 1734200402943

@@ -1,0 +1,11 @@
+alt_mobs:
+  Action: ADD
+  Type: alt_creeper
+  Chance: 0.005
+  Priority: 10
+  Worlds: world,world_nether
+  PositionType: LAND
+  Conditions:
+  - lightlevel{l=<7} true
+  - lightlevelfromblocks{l=0} true
+  - onground true

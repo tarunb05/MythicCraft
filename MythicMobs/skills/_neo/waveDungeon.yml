@@ -1,0 +1,118 @@
+playerCount:
+  Skills:
+  # to fetch the player count
+  - setvariable{var=caster.countPlayer;val="<skill.targets>"} @PiR{r=40}
+  
+waveInitializer: #needs to be initialized only once on spawn
+  Skills:
+  - setvariable{var=caster.waveTimer;val=0} ?!varisset{var=caster.waveTimer} #in ticks
+  - setvar{var=caster.currentWave;v=0} ?!varisset{var=caster.currentWave}
+  - setvariable{var=caster.totalMobs;val=0} ?!varisset{var=caster.totalMobs}
+  - setvar{var=caster.wave;v=0} ?!varisset{var=caster.wave}
+  - setvar{var=caster.waveMobNum;v=0} ?!varisset{var=caster.waveMobNum}
+  - setvar{var=caster.mobLevel;v=0} ?!varisset{var=caster.mobLevel}
+  
+waveIncrementer:
+  Skills:
+  #count wave
+  - variableMath{var=caster.waveMobNum;e="<caster.var.waveMobNum>+1"}
+  - variableMath{var=caster.currentWave;e="<caster.var.currentWave>+1"}
+  - variableMath{var=caster.wave;e="<caster.var.currentWave>%5"}
+  #- message{msg="Current Wave -> <caster.var.currentWave>"} @PIR{r=20}
+  
+mobIncrementer:
+  Skills:
+  #temp formula for spawned mobs
+  - variableMath{var=caster.totalMobs;e="<caster.var.waveMobNum>+<caster.var.countPlayer>+2"}
+  
+waveTimer:
+  Skills:
+  #temp formula for wave timer
+  - variableMath{var=caster.waveTimer;e="(<caster.var.totalMobs>*600)"}
+    
+waveStart:
+  Conditions:
+  - playersinradius{a=>0;r=40} orElseCast killWave #kills the wave if no players nearby
+  Skills:
+  - delay 10
+  - signal{s=loopWave} @Self    
+
+killWave:
+  Skills:
+  - message{m="&4=====< Wave Killed >====="} @PiR{r=40}
+  - remove @Self
+  
+  
+debugSkill:
+  Skills:
+  - message{msg="Debug:"}
+  - message{msg="Player count:<caster.var.countPlayer>"}
+  - message{msg="Wave count:<caster.var.currentWave>"}
+  - message{msg="Mob count:<caster.var.totalMobs>"}
+  - message{msg="Wave Timer:<caster.var.waveTimer>"}
+  
+waveEndSkill:
+  Skills:
+  - message{msg="&4Wave <caster.var.currentWave> Ended. Next Wave in 10 seconds"} @PiR{r=40}
+  - barRemove{name="WaveBar"} @PiR{r=40}
+  - delay 200
+  - skill{s=waveStart} @Self
+  
+counters:
+  Skills:
+  - skill{s=playerCount}
+  - skill{s=waveIncrementer}
+  - delay 0
+  - skill{s=mobIncrementer}
+
+waveAura:
+  Conditions:
+  - variableEquals{var=caster.wave;value=0} castinstead bossWave
+  Skills:
+  - barCreate{name="WaveBar";display="&d&lWave <caster.var.currentWave>";value=1;color=PURPLE;style=SEGMENTED_20} @PiR{r=40}
+  - delay 10
+  - skill{s=waveTimer}
+  - skill{s=debugSkill} @PiR{r=40}
+  #- summon{type=ZOMBIE;amount="<caster.var.totalMobs>";level="<caster.var.mobLevel>";v=1;yv=1;r=3} @Self
+  - skill{s=spawnMobSound}
+  - skill{s=spawnMobsWave; repeat="<caster.var.totalMobs>";repeatInterval=20} @self
+  - skill{s=waveEndSkill;delay="<caster.var.waveTimer>"}
+  
+bossWave:
+  Skills:
+  - barCreate{name="WaveBar";display="&4&lWave <caster.var.currentWave> | Boss Wave";value=1;color=RED;style=SEGMENTED_20} @PiR{r=40}
+  - skill{s=debugSkill} @PiR{r=40}
+  - delay 10
+  - skill{s=waveTimer}
+  - summon{type=SKELETON;amount=1;level=1;v=1;yv=1;r=3} @Self
+  - variableUnset{var=caster.waveMobNum} @self
+  - setvar{var=caster.waveMobNum;v=1} ?!varisset{var=caster.waveMobNum} @Self
+  - variableMath{var=caster.mobLevel;e="<caster.var.mobLevel>+1"} @Self
+  - skill{s=waveEndSkill;delay=200} #set to 6000
+
+wavedungeonstart:
+  Skills:
+  - summon{t=wave_proxyMob;a=1} @self
+  - message{m="spawned"} @PiR{r=100}
+  
+spawnMobSound:
+  Skills:
+  - randomskill{skills=
+      [- sound{s=item.goat_horn.sound.2}],
+      [- sound{s=item.goat_horn.sound.3}],
+      [- sound{s=item.goat_horn.sound.4}],
+      [- sound{s=item.goat_horn.sound.5}],
+      [- sound{s=item.goat_horn.sound.6}]} @PiR{r=40} 
+
+spawnMobsWave:
+  Skills:
+  - sound{s=entity.creaking.spawn} @PiR{r=40} 
+  - randomskill{skills=
+      [- summon{t=waveMob_brute;a=1} @Location{world=d_mobarena_0;location=-20,113,0}],
+      [- summon{t=waveMob_drowned;a=1} @Location{world=d_mobarena_0;location=-14,113,14}],
+      [- summon{t=waveMob_spider;a=1} @Location{world=d_mobarena_0;location=0,113,20}],
+      [- summon{t=waveMob_stray;a=1} @Location{world=d_mobarena_0;location=13,113,15}],
+      [- summon{t=waveMob_wardenArcher;a=1} @Location{world=d_mobarena_0;location=20,113,0}],
+      [- summon{t=waveMob_wardenKnight;a=1} @Location{world=d_mobarena_0;location=14,113,-14}],
+      [- summon{t=waveMob_wardenMage;a=1} @Location{world=d_mobarena_0;location=0,113,-20}],
+      [- summon{t=waveMob_wardenTank;a=1} @Location{world=d_mobarena_0;location=-14,113,-14}]} @self

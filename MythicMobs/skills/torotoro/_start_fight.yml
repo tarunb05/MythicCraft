@@ -1,0 +1,136 @@
+finish_fight:
+  Skills:
+  - auraremove{name=timer} @PIR{r=256}
+  - stopsound{s=path_of_life} @PIR{r=256}
+  - stopsound{s=ratio_ultima} @PIR{r=256}
+  - stopsound{s=wither_covered_fields} @PIR{r=256}
+  - delay 1
+  - sound{s=merciful_broken_sun} @PIR{r=256}
+  - sendtitle{title="&aꜱᴇᴄᴛᴏʀ ꜱᴇᴄᴜʀᴇᴅ";st="&a/ʟᴇᴀᴠᴇ ᴛᴏ ᴇꜱᴄᴀᴘᴇ";d=2649} @PIR{r=256}
+  - aura{name=finish;bartimer=true;bartimerdisplay="&aʀᴇꜱᴄᴜᴇ ᴛᴇᴀᴍ ᴀʀʀɪᴠᴀʟ";bartimercolor=GREEN;ticks=2638;cot=true;cod=false;oe=finish_fight_leave} @PIR{r=256}
+
+failed_fight:
+  Skills:
+  - auraremove{name=timer} @PIR{r=256}
+  - stopsound{s=path_of_life} @PIR{r=256}
+  - stopsound{s=ratio_ultima} @PIR{r=256}
+  - stopsound{s=wither_covered_fields} @PIR{r=256}
+  - delay 1
+  - sound{s=succession} @PIR{r=256}
+  - sendtitle{title="&cᴏʙᴊᴇᴄᴛɪᴠᴇ ꜰᴀɪʟᴇᴅ";st="&7ᴀᴄᴄᴇᴘᴛ ᴅᴇꜰᴇᴀᴛ ᴀɴᴅ /ʟᴇᴀᴠᴇ";d=3900} @PIR{r=256}
+  - aura{name=finish;bartimer=true;bartimerdisplay="&cᴘᴇᴀᴄᴇ ᴀɴᴅ ʀᴇᴄᴏɴᴄɪʟɪᴀᴛɪᴏɴ";bartimercolor=RED;ticks=3900;cot=true;cod=false;oe=finish_fight_leave} @PIR{r=256}
+
+time_limit_ekekiel:
+  Skills:
+  - sethealth{a=1} @self
+  - skill{s=ezekiel_currency_lose} @PIR{r=256}
+  - skill{s=failed_fight} @PIR{r=256}
+  - delay 1
+  - remove @self
+
+finish_fight_leave:
+  Skills:
+  - command{c="md leave";at=true} @PIR{r=256}
+
+start_ezekiel:
+  Skills:
+  - aura{name=timer;bartimer=true;bartimerdisplay="&cᴛɪᴍᴇ ʟɪᴍɪᴛ";bartimercolor=RED;ticks=3540;cot=true;cod=false} @PIR{r=256}
+  - aura{name=timer;ticks=3540;cot=true;cod=false;oe=time_limit_ekekiel} @self
+  - potion{type=SLOW;duration=30;level=255}
+  - potion{type=BLINDNESS;duration=40;level=255}
+  - potion{type=DARKNESS;duration=40;level=255}
+  - sound{s=path_of_life}
+  - delay 10
+  - sendtitle{title="ᴛɪᴍᴇ ᴋᴇᴇᴘᴇʀ";d=6}
+  - delay 1
+  - sendtitle{title="ᴀɴᴄɪᴇɴᴛ ʙʟᴏᴏᴅ";d=6}
+  - delay 1
+  - sendtitle{title="ʙᴀᴘʜᴏɢʀɪᴅʀ";d=6}
+  - delay 1
+  - sendtitle{title="ᴏᴜᴛᴇʀ ʜᴇᴀᴠᴇɴ ɪɴᴄɪᴅᴇɴᴛ";d=6}
+  - delay 1
+  - sendtitle{title="ᴘᴀɴᴅᴏʀᴀ ᴘʀᴏᴊᴇᴄᴛ";d=6}
+  - delay 1
+  - sendtitle{title="ᴠᴀɴɢᴜᴀʀᴅ ᴅᴇꜰᴇᴄᴛɪᴏɴ";d=6}
+  - delay 1
+  - sendtitle{title="ᴀɴᴄɪᴇɴᴛ ᴄᴏʀʀᴜᴘᴛɪᴏɴ";d=6}
+  - delay 1
+  - sendtitle{title="ꜰᴀʟʟ ᴏꜰ ʜɪᴍᴍᴇʟ";d=6}
+  - delay 1
+  - sendtitle{title="ᴅᴇᴀᴛʜ ᴏꜰ ᴀɪʟᴀ";d=6}
+  - delay 1
+  - sendtitle{title="ꜰᴀʟʟ ᴏꜰ ᴇᴀʀᴛʜ";d=6}
+  - delay 1
+
+  - sendtitle{title="ᴛɪᴍᴇ ᴋᴇᴇᴘᴇʀ";d=6}
+  - delay 1
+  - sendtitle{title="ᴀɴᴄɪᴇɴᴛ ʙʟᴏᴏᴅ";d=6}
+  - delay 1
+  - sendtitle{title="ʙᴀᴘʜᴏɢʀɪᴅʀ";d=6}
+  - delay 1
+  - sendtitle{title="ᴏᴜᴛᴇʀ ʜᴇᴀᴠᴇɴ ɪɴᴄɪᴅᴇɴᴛ";d=6}
+  - delay 1
+  - sendtitle{title="ᴘᴀɴᴅᴏʀᴀ ᴘʀᴏᴊᴇᴄᴛ";d=6}
+  - delay 1
+  - sendtitle{title="ᴠᴀɴɢᴜᴀʀᴅ ᴅᴇꜰᴇᴄᴛɪᴏɴ";d=6}
+  - delay 1
+  - sendtitle{title="ᴀɴᴄɪᴇɴᴛ ᴄᴏʀʀᴜᴘᴛɪᴏɴ";d=6}
+  - delay 1
+  - sendtitle{title="ꜰᴀʟʟ ᴏꜰ ʜɪᴍᴍᴇʟ";d=6}
+  - delay 1
+  - sendtitle{title="ᴅᴇᴀᴛʜ ᴏꜰ ᴀɪʟᴀ";d=6}
+  - delay 1
+  - sendtitle{title="ꜰᴀʟʟ ᴏꜰ ᴇᴀʀᴛʜ";d=6}
+  - delay 1
+  - sendtitle{title="&cᴇᴢᴇᴋɪᴇʟ";subtitle="&cʀᴇᴠᴇʀᴇɴᴛ ᴠᴀɴɢᴜᴀʀᴅ ᴏꜰ ᴏʙᴏʀᴏ";d=58}
+
+start_wither:
+  Skills:
+  - aura{name=timer;bartimer=true;bartimerdisplay="&cᴛɪᴍᴇ ʟɪᴍɪᴛ";bartimercolor=RED;ticks=12000;cot=true;cod=false} @PIR{r=256}
+  - potion{type=SLOW;duration=30;level=255} @PIR{r=256}
+  - potion{type=BLINDNESS;duration=40;level=255} @PIR{r=256}
+  - potion{type=DARKNESS;duration=40;level=255} @PIR{r=256}
+  - sound{s=ratio_ultima} 
+  - delay 10
+  - sendtitle{title="ᴛɪᴍᴇ ᴋᴇᴇᴘᴇʀ";d=6}
+  - delay 1
+  - sendtitle{title="ᴀɴᴄɪᴇɴᴛ ʙʟᴏᴏᴅ";d=6}
+  - delay 1
+  - sendtitle{title="ʙᴀᴘʜᴏɢʀɪᴅʀ";d=6}
+  - delay 1
+  - sendtitle{title="ᴏᴜᴛᴇʀ ʜᴇᴀᴠᴇɴ ɪɴᴄɪᴅᴇɴᴛ";d=6}
+  - delay 1
+  - sendtitle{title="ᴘᴀɴᴅᴏʀᴀ ᴘʀᴏᴊᴇᴄᴛ";d=6}
+  - delay 1
+  - sendtitle{title="ᴠᴀɴɢᴜᴀʀᴅ ᴅᴇꜰᴇᴄᴛɪᴏɴ";d=6}
+  - delay 1
+  - sendtitle{title="ᴀɴᴄɪᴇɴᴛ ᴄᴏʀʀᴜᴘᴛɪᴏɴ";d=6}
+  - delay 1
+  - sendtitle{title="ꜰᴀʟʟ ᴏꜰ ʜɪᴍᴍᴇʟ";d=6}
+  - delay 1
+  - sendtitle{title="ᴅᴇᴀᴛʜ ᴏꜰ ᴀɪʟᴀ";d=6}
+  - delay 1
+  - sendtitle{title="ꜰᴀʟʟ ᴏꜰ ᴇᴀʀᴛʜ";d=6}
+  - delay 1
+
+  - sendtitle{title="ᴛɪᴍᴇ ᴋᴇᴇᴘᴇʀ";d=6}
+  - delay 1
+  - sendtitle{title="ᴀɴᴄɪᴇɴᴛ ʙʟᴏᴏᴅ";d=6}
+  - delay 1
+  - sendtitle{title="ʙᴀᴘʜᴏɢʀɪᴅʀ";d=6}
+  - delay 1
+  - sendtitle{title="ᴏᴜᴛᴇʀ ʜᴇᴀᴠᴇɴ ɪɴᴄɪᴅᴇɴᴛ";d=6}
+  - delay 1
+  - sendtitle{title="ᴘᴀɴᴅᴏʀᴀ ᴘʀᴏᴊᴇᴄᴛ";d=6}
+  - delay 1
+  - sendtitle{title="ᴠᴀɴɢᴜᴀʀᴅ ᴅᴇꜰᴇᴄᴛɪᴏɴ";d=6}
+  - delay 1
+  - sendtitle{title="ᴀɴᴄɪᴇɴᴛ ᴄᴏʀʀᴜᴘᴛɪᴏɴ";d=6}
+  - delay 1
+  - sendtitle{title="ꜰᴀʟʟ ᴏꜰ ʜɪᴍᴍᴇʟ";d=6}
+  - delay 1
+  - sendtitle{title="ᴅᴇᴀᴛʜ ᴏꜰ ᴀɪʟᴀ";d=6}
+  - delay 1
+  - sendtitle{title="ꜰᴀʟʟ ᴏꜰ ᴇᴀʀᴛʜ";d=6}
+  - delay 1
+  - sendtitle{title="&cᴄᴏʀʀᴜᴘᴛᴇᴅ ᴡɪᴛʜᴇʀ";subtitle="&cᴀɴᴄɪᴇɴᴛ ʙʟᴏᴏᴅ ᴄᴏʀʀᴜᴘᴛɪᴏɴ";d=58}

@@ -1,0 +1,36 @@
+toro_type02:
+  Type: HUSK
+  Display: '&d&lType-02'
+  Faction: MECH
+  Health: 1000
+  KillMessages:
+  - '&7&l<target.name> is killed by Type-02'
+  Damage: 0
+  AIGoalSelectors:
+  - 0 clear
+  - 1 meleeattack
+  - 2 randomstroll
+  AITargetSelectors:
+  - 0 clear
+  - 1 attacker
+  Modules:
+    ThreatTable: true
+  Options:
+    NoDamageTicks: 1
+    MovementSpeed: 0.2
+    FollowRange: 30
+    KnockbackResistance: 1
+    Silent: true
+    Despawn: true
+    Invincible: false
+    PreventBlockInfection: true
+    PreventOtherDrops: true
+    MaxCombatDistance: 40
+  Skills:
+  - skill{s=toro_type02_hit} @self ~onDamaged
+  - skill{s=toro_type02_death} @self ~onDeath
+  - randomskill{s=toro_type02_stomp,toro_type02_quickpunch,toro_type02_heavypunch,toro_type02_backstep,toro_type02_quick_artillery;sync=true} @target ~onTimer:10
+  - skill{s=CancelEventSkill;sync=true} @self ~onAttack
+  - skill{s=toro_type02_spawn;sync=true} @self ~onSpawn
+  - model{mid=toro_type02;n=false;tint=false} @self ~onSpawn
+#45c548613ce0baa6d939ae5b378649e5

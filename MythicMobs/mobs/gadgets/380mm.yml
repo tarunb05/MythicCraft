@@ -1,0 +1,17 @@
+380mm_barrage:
+  Type: SHEEP
+  Display: "&6380mm Barrage"
+  Health: 1000
+  AIGoalSelectors:
+  - clear
+  AITargetSelectors:
+  - clear
+  Faction: MISC
+  Options:
+    Silent: true
+    PreventOtherDrops: true
+    MovementSpeed: 0
+    Collidable: false
+  Skills:
+  - model{m=380mm} @self ~onSpawn
+  - skill{s=380mm_skill} ~onSpawn

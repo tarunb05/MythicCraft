@@ -1,0 +1,70 @@
+#====================< SPOODR >====================
+waveMob_spider:
+  Type: SPIDER
+  Display: '&6Silkfang'
+  Armor: 2
+  Health: 40
+  Damage: 12
+  Options:
+    PreventSunburn: true
+    Despawn: PERSISTENT
+    PreventOtherDrops: true
+    PreventJockeyMounts: true
+    FollowRange: 20
+    PreventItemPickup: true
+    PreventRandomEquipment: true
+    PreventItemPickup: true
+    PreventLeashing: true
+  Modules:
+    ThreatTable: true
+  LevelModifiers:
+    Health: 2
+    Damage: 3
+  AIGoalSelectors:
+  - clear
+  - spiderattack
+  - randomstroll
+  AITargetSelectors:
+  - clear
+  - players
+  Skills:
+  - model{mid=spider;n=false;drive=true;ride=true;step=2} @self ~onSpawn
+  - particle{p=trial_spawner_detection_ominous;a=50;hS=1;vS=1} @self ~onSpawn
+  - CancelEvent{sync=true} @self ~onAttack
+  - skill{s=spiderSpitAttack} @target ~onAttack
+  - skill{s=spiderWebAttack} @target ~onTimer:60
+  - state{mid=spider;s=hurt} @self ~onDamaged
+  - skill{s=spiderFinalAttack} =40%
+  - particle{p=trial_omen;a=50;hS=1;vS=1} @self ~onDeath
+
+#====================< SPOODR MOUNT >====================
+
+spider_mount:
+  Type: ZOMBIE
+  Display: '&6spider mount'
+  Health: 1
+  Options:
+    Invisible: True
+    Collidable: true
+    Despawn: persistent
+    PreventOtherDrops: true
+    Silent: true
+    PreventItemPickup: true
+    PreventJockeyMounts: true
+    FollowRange: 50
+    PreventItemPickup: true
+    PreventRandomEquipment: true
+    MovementSpeed: 0.0
+    KnockbackResistance: 1
+    PreventJockeyMounts: true
+  Modules:
+    ThreatTable: true
+  AIGoalSelectors:
+  - clear
+  AITargetSelectors:
+  - clear
+  Skills:
+  - cancelevent{sync=true} @self ~onDamaged
+  - delay 100
+  
+

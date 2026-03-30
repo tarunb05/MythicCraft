@@ -1,0 +1,18 @@
+wavedash_start:
+  Cooldown: 0.5
+  Conditions:
+  - OnGround true
+  Skills:
+  - signal{s=SD} @self
+  - summon{type=wavedash_mob;amount=1;radius=0} @SelfLocation{y=0.1}
+  - effect:particles{particle=CLOUD;amount=10;hS=0.3;vS=0.5;speed=0;repeat=2;repeatinterval=1} @self
+  - sound{s=sfx_dash;v=0.7;soundcategory=PLAYERS} @self
+wavedash_end:
+  Skills:
+  - throw{velocity=20;velocityY=-20;repeat=1;repeatinterval=1} @parent
+  - delay 1
+  - suicide
+
+give_dashboots:
+  Skills:
+  - giveitem{i=ez_dashboots;n=false} @self

@@ -1,0 +1,20 @@
+toro_type02_stomp_knockback:
+    Skills:
+        - delay 1
+        - throw{v=6;vy=6}
+
+toro_type02_quickpunch_knockback:
+    Skills:
+        - delay 1
+        - throw{v=6;vy=2}
+
+toro_type02_heavypunch_knockback:
+    Skills:
+        - delay 1
+        - throw{vy=7}
+
+toro_type02_sidestrike_knockback:
+    Skills:
+        - delay 1
+        - throw{v=20;vy=5}
+#45c548613ce0baa6d939ae5b378649e5

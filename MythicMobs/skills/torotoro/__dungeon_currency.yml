@@ -1,0 +1,55 @@
+ezekiel_currency_win:
+  Skills:
+  - randomskill{s=ezekiel_currency_1 1,ezekiel_currency_2 0.7,ezekiel_currency_1 0.5} @PIR{r=256}
+ezekiel_currency_lose:
+  Skills:
+  - randomskill{s=empty_currency 1,ezekiel_currency_lost 0.3} @PIR{r=256}
+empty_currency:
+  Skills:
+ezekiel_currency_lost:
+  Skills:
+    - command{c="dungeon_ezekiel give <target.name> 1 -s"} @PIR{r=256}
+ezekiel_currency_1:
+  Skills:
+  - command{c="dungeon_warbond give <target.name> 1 -s"} @PIR{r=256}
+  - command{c="dungeon_ezekiel give <target.name> 1 -s"} @PIR{r=256}
+ezekiel_currency_2:
+  Skills:
+  - command{c="dungeon_warbond give <target.name> 1 -s"} @PIR{r=256}
+  - command{c="dungeon_ezekiel give <target.name> 2 -s"} @PIR{r=256}
+ezekiel_currency_3:
+  Skills:
+  - command{c="dungeon_warbond give <target.name> 1 -s"} @PIR{r=256}
+  - command{c="dungeon_ezekiel give <target.name> 3 -s"} @PIR{r=256}
+
+wither_currency_win:
+  Skills:
+  - randomskill{s=wither_currency_1 1,wither_currency_2 0.7,wither_currency_1 0.5} @PIR{r=256}
+wither_currency_1:
+  Skills:
+  - command{c="dungeon_warbond give <target.name> 1 -s"} @PIR{r=256}
+  - command{c="dungeon_wither give <target.name> 1 -s"} @PIR{r=256}
+wither_currency_2:
+  Skills:
+  - command{c="dungeon_warbond give <target.name> 1 -s"} @PIR{r=256}
+  - command{c="dungeon_wither give <target.name> 2 -s"} @PIR{r=256}
+wither_currency_3:
+  Skills:
+  - command{c="dungeon_warbond give <target.name> 1 -s"} @PIR{r=256}
+  - command{c="dungeon_wither give <target.name> 3 -s"} @PIR{r=256}
+
+warden_currency_win:
+  Skills:
+  - randomskill{s=warden_currency_1 1,warden_currency_2 0.7,warden_currency_1 0.5} @PIR{r=256}
+warden_currency_1:
+  Skills:
+  - command{c="dungeon_warbond give <target.name> 1 -s"} @PIR{r=256}
+  - command{c="dungeon_warden give <target.name> 1 -s"} @PIR{r=256}
+warden_currency_2:
+  Skills:
+  - command{c="dungeon_warbond give <target.name> 1 -s"} @PIR{r=256}
+  - command{c="dungeon_warden give <target.name> 2 -s"} @PIR{r=256}
+warden_currency_3:
+  Skills:
+  - command{c="dungeon_warbond give <target.name> 1 -s"} @PIR{r=256}
+  - command{c="dungeon_warden give <target.name> 3 -s"} @PIR{r=256}

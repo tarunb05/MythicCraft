@@ -1,0 +1,26 @@
+tridentTick:
+  Skills:
+  - effect:particle{p=electric_spark;a=15} @origin
+    
+tridentShoot:
+  Skills:
+  - projectile{bulletType=ARROW;arrowtype=TRIDENT;onTick=tridentTick;onHit=tridentHit;v=30;i=1;syo=1.5;hnp=false;sB=true} @target
+
+tridentHit:
+  TargetConditions:
+  - isblocking castinstead tridentBlock
+  Skills:
+  - basedamage{m=1} @target
+  - summon{t=toro_deep_shine;a=1} @target
+  - skill{s=lightningDrown} 0.3
+tridentBlock:
+  Skills:
+  - shieldbreak{t=60}
+ 
+lightningDrown:
+  Skills:
+  - lightning{d=10} @target
+  - lightning{d=10} @target
+  - lightning{d=10} @target
+  - summon{type=toro_blue_explosion_small;amount=1;radius=0} @target
+  - summon{type=toro_deep_creature_debris_small;amount=1;radius=0} @target

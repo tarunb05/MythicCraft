@@ -1,0 +1,12 @@
+CustomPearlSkill:
+  Skills:
+    - cancelEvent
+    - effect:sound{s=entity.ender_pearl.throw;volume=1;pitch=1} @self
+    - projectile{bulletType=MOB;mobType=fucking_rat_projectile;g=0.677;v=27;i=1;hR=1;vR=1;mr=200;hnp=true;hitPlayers=true;hitNonPlayers=true;hitGround=true;sE=true;sB=true;onEnd=EnderHit;onHit=EnderHit;inheritDirection=true;fromorigin=true;syo=1.5;tyo=1.5;pav=false} @Forward{f=20;y=0}
+
+EnderHit:
+  Skills:
+    - teleport{} @origin
+    - damage{amount=8;trueDamage=false} @trigger
+    - effect:particles{type=portal;amount=30;radius=1} @origin
+    - effect:sound{s=entity.enderman.teleport;volume=1;pitch=1} @origin

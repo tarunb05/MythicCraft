@@ -1,0 +1,43 @@
+waveMob_stray:
+  Type: STRAY
+  Display: '&6Frostwraith'
+  Armor: 8
+  Health: 35
+  Damage: 12
+  Options:
+    PreventSunburn: true
+    MovementSpeed: 0.3
+    Despawn: PERSISTENT
+    PreventOtherDrops: true
+    PreventJockeyMounts: true
+    FollowRange: 15
+    PreventItemPickup: true
+    PreventRandomEquipment: true
+    PreventItemPickup: true
+    PreventLeashing: true
+    Scale: 1.5
+  Modules:
+    ThreatTable: true
+  Equipment:
+    - BOW HAND
+  LevelModifiers:
+    Health: 3
+    Damage: 2
+  AIGoalSelectors:
+  - clear
+  - bowattack{speed=1;radius=30}
+  - randomstroll
+  AITargetSelectors:
+  - clear
+  - players
+
+  Skills:
+  - particle{p=trial_spawner_detection_ominous;a=50;hS=1;vS=1} @self ~onSpawn  
+  - sound{s=entity.skeleton.converted_to_stray} @self ~onSpawn
+  - cancelEvent{sync=true} @self ~onAttack
+  - cancelevent{sync=true} @self ~onShoot
+  - skill{s=frostShoot} ~onShoot
+  - sound{s=entity.player.hurt_freeze} @self ~onDeath
+  - particle{p=trial_omen;a=50;hS=1;vS=1} @self ~onDeath
+
+

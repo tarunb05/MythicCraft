@@ -1,0 +1,91 @@
+gi_shrinkray:
+  Id: MACE
+  Options:
+    Repairable: false
+    PreventStacking: true
+    Unbreakable: true
+  Display: '&6Small Bonk'
+  Lore:
+  - '&7Attack:'
+  - '&7Makes a mob smaller'
+  Skills:
+  - cancelevent{sync=true} @self ~onAttack
+  - skill{s=gs_shrinkscale} @target ~onAttack
+
+gi_largeray:
+  Id: MACE
+  Options:
+    Repairable: false
+    PreventStacking: true
+    Unbreakable: true
+  Display: '&6Big Bonk'
+  Lore:
+  - '&7Attack:'
+  - '&7Makes a mob bigger'
+  Skills:
+  - cancelevent{sync=true} @self ~onAttack
+  - skill{s=gs_largescale} @target ~onAttack
+
+gi_instBanjo:
+  Id: COMMAND_BLOCK_MINECART
+  Options:
+    Repairable: false
+    PreventStacking: true
+    Unbreakable: true
+  Display: '&6Banjo'
+  Lore:
+  - '&7Right Click:'
+  - '&7Play the banjo'
+  Skills:
+  - skill{s=skill_banjo} @self ~onUse
+  - skill{s=skill_instrument} @self ~onTimer:2
+  - cancelevent{sync=true} @self ~onUse
+
+gi_warp:
+  Id: ENDER_EYE
+  Options:
+    Repairable: false
+    PreventStacking: true
+    Unbreakable: true
+  Display: '&6Warp'
+  Lore:
+  - '&7Right Click:'
+  - '&7Warp 8 blocks ahead'
+  Skills:
+  - skill{s=skill_warp} @self ~onUse
+  - cancelevent{sync=true} @self ~onUse
+
+gi_wavedash:
+  Id: BLAZE_ROD
+  Options:
+    Repairable: false
+    PreventStacking: true
+    Unbreakable: true
+  Display: '&6Dancing Stick'
+  Lore:
+  - '&7Sneak:'
+  - '&7Dance to your hearts content'
+  Skills:
+  - skill{s=wavedash_skill1} ~onCrouch
+
+gi_debug:
+  Id: STICK
+  Options:
+    Repairable: false
+    PreventStacking: true
+    Unbreakable: true
+  Display: '&6Debug'
+  Skills:
+#  - skill{s=debug_hub} ~onUse
+  - skill{s=start_ezekiel} ~onUse
+
+gi_380:
+  Id: ENDER_EYE
+  Display: '&6380mm Barrage'
+  Lore:
+  - '&7Right Click:'
+  - '&7Call in a 380mm Barrage for 40 seconds'
+  Skills:
+  - skill{s=380_totem} @self ~onUse
+  - cancelevent{sync=true} @self ~onUse
+

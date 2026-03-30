@@ -1,0 +1,7 @@
+SmokeBomb:
+  Id: SNOWBALL
+  Display: "&7Smoke Bomb"
+  Options:
+    Unbreakable: true
+  Skills:
+  - skill{s=SmokeBombSkill} ~onUse

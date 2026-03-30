@@ -1,0 +1,27 @@
+armor_hardmode:
+  Id: NETHERITE_HELMET
+  Options:
+    Repairable: false
+    PreventStacking: true
+    Unbreakable: true
+  Attributes:
+    Head:
+      #Armor: 2
+      Armor: -0.9 MULTIPLY
+      BlockBreakSpeed: -0.9 MULTIPLY
+      ArmorToughness: -0.9 MULTIPLY
+      Damage: -0.9 MULTIPLY
+      Health: -0.9 MULTIPLY
+      MovementSpeed: -0.7 MULTIPLY
+      Scale: -0.9 MULTIPLY
+      StepHeight: -0.9 MULTIPLY
+      BlockInteractionRange: -0.9 MULTIPLY
+      EntityInteractionRange: -0.9 MULTIPLY
+      BlockBreakSpeed: -0.9 MULTIPLY
+  Display: "&6Proof of a Hero"
+#  Lore:
+#    - '&7Attack:'
+#    - '&7Makes a mob smaller'
+#  Skills:
+#    - skill{s=gs_shrinkscale} @target ~onAttack
+#    - cancelevent{sync=true} @self ~onAttack

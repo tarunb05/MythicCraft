@@ -1,0 +1,72 @@
+bg_helmet:
+  Id: GOLDEN_HELMET
+  Options:
+#    Repairable: false
+    PreventStacking: true
+    Unbreakable: true
+  Attributes:
+    Head:
+      Armor: 2
+      BlockBreakSpeed: 0.5 MULTIPLY
+  Display: "&6Builder Helmet"
+#  Lore:
+#    - '&7Attack:'
+#    - '&7Makes a mob smaller'
+#  Skills:
+#    - skill{s=gs_shrinkscale} @target ~onAttack
+#    - cancelevent{sync=true} @self ~onAttack
+
+bg_boots:
+  Id: GOLDEN_BOOTS
+  Options:
+#    Repairable: false
+    PreventStacking: true
+    Unbreakable: true
+  Attributes:
+    Feet:
+      Armor: 1
+      FallDamageMultiplier: -1 ADD
+  Display: "&6Builder Boots"
+#  Lore:
+#    - '&7Speed II when equiped'
+#    - '&7Makes a mob smaller'
+#  Skills:
+#    - skill{s=bgs_boots} @self ~onTimer:10
+#    - cancelevent{sync=true} @self ~onAttack
+
+bg_chestplate:
+  Id: GOLDEN_CHESTPLATE
+  Options:
+#    Repairable: false
+    PreventStacking: true
+    Unbreakable: true
+  Attributes:
+    Body:
+      Armor: 5
+  Display: "&6Builder Chestplate"
+  Lore:
+    - '&7Automatically kills Phantoms in a'
+    - '&764 block radius every few seconds'
+#    - '&7Makes a mob smaller'
+  Skills:
+    - skill{s=bgs_chestplate} @self ~onTimer:60
+#    - damage{amount=1} @MobsInRadius{r=32;types=PHANTOM} ~onTimer:60
+#    - cancelevent{sync=true} @self ~onAttack
+
+bg_leggings:
+  Id: GOLDEN_LEGGINGS
+  Options:
+#    Repairable: false
+    PreventStacking: true
+    Unbreakable: true
+  Attributes:
+    Body:
+      Armor: 3
+      Luck: 10
+  Display: "&6Builder Leggings"
+#  Lore:
+#    - '&7Speed II when equiped'
+#    - '&7Makes a mob smaller'
+#  Skills:
+#    - skill{s=bgs_boots} @self ~onTimer:10
+#    - cancelevent{sync=true} @self ~onAttack

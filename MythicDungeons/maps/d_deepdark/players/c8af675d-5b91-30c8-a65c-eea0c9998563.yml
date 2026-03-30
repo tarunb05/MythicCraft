@@ -1,0 +1,5 @@
+RewardsInfo:
+  ==: net.playavalon.mythicdungeons.dungeons.rewards.PlayerLootData
+  Player: glowed
+  UUID: c8af675d-5b91-30c8-a65c-eea0c9998563
+  Loot: []

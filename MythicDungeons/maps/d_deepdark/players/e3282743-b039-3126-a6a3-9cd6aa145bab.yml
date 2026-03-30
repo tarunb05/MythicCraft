@@ -1,0 +1,5 @@
+RewardsInfo:
+  ==: net.playavalon.mythicdungeons.dungeons.rewards.PlayerLootData
+  Player: Player_that_suck
+  UUID: e3282743-b039-3126-a6a3-9cd6aa145bab
+  Loot: []

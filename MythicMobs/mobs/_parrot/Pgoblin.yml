@@ -1,0 +1,21 @@
+rich_mfer:
+  Damage: 1
+  Health: 3
+  Type: CAT
+  Display: <yellow><bold>RICH</bold></yellow> Goblin
+  Options:
+    AlwaysShowName: true
+    AgeLock: true
+    MovementSpeed: 0.5
+    PreventOtherDrops: true
+    Silent: true
+    attackInterval: 140
+    CanPickupItems: true
+  AIGoalSelectors:
+    - clear
+    - fleeplayers{d=10;s=1.2;ss=1.2}
+    - randomlookaround
+  AITargetSelectors:
+    - clear
+  Skills:
+    - skill{s=ROB} @trigger ~onDeath

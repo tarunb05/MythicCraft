@@ -1,0 +1,5 @@
+RewardsInfo:
+  ==: net.playavalon.mythicdungeons.dungeons.rewards.PlayerLootData
+  Player: TransparentFate
+  UUID: 53c5e3f3-6ce3-34cb-8880-cbef22337244
+  Loot: []

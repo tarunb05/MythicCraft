@@ -1,0 +1,19 @@
+witherSkullLaucnher:
+  Conditions:
+    - hasaura{aura=WitherPickaxe_Cooldown} false
+  Skills:
+    - Aura{auraname=WitherPickaxe_Cooldown;oS=witherSkullStart;charges=1;d=600;bt=true;bartimercolor=PURPLE;bartimertext="Deranged Pickaxe Cooldown"} @self
+
+witherSkullStart:
+  Skills:
+    - projectile{bulletType=MOB;mob=toro_wither_skull_shoot;oT=toro_wither_shoot_tick;oE=toro_wither_shoot_end;i=1;v=13;g=0;d=200;sB=true;hnp=false;syo=2} @targetlocation
+  
+CatPuker:
+  Conditions:
+    - hasaura{aura=WitherShovel_Cooldown} false
+  Skills:
+    - Aura{auraname=WitherShovel_Cooldown;oS=catPukerStart;charges=1;d=600;bt=true;bartimercolor=PURPLE;bartimertext="Unhinged Shovel Cooldown"} @self
+  
+catPukerStart:
+  Skills:
+    - summon{type=toro_wither_pool;os=true} @targetlocation

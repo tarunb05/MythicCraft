@@ -1,0 +1,9 @@
+
+warp_sword1:
+  Conditions:
+  Skills:
+  - damage{a=10} @target
+
+warp_sword2:
+  Skills:
+  - teleport @origin

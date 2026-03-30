@@ -1,0 +1,38 @@
+debug_hub:
+  Skills:
+  #- command{c="say Error";asTarget=true;asOp=true} @self
+  - skill{s=debug_one}
+  - skill{s=debug_two}
+  - skill{s=debug_three}
+  - skill{s=debug_four}
+  - skill{s=debug_more}
+
+debug_one:
+  Conditions:
+  - playersinradius{a=1;r=128}
+  Skills:
+  #- command{c="say 1 Player given 8000";asTarget=true;asOp=true} @self
+  - currencygive{amount=8000} @PIR{r=128}
+debug_two:
+  Conditions:
+  - playersinradius{a=2;r=128}
+  Skills:
+  #- command{c="say 2 Players given 4000";asTarget=true;asOp=true} @self
+  - currencygive{amount=4000} @PIR{r=128}
+debug_three:
+  Conditions:
+  - playersinradius{a=3;r=128}
+  Skills:
+  #- command{c="say 3 Players given 2666";asTarget=true;asOp=true} @self
+  - currencygive{amount=2666} @PIR{r=128}
+debug_four:
+  Conditions:
+  - playersinradius{a=4;r=128}
+  Skills:
+  #- command{c="say 4 Players given 2000";asTarget=true;asOp=true} @self
+  - currencygive{amount=2000} @PIR{r=128}
+debug_more:
+  Conditions:
+  - playersinradius{a=>5;r=128}
+  Skills:
+  - currencygive{amount=1} @PIR{r=128}

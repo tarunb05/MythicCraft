@@ -1,0 +1,41 @@
+Functions: []
+Bounds:
+  Corner1:
+    x: -29.0
+    y: -61.0
+    z: -20.0
+    pitch: 0.0
+    yaw: 0.0
+  Corner2:
+    x: 14.0
+    y: -29.0
+    z: 23.0
+    pitch: 0.0
+    yaw: 0.0
+Config:
+  Occurrences: '0'
+  Depth: '0'
+  Weight: 1.0
+  SpawnPoint:
+    x: -7.5
+    y: -39.0
+    z: 3.5
+    pitch: 0.0
+    yaw: 0.0
+  Blacklist: []
+  Whitelist: []
+Connectors:
+  '0':
+    roomWhitelist: []
+    door:
+      disableSound: false
+      namespace: Door_-8,-39,-20
+      locations: []
+      startOpen: true
+    successChance: 0.5
+    roomBlacklist: []
+    location:
+      x: -8.0
+      y: -39.0
+      z: -20.0
+      direction: NORTH

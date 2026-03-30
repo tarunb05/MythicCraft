@@ -1,0 +1,256 @@
+ss_startup:
+  Conditions:
+  - modelhasdriver false
+  Skills:
+  - lockmodel{l=false} @self
+  - potion{type=SLOW;duration=29;level=100} @self
+  - auraremove{aura=onoff}
+  - Aura{auraName=disable_walk;oT=ss_disable_walk;interval=1;duration=1200} @self
+  - delay 10
+  - state{s=startup} @self
+  - state{s=standby;r=true} @self
+  - delay 20
+  - auraremove{aura=disable_walk}
+  - auraremove{aura=safety}
+ss_powerdown:
+  Conditions:
+  - hasaura{aura=jump_1} false
+  - hasaura{aura=jump_2} false
+  - hasaura{aura=jump_3} false
+  - hasaura{aura=onoff} false
+  Skills:
+  - Aura{auraName=onoff;interval=1;duration=1200} @self
+  - Aura{auraName=safety;interval=1;duration=1200} @self
+  - Aura{auraName=disable_walk;oT=ss_disable_walk;interval=1;duration=1200} @self
+  - lockmodel @self
+  - state{s=powerdown} @self
+  - potion{type=SLOW;duration=40;level=100} @self
+  - delay 10
+  - dismountmodel @trigger
+  - skill{s=ss_standby}
+ss_standby:
+  Conditions:
+  - modelhasdriver false
+  Skills:
+  - state{s=standby} @self
+  - lockmodel @self
+  - Aura{auraName=onoff;c=1} @self
+  - Aura{auraName=safety;c=1} @self
+
+ss_disable_walk:
+  Conditions:
+  - hasaura{aura=disable_walk}
+  Skills:
+  - state{s=walk;r=true} @self
+  - state{s=reverse;r=true} @self
+  - state{s=strafe_right_mod;r=true} @self
+  - state{s=strafe_left_mod;r=true} @self
+
+ss_jump_f:
+  Conditions:
+  - variableInRange{var=skill.meg:side;value=>0.01} castInstead ss_jump_fl
+  - variableInRange{var=skill.meg:side;value=<-0.01} castInstead ss_jump_fr
+  - hasaura{aura=jump_1} false
+  - hasaura{aura=onoff} false
+  Skills:
+  - Aura{auraName=disable_walk;oT=ss_disable_walk;interval=1;duration=1200} @self
+  - Aura{auraName=jump_1;interval=1;duration=1200} @self
+  - state{s=jump_1;sp=2} @self
+  - potion{type=SLOW;duration=9;level=100} @self
+  - delay 10
+  - aura{auraName=jump_3;oT=ss_grounded;duration=1200} @self
+  - lunge{velocity=100;velocityY=10} @Self
+ss_jump_fl:
+  Conditions:
+  - hasaura{aura=jump_1} false
+  Skills:
+  - Aura{auraName=disable_walk;oT=ss_disable_walk;interval=1;duration=1200} @self
+  - Aura{auraName=jump_1;interval=1;duration=1200} @self
+  - state{s=jump_1;sp=2} @self
+  - potion{type=SLOW;duration=9;level=100} @self
+  - delay 10
+  - aura{auraName=jump_3;oT=ss_grounded;duration=1200} @self
+  - lunge{velocity=100;velocityY=10} @Forward{f=1;y=0;sideOffset=-1}
+ss_jump_fr:
+  Conditions:
+  - hasaura{aura=jump_1} false
+  Skills:
+  - Aura{auraName=disable_walk;oT=ss_disable_walk;interval=1;duration=1200} @self
+  - Aura{auraName=jump_1;interval=1;duration=1200} @self
+  - state{s=jump_1;sp=2} @self
+  - potion{type=SLOW;duration=9;level=100} @self
+  - delay 10
+  - aura{auraName=jump_3;oT=ss_grounded;duration=1200} @self
+  - lunge{velocity=100;velocityY=10} @Forward{f=1;y=0;sideOffset=1}
+
+ss_jump_b:
+  Conditions:
+  - variableInRange{var=skill.meg:side;value=>0.01} castInstead ss_jump_bl
+  - variableInRange{var=skill.meg:side;value=<-0.01} castInstead ss_jump_br
+  - hasaura{aura=jump_1} false
+  - hasaura{aura=onoff} false
+  Skills:
+  - Aura{auraName=disable_walk;oT=ss_disable_walk;interval=1;duration=1200} @self
+  - Aura{auraName=jump_1;interval=1;duration=1200} @self
+  - state{s=jump_1;sp=2} @self
+  - potion{type=SLOW;duration=9;level=100} @self
+  - delay 10
+  - aura{auraName=jump_3;oT=ss_grounded;duration=1200} @self
+  - lunge{velocity=100;velocityY=10} @forward{f=-1}
+ss_jump_bl:
+  Conditions:
+  - hasaura{aura=jump_1} false
+  Skills:
+  - Aura{auraName=disable_walk;oT=ss_disable_walk;interval=1;duration=1200} @self
+  - Aura{auraName=jump_1;interval=1;duration=1200} @self
+  - state{s=jump_1;sp=2} @self
+  - potion{type=SLOW;duration=9;level=100} @self
+  - delay 10
+  - aura{auraName=jump_3;oT=ss_grounded;duration=1200} @self
+  - lunge{velocity=100;velocityY=10} @Forward{f=-1;y=0;sideOffset=-1}
+ss_jump_br:
+  Conditions:
+  - hasaura{aura=jump_1} false
+  Skills:
+  - Aura{auraName=disable_walk;oT=ss_disable_walk;interval=1;duration=1200} @self
+  - Aura{auraName=jump_1;interval=1;duration=1200} @self
+  - state{s=jump_1;sp=2} @self
+  - potion{type=SLOW;duration=9;level=100} @self
+  - delay 10
+  - aura{auraName=jump_3;oT=ss_grounded;duration=1200} @self
+  - lunge{velocity=100;velocityY=10} @Forward{f=-1;y=0;sideOffset=1}
+
+ss_jump_l:
+  Conditions:
+  - hasaura{aura=jump_1} false
+  - hasaura{aura=onoff} false
+  Skills:
+  - Aura{auraName=disable_walk;oT=ss_disable_walk;interval=1;duration=1200} @self
+  - Aura{auraName=jump_1;interval=1;duration=1200} @self
+  - state{s=jump_1;sp=2} @self
+  - potion{type=SLOW;duration=9;level=100} @self
+  - delay 10
+  - aura{auraName=jump_3;oT=ss_grounded;duration=1200} @self
+  - lunge{velocity=100;velocityY=10} @Forward{f=0;y=0;sideOffset=-1}
+ss_jump_r:
+  Conditions:
+  - hasaura{aura=jump_1} false
+  - hasaura{aura=onoff} false
+  Skills:
+  - Aura{auraName=disable_walk;oT=ss_disable_walk;interval=1;duration=1200} @self
+  - Aura{auraName=jump_1;interval=1;duration=1200} @self
+  - state{s=jump_1;sp=2} @self
+  - potion{type=SLOW;duration=9;level=100} @self
+  - delay 10
+  - aura{auraName=jump_3;oT=ss_grounded;duration=1200} @self
+  - lunge{velocity=100;velocityY=10} @Forward{f=0;y=0;sideOffset=1.0}
+
+ss_falling:
+  Conditions:
+  - altitude{h=0-3} false
+  - hasaura{aura=jump_1} false
+  Skills:
+  - Aura{auraName=disable_walk;oT=ss_disable_walk;interval=1;duration=1200} @self
+  - Aura{auraName=jump_1;interval=1;duration=1200} @self
+  - aura{auraName=jump_3;oT=ss_grounded;duration=1200} @self
+ss_jump:
+  Conditions:
+  - variableInRange{var=skill.meg:front;value=>0.01} castInstead ss_jump_f
+  - variableInRange{var=skill.meg:front;value=<-0.01} castInstead ss_jump_b
+  - variableInRange{var=skill.meg:side;value=>0.01} castInstead ss_jump_l
+  - variableInRange{var=skill.meg:side;value=<-0.01} castInstead ss_jump_r
+  - hasaura{aura=jump_1} false
+  Skills:
+  - Aura{auraName=disable_walk;oT=ss_disable_walk;interval=1;duration=1200} @self
+  - Aura{auraName=jump_1;interval=1;duration=1200} @self
+  - state{s=jump_1} @self
+  - potion{type=SLOW;duration=19;level=100} @self
+  - delay 20
+  - aura{auraName=jump_3;oT=ss_grounded;duration=1200} @self
+  - lunge{velocity=0.1;velocityY=1.5} @Self
+ss_grounded:
+  Conditions:
+  - OnGround castInstead ss_land
+  Skills:
+  - skill{s=ss_airborne}
+ss_airborne:
+  Conditions:
+  - hasaura{aura=jump_2} false
+  Skills:
+  - aura{auraName=jump_2;duration=1200} @self
+  - state{s=jump_2} @self
+ss_land:
+  Skills:
+  - auraremove{aura=jump_2}
+  - auraremove{aura=jump_3}
+  - state{s=jump_2;r=true}
+  - state{s=jump_3}
+  - potion{type=SLOW;duration=12;level=100} @self
+  - delay 12
+  - auraremove{aura=disable_walk}
+  - auraremove{aura=jump_1}
+
+ss_strafe:
+  #Conditions:
+  #- variableInRange{var=skill.meg:side;value=>0.01} castInstead ss_strafer
+  #- variableInRange{var=skill.meg:side;value=<-0.01} castInstead ss_strafel
+  Skills:
+  - state{s=strafe_right;r=true;lo=3} @self
+  - state{s=strafe_left;r=true;lo=3} @self
+ss_strafel:
+  Skills:
+  - state{s=strafe_right;lo=3} @self
+  - state{s=strafe_left;r=true;lo=3} @self
+ss_strafer:
+  Skills:
+  - state{s=strafe_left;lo=3} @self
+  - state{s=strafe_right;r=true;lo=3} @self
+
+ss_autocannon_top:
+  Cooldown: 0.1
+  Conditions:
+  - hasaura{aura=onoff} false
+  - hasaura{aura=safety} false
+  - hasaura{aura=autocannon_alt} castinstead ss_autocannon_bot
+  Skills:
+  - state{mid=walker_new;s=ac_top} @self
+  - Aura{auraName=autocannon_alt;interval=10;duration=1200} @self
+  - effect:particles{p=reddust;color=#000000;size=2;speed=1;a=2;hs=0;vs=0} @modelpart{m=walker_new;p=ac_top;z=-2}
+  - projectile{
+    bulletType=ARROW;arrowType=TRIDENT;onTick=bullet_oT;g=0;v=100;i=1;mr=32;hnp=true;a=0.95;
+    origin=@modelpart{mid=walker_new;pid=ac_top;o=model;z=2;y=-1};
+    fromorigin=true
+    } @modelpart{mid=walker_new;pid=ac_top2;y=0}
+ss_autocannon_bot:
+  Skills:
+  - auraremove{aura=autocannon_alt} @self
+  - state{mid=walker_new;s=ac_bot} @self
+  - effect:particles{p=reddust;color=#000000;size=2;speed=1;a=2;hs=0;vs=0} @modelpart{m=walker_new;p=ac_bot;z=-2}
+  - projectile{
+    bulletType=ARROW;arrowType=TRIDENT;onTick=bullet_oT;g=0;v=100;i=1;mr=32;hnp=true;a=0.95;
+    origin=@modelpart{mid=walker_new;pid=ac_bot;o=model;z=2;y=-1};
+    fromorigin=true
+    } @modelpart{mid=walker_new;pid=ac_bot2;y=0}
+
+TestBoom:
+  Skills:
+  - explosion @self
+
+ss_minigun:
+  Cooldown: 0.35
+  Conditions:
+  - hasaura{aura=onoff} false
+  - hasaura{aura=safety} false
+  Skills:
+  #- effect:particles{p=flash;size=5;speed=0;a=2;hs=0;vs=0;repeat=2;repeatInterval=2} @modelpart{m=walker_new;p=minigun;z=-2}
+  - effect:particles{p=smoke;size=5;speed=0;a=2;hs=0;vs=0;repeat=5;repeatInterval=2} @modelpart{m=walker_new;p=minigun;z=-1}
+  - projectile{
+    bulletType=ARROW;arrowType=SPECTRAL;onTick=bullet_oT;g=0;v=100;i=1;mr=32;hnp=true;a=0.95;repeat=3;repeatInterval=2;
+    origin=@modelpart{mid=walker_new;pid=minigun;o=model;z=2;y=-1};
+    fromorigin=true
+    } @modelpart{mid=walker_new;pid=minigun2;y=0}
+  - state{mid=walker_new;s=minigunspin} @self
+bullet_oT:
+  Skills:
+  #- effect:particles{p=reddust;color=#000000;size=2;amount=1;speed=0} @origin{y=-1}
+  - damage{a=3} @eno{r=1}

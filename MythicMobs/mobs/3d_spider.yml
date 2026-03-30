@@ -1,0 +1,50 @@
+3D_SPIDER:
+  Type: SPIDER
+  Damage: 0
+  DamageModifiers:
+  - FALL -0.000001
+  Faction: MONSTERS
+  Health: 40
+  AIGoalSelectors:
+  - 0 clear
+  - 1 meleeattack
+  - 2 randomstroll
+  AITargetSelectors:
+  - 0 clear
+  - 1 players
+  - 2 hurtbytarget
+  Modules:
+    ThreatTable: true
+  Skills:
+#  - model{mid=spider} @self ~onSpawn
+  - model{mid=spider;n=false;drive=true;ride=true;step=2} @self ~onSpawn
+#  - Aura{auraName=DGSPIDER_MOUNT;interval=10;duration=20;maxStacks=1;onTick=SPEARLEFT_oT;ma=true}
+  #- explosion @mount ~onTimer:10
+  #- message{m="exp mount 10"} @target ~onTimer:10
+#  - mountmodel{mid=walker;mode=walking;driver=true} @trigger ~onInteract
+  #- state{mid=spider;s=hurt} @self ~onDamaged
+#  - state{mid=spider;s=flip} @self ~onInteract
+  #- state{mid=spider;s=grab;remove=true} @self{r=10;conditions=[
+                     #         - mounted false
+                     #         ]} ~onTimer:10
+  #- message{m="grab 10"} @target ~onTimer:10
+  #- skill{s=DGSPIDER_BITE} @ENO{r=3}
+  #- message{m="bite"}  @ENO{r=3}
+  - skill{s=DGSPIDER_LEAP} ~onDamaged
+  #- skill{s=DGSPIDER_LEAPTOTEM} ~onTimer:20
+  #- message{m="leap totem 20"} @target ~onTimer:20
+#  - skill{s=DGSPIDER_WEBTRAIL} ~onTimer:20
+#  - randomskill{skills=DGSPIDER_WEBTRAIL,DGSPIDER_LEAP,DGSPIDER_BITE;sync=true} ~onTimer:30
+  Options: 
+#    NoDamageTicks: 1
+    MovementSpeed: 0.25
+    FollowRange: 20
+    KnockbackResistance: 1
+    Silent: true
+    Despawn: persistent
+#    Invincible: false
+#    PreventBlockInfection: true
+    PreventOtherDrops: true
+    MaxCombatDistance: 100
+    PreventSunburn: true
+#    NoAI: true

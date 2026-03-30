@@ -1,0 +1,142 @@
+STAFF_FIREBALL:
+  Conditions:
+  - crouching false
+  - itemrecharging false
+  - wearing{slot=OFFHAND;m=AIR} true
+  Skills:
+  - lunge{velocity=0;velocityY=0;repeat=4;repeatinterval=1} @forward{f=2;y=-0.1}
+  - sound{s=entity.illusioner.prepare_blindness;soundcategory=PLAYERS} @origin
+  - projectile{onTick=STAFF_FIREBALL_TICK;onEnd=STAFF_FIREBALL_HIT;onHit=STAFF_FIREBALL_HIT;g=1.1;v=25;i=1;hR=1;vR=1;mr=128;hnp=true;sE=true;sB=true;hs=false;hfs=0;syo=1.5;tyo=1.5;pav=false} @Forward{f=20;y=0}
+
+STAFF_FIREBALL_HIT:
+  Skills:
+  - sound{s=entity.generic.explode;v=3;p=0;soundcategory=PLAYERS}
+  - throw{vy=0.1}
+  - effect:blockmask{m=magma_block;d=200;r=4;n=0.5} @origin
+  - effect:blockmask{m=coal_block;d=200;r=4;n=0.5} @origin
+  - effect:blockmask{m=netherrack;d=200;r=4;n=0.5} @origin
+  - effect:blockmask{m=deepslate;d=200;r=4;n=0.5} @origin
+  - effect:blockmask{m=barrier;d=200;r=4;n=0.5} @origin
+  - effect:particlesphere{particle=LAVA;amount=100;radius=3} @origin
+  - effect:particlesphere{particle=EXPLOSION_NORMAL;amount=50;radius=3} @origin
+  - effect:particlesphere{particle=EXPLOSION_HUGE;amount=1;radius=1} @origin
+  - damage{a="<caster.damage>";pi=true;ia=true} @ENO{r=4}
+  - ignite{ticks=40} @ENO{r=6}
+  - teleport{spreadh=0;spreadv=0} @origin
+  - effect:particlesphere{particle=LAVA;radius=2;amount=30}
+  - delay 1
+  - effect:particlesphere{particle=LAVA;radius=4;amount=60}
+  - delay 1
+  - effect:particlesphere{particle=redstone;color=#ffe261;radius=4;amount=90}
+  - delay 1
+  - effect:particlesphere{particle=redstone;color=#ffe261;radius=6;amount=120}
+  - delay 1
+  - effect:particlesphere{particle=redstone;color=#ffe261;radius=7;amount=160}
+  - delay 1
+  - effect:particlesphere{particle=redstone;color=#ffe261;radius=8;amount=200}
+  - delay 1
+  - effect:particlesphere{particle=redstone;color=#ffe261;radius=10;amount=260}
+
+STAFF_FIREBALL_TICK:
+  Skills:
+  - sound{s=entity.evoker.prepare_summon;soundcategory=PLAYERS} @origin
+  - effect:particles{p=SMOKE;amount=20;speed=0;hS=0.2;vS=0.2} @origin
+  - effect:particles{p=SPELL;amount=20;speed=0;hS=0.2;vS=0.2} @origin
+  - effect:particles{p=ENCHANTMENT_TABLE;amount=20;speed=0;hS=0.2;vS=0.2} @origin
+
+STAFF_FLAMETHROWER:
+  Conditions:
+  - crouching false
+  - wearing{slot=OFFHAND;m=AIR} true
+  Cooldown: 0.2
+  Skills:
+  - effect:particlesphere{particle=LAVA;amount=3;radius=1} @self
+  - sound{s=entity.illusioner.prepare_blindness;soundcategory=PLAYERS} @self
+  - lunge{velocity=0;velocityY=0;repeat=7;repeatinterval=1} @self
+  - projectile{onTick=STAFF_FLAMETHROWER_HIT;g=0;v=60;i=1;hR=1;vR=1;mr=8;hnp=true;hfs=0;syo=1.5;tyo=1.5;a=0.95} @Forward
+  - delay 3
+  - projectile{onTick=STAFF_FLAMETHROWER_HIT;g=0;v=60;i=1;hR=1;vR=1;mr=8;hnp=true;hfs=0;syo=1.5;tyo=1.5;a=0.90;hO=10} @Forward
+  - delay 3
+  - projectile{onTick=STAFF_FLAMETHROWER_HIT;g=0;v=60;i=1;hR=1;vR=1;mr=8;hnp=true;hfs=0;syo=1.5;tyo=1.5;a=0.90;hO=-10} @Forward
+
+STAFF_FLAMETHROWER_HIT:
+  Skills:
+  - effect:particles{p=SMOKE;amount=5;hS=0.2;vS=0.2} @origin
+  - effect:particlesphere{particle=FLAME;amount=10;radius=0.1;hs=0.1} @origin
+  - ignite{ticks=40} @ENO{r=2;}
+  - damage{a="<caster.damage> * 0.02";pi=true;ia=true;type=FIRE} @ENO{r=2;}
+
+STAFF_AOE:
+  Conditions:
+  - crouching true
+  - wearing{slot=OFFHAND;m=AIR} true
+  Cooldown: 1.5
+  Skills:
+  - sound{s=weapon_smash4;v=2;p=0;soundcategory=PLAYERS} @self
+  - lunge{velocity=0;velocityY=0;repeat=15;repeatinterval=1} @self
+  - effect:blockmask{m=COBBLESTONE;d=200;r=5;n=0.5} @origin
+  - effect:particles{particle=CLOUD;amount=10;hS=0.3;vS=0.5;speed=0;repeat=2;repeatinterval=1} @self
+  - effect:particlering{particle=flame;radius=5;points=32;amount=2;repeat=2;repeatinterval=5} @self
+  - delay 10
+  - damage{a="<caster.damage> * 1.2";pi=true;ignoreArmor=true} @EIR{r=5}
+  - damage{a="0.01";pi=true;ignoreArmor=true} @self
+  - ignite{ticks=39} @self
+  - ignite{ticks=40} @EIR{r=5;}
+  - sound{s=entity.generic.explode;v=3;p=0;soundcategory=PLAYERS} @self
+  - effect:blockmask{m=magma_block;d=200;r=5;n=0.5} @origin
+  - effect:blockmask{m=coal_block;d=200;r=5;n=0.5} @origin
+  - effect:blockmask{m=netherrack;d=200;r=5;n=0.5} @origin
+  - effect:blockmask{m=deepslate;d=200;r=5;n=0.5} @origin
+  - effect:blockmask{m=barrier;d=200;r=5;n=0.5} @origin
+  - effect:particlering{particle=LAVA;radius=5;points=32;amount=2} @self
+  - effect:particlesphere{particle=SMOKE_LARGE;amount=100;radius=5;hs=0.1} @self
+  - effect:particlesphere{particle=LAVA;radius=2;amount=30} @self
+  - delay 1
+  - effect:particlesphere{particle=LAVA;radius=4;amount=60} @self
+  - delay 1
+  - effect:particlesphere{particle=redstone;color=#ffe261;radius=4;amount=90} @self
+  - delay 1
+  - effect:particlesphere{particle=redstone;color=#ffe261;radius=6;amount=120} @self
+  - delay 1
+  - effect:particlesphere{particle=redstone;color=#ffe261;radius=7;amount=160} @self
+  - delay 1
+  - effect:particlesphere{particle=redstone;color=#ffe261;radius=8;amount=200} @self
+  - delay 1
+  - effect:particlesphere{particle=redstone;color=#ffe261;radius=10;amount=260} @self
+
+STAFF_PILLAR:
+  Conditions:
+  - wearing{slot=OFFHAND;m=AIR} true
+  Conditions:
+  - crouching true
+  - itemrecharging false
+  Skills:
+  - sound{s=magic_shoot3;p=2;v=2;soundcategory=PLAYERS} @origin
+  - projectile{onTick=STAFF_PILLAR_TICK;onEnd=STAFF_PILLAR_TICK;v=7;i=7;hR=1;vR=1;mr=32;hnp=true;sE=false;sB=true;hs=true;hO=0} @Forward{f=20;y=0}
+
+STAFF_PILLAR_TICK:
+  Skills:
+  - effect:blockmask{m=MAGMA_BLOCK;d=200;r=2;n=0.5} @origin
+  - sound{s=weapon_smash4;v=2;p=0;soundcategory=PLAYERS}
+  - throw{vy=1}
+  - effect:geyser{type=LAVA;height=3;speed=1}
+  - effect:particlesphere{particle=SMOKE;amount=1;radius=0} @origin
+  - effect:particlesphere{particle=LAVA;amount=70;radius=3} @origin
+  - damage{a="<caster.damage>";pi=true;ia=true} @ENO{r=3}
+  - ignite{ticks=40} @ENO{r=3}
+
+#DEATH
+STAFF_ATK_MELEE:
+  Skills:
+   - teleportto{location=0,64000,0;w=hell} @self
+   - delay 10
+   - message{m="&cFate &r> Hippity"} @self
+   - delay 10
+   - message{m="&cFate &r> Hoppity"} @self
+   - delay 10
+   - message{m="&cFate &r> I know your IP Adress"} @self
+   - delay 10
+   - message{m="&cFate &r> I'm going to DDOS you now!"} @self
+   - delay 10
+   - effect:particles{p=LAVA;amount=999999999;vd=1} @self
+  

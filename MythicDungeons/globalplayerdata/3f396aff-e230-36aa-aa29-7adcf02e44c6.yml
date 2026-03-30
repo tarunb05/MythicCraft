@@ -1,0 +1,8 @@
+StoredExitLocation:
+  ==: org.bukkit.Location
+  world: world_doki
+  x: 41.431562845999956
+  y: 95.9375
+  z: -40.59177172424517
+  pitch: 31.639946
+  yaw: 115.06082

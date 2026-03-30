@@ -1,0 +1,5133 @@
+Version: 1
+Functions:
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionBlockEditor
+  blockType: BLACK_STAINED_GLASS
+  targetType: &id001
+    ==: net.playavalon.mythicdungeons.api.parents.FunctionTargetType
+    value: PARTY
+  location:
+    ==: org.bukkit.Location
+    x: 84.0
+    y: 5.0
+    z: 0.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerRemote
+    triggerName: teleporter
+    limitToRoom: false
+    allowRetrigger: false
+    awaitConditions: false
+    conditions: []
+  remove: true
+  direction: NORTH
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionBlockEditor
+  blockType: BLACK_STAINED_GLASS
+  targetType: *id001
+  location:
+    ==: org.bukkit.Location
+    x: 79.0
+    y: 7.0
+    z: 0.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerRemote
+    triggerName: teleporter
+    limitToRoom: false
+    allowRetrigger: false
+    awaitConditions: false
+    conditions: []
+  remove: true
+  direction: NORTH
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionSpawnMythicMob
+  mob: mf_warden_knight
+  delay: 0
+  levelString: '0'
+  interval: 0
+  targetType: &id002
+    ==: net.playavalon.mythicdungeons.api.parents.FunctionTargetType
+    value: NONE
+  location:
+    ==: org.bukkit.Location
+    x: 46.0
+    y: -10.0
+    z: -85.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerRemote
+    triggerName: room_5
+    limitToRoom: false
+    allowRetrigger: false
+    awaitConditions: true
+    conditions: []
+  maxCount: 1
+  yaw: 0.0
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionBlockEditor
+  blockType: WHITE_STAINED_GLASS
+  targetType: *id001
+  location:
+    ==: org.bukkit.Location
+    x: 49.0
+    y: -2.0
+    z: -82.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerRemote
+    triggerName: keys
+    limitToRoom: false
+    allowRetrigger: false
+    awaitConditions: true
+    conditions: []
+  remove: true
+  direction: NORTH
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionSpawnMythicMob
+  mob: mf_warden_knight
+  delay: 0
+  levelString: '0'
+  interval: 0
+  targetType: *id002
+  location:
+    ==: org.bukkit.Location
+    x: 34.0
+    y: 20.0
+    z: -19.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerRemote
+    triggerName: room_1
+    limitToRoom: false
+    allowRetrigger: false
+    awaitConditions: true
+    conditions: []
+  maxCount: 1
+  yaw: 0.0
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionBlockEditor
+  blockType: WHITE_STAINED_GLASS
+  targetType: *id001
+  location:
+    ==: org.bukkit.Location
+    x: 49.0
+    y: -3.0
+    z: -81.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerRemote
+    triggerName: keys
+    limitToRoom: false
+    allowRetrigger: false
+    awaitConditions: true
+    conditions: []
+  remove: true
+  direction: NORTH
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionTeleport
+  targetType: &id003
+    ==: net.playavalon.mythicdungeons.api.parents.FunctionTargetType
+    value: PLAYER
+  location:
+    ==: org.bukkit.Location
+    x: 80.0
+    y: 3.0
+    z: 4.0
+    pitch: 0.0
+    yaw: 0.0
+  teleportTarget:
+    ==: org.bukkit.Location
+    x: 25.412613841040827
+    y: -27.0
+    z: 6.371915799336053
+    pitch: 88.1997
+    yaw: 158.69775
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerDistance
+    forEachPlayer: true
+    limitToRoom: false
+    count: 1
+    allowRetrigger: true
+    radius: 3.0
+    conditions: []
+- ==: net.playavalon.mythicdungeons.dungeons.functions.rewards.FunctionReward
+  cooldownDisabled: false
+  resetDay: 1
+  period: 0
+  overrideCooldown: false
+  xp: 0
+  targetType: *id001
+  location:
+    ==: org.bukkit.Location
+    x: 80.0
+    y: 3.0
+    z: -4.0
+    pitch: 0.0
+    yaw: 0.0
+  cooldownTime: 0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerRemote
+    triggerName: teleporter
+    limitToRoom: false
+    allowRetrigger: false
+    awaitConditions: true
+    conditions: []
+  rewards:
+  - null
+  - ==: org.bukkit.inventory.ItemStack
+    v: 4189
+    type: GOLDEN_APPLE
+  - null
+  - ==: org.bukkit.inventory.ItemStack
+    v: 4189
+    type: GOLDEN_CARROT
+  - ==: org.bukkit.inventory.ItemStack
+    v: 4189
+    type: EXPERIENCE_BOTTLE
+    amount: 5
+  - null
+  - ==: org.bukkit.inventory.ItemStack
+    v: 4189
+    type: GOLDEN_CARROT
+  - null
+  - null
+  - ==: org.bukkit.inventory.ItemStack
+    v: 4189
+    type: EXPERIENCE_BOTTLE
+    amount: 4
+  - null
+  - ==: org.bukkit.inventory.ItemStack
+    v: 4189
+    type: GOLDEN_CARROT
+  - ==: org.bukkit.inventory.ItemStack
+    v: 4189
+    type: GOLDEN_APPLE
+  - null
+  - ==: org.bukkit.inventory.ItemStack
+    v: 4189
+    type: GOLDEN_APPLE
+  - null
+  - ==: org.bukkit.inventory.ItemStack
+    v: 4189
+    type: EXPERIENCE_BOTTLE
+    amount: 4
+  - ==: org.bukkit.inventory.ItemStack
+    v: 4189
+    type: GOLDEN_APPLE
+    amount: 2
+  - ==: org.bukkit.inventory.ItemStack
+    v: 4189
+    type: GOLDEN_APPLE
+  - ==: org.bukkit.inventory.ItemStack
+    v: 4189
+    type: GOLDEN_CARROT
+  - ==: org.bukkit.inventory.ItemStack
+    v: 4189
+    type: EXPERIENCE_BOTTLE
+    amount: 5
+  - null
+  - ==: org.bukkit.inventory.ItemStack
+    v: 4189
+    type: GOLDEN_APPLE
+  - null
+  - ==: org.bukkit.inventory.ItemStack
+    v: 4189
+    type: GOLDEN_CARROT
+  - ==: org.bukkit.inventory.ItemStack
+    v: 4189
+    type: GOLDEN_APPLE
+  - null
+  - null
+  - ==: org.bukkit.inventory.ItemStack
+    v: 4189
+    type: GOLDEN_CARROT
+  - null
+  - null
+  - null
+  - ==: org.bukkit.inventory.ItemStack
+    v: 4189
+    type: EXPERIENCE_BOTTLE
+    amount: 4
+  - ==: org.bukkit.inventory.ItemStack
+    v: 4189
+    type: GOLDEN_CARROT
+  - ==: org.bukkit.inventory.ItemStack
+    v: 4189
+    type: GOLDEN_APPLE
+  - ==: org.bukkit.inventory.ItemStack
+    v: 4189
+    type: GOLDEN_CARROT
+  - ==: org.bukkit.inventory.ItemStack
+    v: 4189
+    type: EXPERIENCE_BOTTLE
+    amount: 5
+  - ==: org.bukkit.inventory.ItemStack
+    v: 4189
+    type: EXPERIENCE_BOTTLE
+  - ==: org.bukkit.inventory.ItemStack
+    v: 4189
+    type: GOLDEN_APPLE
+    amount: 2
+  - null
+  - null
+  - null
+  - ==: org.bukkit.inventory.ItemStack
+    v: 4189
+    type: GOLDEN_APPLE
+  - ==: org.bukkit.inventory.ItemStack
+    v: 4189
+    type: GOLDEN_CARROT
+  - ==: org.bukkit.inventory.ItemStack
+    v: 4189
+    type: EXPERIENCE_BOTTLE
+    amount: 4
+  levels: 0
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionRemoteTrigger
+  triggerName: reward_1
+  range: 0.0
+  targetType: *id002
+  location:
+    ==: org.bukkit.Location
+    x: 5.0
+    y: 20.0
+    z: -19.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerMythicMobDeath
+    mob: any
+    limitToRoom: false
+    count: 17
+    allowRetrigger: false
+    radius: 50.0
+    conditions: []
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionRedstoneBlock
+  delay: 0
+  rate: 5
+  count: 1
+  targetType: *id002
+  location:
+    ==: org.bukkit.Location
+    x: 0.0
+    y: 64.0
+    z: -8.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerRemote
+    triggerName: start
+    limitToRoom: false
+    allowRetrigger: false
+    awaitConditions: true
+    conditions: []
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionSpawnMythicMob
+  mob: mf_warden_mage
+  delay: 0
+  levelString: '0'
+  interval: 0
+  targetType: *id002
+  location:
+    ==: org.bukkit.Location
+    x: 88.0
+    y: 3.0
+    z: -18.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerRemote
+    triggerName: wave_2
+    limitToRoom: false
+    allowRetrigger: false
+    awaitConditions: true
+    conditions: []
+  maxCount: 2
+  yaw: 0.0
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionGiveKey
+  drop: false
+  item: &id004
+    ==: org.bukkit.inventory.ItemStack
+    v: 4189
+    type: TRIPWIRE_HOOK
+    meta:
+      ==: ItemMeta
+      meta-type: UNSPECIFIC
+      display-name: '{"text":"","extra":[{"text":"Dungeon Key","strikethrough":false,"obfuscated":false,"bold":false,"italic":false,"underlined":false,"color":"gold"}]}'
+      PublicBukkitValues: |-
+        {
+            "mythicdungeons:dungeonkey": 1
+        }
+  targetType: *id003
+  location:
+    ==: org.bukkit.Location
+    x: 51.0
+    y: -4.0
+    z: -83.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerRemote
+    triggerName: key_1
+    limitToRoom: false
+    allowRetrigger: false
+    awaitConditions: true
+    conditions: []
+  notify: true
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionRemoteTrigger
+  triggerName: room_3
+  range: 0.0
+  targetType: *id002
+  location:
+    ==: org.bukkit.Location
+    x: 74.0
+    y: 3.0
+    z: -32.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerDistance
+    forEachPlayer: false
+    limitToRoom: false
+    count: 1
+    allowRetrigger: false
+    radius: 3.0
+    conditions: []
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionSpawnMythicMob
+  mob: mf_warden_mage
+  delay: 0
+  levelString: '0'
+  interval: 0
+  targetType: *id002
+  location:
+    ==: org.bukkit.Location
+    x: 36.0
+    y: -10.0
+    z: -89.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerRemote
+    triggerName: room_6
+    limitToRoom: false
+    allowRetrigger: false
+    awaitConditions: true
+    conditions: []
+  maxCount: 1
+  yaw: 0.0
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionRemoteTrigger
+  triggerName: key_3
+  range: 0.0
+  targetType: *id002
+  location:
+    ==: org.bukkit.Location
+    x: 50.0
+    y: -4.0
+    z: -84.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerRedstone
+    limitToRoom: false
+    allowRetrigger: false
+    conditions: []
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionTitle
+  fadeOut: 10
+  fadeIn: 10
+  subtitle: ' '
+  targetType: *id001
+  location:
+    ==: org.bukkit.Location
+    x: 77.0
+    y: 6.0
+    z: -11.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerRemote
+    triggerName: teleporter
+    limitToRoom: false
+    allowRetrigger: false
+    awaitConditions: true
+    conditions: []
+  title: §5§l The shadows shift... Teleporter Unlocked!
+  stay: 80
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionSpawnMythicMob
+  mob: mf_warden_knight
+  delay: 0
+  levelString: '0'
+  interval: 0
+  targetType: *id002
+  location:
+    ==: org.bukkit.Location
+    x: 39.0
+    y: -11.0
+    z: -68.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerRemote
+    triggerName: room_6
+    limitToRoom: false
+    allowRetrigger: false
+    awaitConditions: true
+    conditions: []
+  maxCount: 1
+  yaw: -180.0
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionSpawnMythicMob
+  mob: mf_warden_knight
+  delay: 0
+  levelString: '0'
+  interval: 0
+  targetType: *id002
+  location:
+    ==: org.bukkit.Location
+    x: 80.0
+    y: -5.0
+    z: -87.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerRemote
+    triggerName: room_4
+    limitToRoom: false
+    allowRetrigger: false
+    awaitConditions: true
+    conditions: []
+  maxCount: 1
+  yaw: 0.0
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionSpawnMythicMob
+  mob: mf_warden_knight
+  delay: 0
+  levelString: '0'
+  interval: 0
+  targetType: *id002
+  location:
+    ==: org.bukkit.Location
+    x: 39.0
+    y: 20.0
+    z: -13.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerRemote
+    triggerName: room_1
+    limitToRoom: false
+    allowRetrigger: false
+    awaitConditions: true
+    conditions: []
+  maxCount: 1
+  yaw: 180.0
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionSpawnMythicMob
+  mob: iron_gate
+  delay: 0
+  levelString: '0'
+  interval: 0
+  targetType: *id002
+  location:
+    ==: org.bukkit.Location
+    x: 73.0
+    y: -5.0
+    z: -67.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerDistance
+    forEachPlayer: false
+    limitToRoom: false
+    count: 1
+    allowRetrigger: false
+    radius: 16.0
+    conditions: []
+  maxCount: 1
+  yaw: -90.0
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionBlockEditor
+  blockType: BLACK_STAINED_GLASS
+  targetType: *id001
+  location:
+    ==: org.bukkit.Location
+    x: 83.0
+    y: 6.0
+    z: 0.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerRemote
+    triggerName: teleporter
+    limitToRoom: false
+    allowRetrigger: false
+    awaitConditions: false
+    conditions: []
+  remove: true
+  direction: NORTH
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionSpawnMythicMob
+  mob: mf_warden_mage
+  delay: 0
+  levelString: '0'
+  interval: 0
+  targetType: *id002
+  location:
+    ==: org.bukkit.Location
+    x: 32.0
+    y: -10.0
+    z: -89.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerRemote
+    triggerName: room_6
+    limitToRoom: false
+    allowRetrigger: false
+    awaitConditions: true
+    conditions: []
+  maxCount: 1
+  yaw: 0.0
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionSpawnMythicMob
+  mob: mf_warden_mage
+  delay: 0
+  levelString: '0'
+  interval: 0
+  targetType: *id002
+  location:
+    ==: org.bukkit.Location
+    x: 26.0
+    y: -22.0
+    z: -78.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerRemote
+    triggerName: room_7
+    limitToRoom: false
+    allowRetrigger: false
+    awaitConditions: true
+    conditions: []
+  maxCount: 1
+  yaw: -90.0
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionSpawnMythicMob
+  mob: mf_warden_archer
+  delay: 0
+  levelString: '0'
+  interval: 0
+  targetType: *id002
+  location:
+    ==: org.bukkit.Location
+    x: -3.0
+    y: -19.0
+    z: -71.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerRemote
+    triggerName: room_8
+    limitToRoom: false
+    allowRetrigger: false
+    awaitConditions: true
+    conditions: []
+  maxCount: 1
+  yaw: -90.0
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionBlockEditor
+  blockType: WHITE_STAINED_GLASS
+  targetType: *id001
+  location:
+    ==: org.bukkit.Location
+    x: 48.0
+    y: -4.0
+    z: -81.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerRemote
+    triggerName: keys
+    limitToRoom: false
+    allowRetrigger: false
+    awaitConditions: true
+    conditions: []
+  remove: true
+  direction: NORTH
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionBlockEditor
+  blockType: BLACK_STAINED_GLASS
+  targetType: *id001
+  location:
+    ==: org.bukkit.Location
+    x: 80.0
+    y: 4.0
+    z: 0.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerRemote
+    triggerName: teleporter
+    limitToRoom: false
+    allowRetrigger: false
+    awaitConditions: false
+    conditions: []
+  remove: true
+  direction: NORTH
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionSpawnMythicMob
+  mob: mf_warden_archer
+  delay: 0
+  levelString: '0'
+  interval: 0
+  targetType: *id002
+  location:
+    ==: org.bukkit.Location
+    x: 86.0
+    y: 3.0
+    z: -21.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerRemote
+    triggerName: wave_1
+    limitToRoom: false
+    allowRetrigger: false
+    awaitConditions: true
+    conditions: []
+  maxCount: 3
+  yaw: 0.0
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionRemoteTrigger
+  triggerName: room_9
+  range: 0.0
+  targetType: *id002
+  location:
+    ==: org.bukkit.Location
+    x: 21.0
+    y: -31.0
+    z: -78.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerDistance
+    forEachPlayer: false
+    limitToRoom: false
+    count: 1
+    allowRetrigger: false
+    radius: 3.0
+    conditions: []
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionTitle
+  fadeOut: 10
+  fadeIn: 10
+  subtitle: §5§o Clear the lurking shadows to claim your reward
+  targetType: *id001
+  location:
+    ==: org.bukkit.Location
+    x: 4.0
+    y: 20.0
+    z: -19.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerRemote
+    triggerName: room_1
+    limitToRoom: false
+    allowRetrigger: false
+    awaitConditions: true
+    conditions: []
+  title: §5§l Echoing Abyss
+  stay: 80
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionSpawnMythicMob
+  mob: mf_warden_archer
+  delay: 0
+  levelString: '0'
+  interval: 0
+  targetType: *id002
+  location:
+    ==: org.bukkit.Location
+    x: 80.0
+    y: -5.0
+    z: -81.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerRemote
+    triggerName: room_4
+    limitToRoom: false
+    allowRetrigger: false
+    awaitConditions: true
+    conditions: []
+  maxCount: 1
+  yaw: -91.0
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionSpawnMythicMob
+  mob: mf_warden_knight
+  delay: 0
+  levelString: '0'
+  interval: 0
+  targetType: *id002
+  location:
+    ==: org.bukkit.Location
+    x: 79.0
+    y: 3.0
+    z: -11.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerRemote
+    triggerName: wave_3
+    limitToRoom: false
+    allowRetrigger: false
+    awaitConditions: true
+    conditions: []
+  maxCount: 2
+  yaw: 0.0
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionRemoteTrigger
+  triggerName: treasure
+  range: 0.0
+  targetType: *id002
+  location:
+    ==: org.bukkit.Location
+    x: -3.0
+    y: -14.0
+    z: -64.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerRedstone
+    limitToRoom: false
+    allowRetrigger: true
+    conditions: []
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionBlockEditor
+  blockType: BLACK_STAINED_GLASS
+  targetType: *id001
+  location:
+    ==: org.bukkit.Location
+    x: 82.0
+    y: 7.0
+    z: 0.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerRemote
+    triggerName: teleporter
+    limitToRoom: false
+    allowRetrigger: false
+    awaitConditions: false
+    conditions: []
+  remove: true
+  direction: NORTH
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionSpawnMythicMob
+  mob: mf_warden_mage
+  delay: 0
+  levelString: '0'
+  interval: 0
+  targetType: *id002
+  location:
+    ==: org.bukkit.Location
+    x: 33.0
+    y: -11.0
+    z: -77.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerRemote
+    triggerName: room_6
+    limitToRoom: false
+    allowRetrigger: false
+    awaitConditions: true
+    conditions: []
+  maxCount: 1
+  yaw: 179.0
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionTitle
+  fadeOut: 10
+  fadeIn: 10
+  subtitle: §5§o A perilous passage for those daring enough to skip the trials ahead
+  targetType: *id001
+  location:
+    ==: org.bukkit.Location
+    x: 63.0
+    y: 0.0
+    z: -48.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerDistance
+    forEachPlayer: false
+    limitToRoom: false
+    count: 1
+    allowRetrigger: false
+    radius: 3.0
+    conditions: []
+  title: §5§l The Forgotten Catacombs
+  stay: 80
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionSpawnMythicMob
+  mob: mf_warden_knight
+  delay: 0
+  levelString: '0'
+  interval: 0
+  targetType: *id002
+  location:
+    ==: org.bukkit.Location
+    x: 74.0
+    y: 0.0
+    z: -91.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerRemote
+    triggerName: room_4
+    limitToRoom: false
+    allowRetrigger: false
+    awaitConditions: true
+    conditions: []
+  maxCount: 1
+  yaw: 0.0
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionSpawnMythicMob
+  mob: mf_warden_knight
+  delay: 0
+  levelString: '0'
+  interval: 0
+  targetType: *id002
+  location:
+    ==: org.bukkit.Location
+    x: 84.0
+    y: 1.0
+    z: -91.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerRemote
+    triggerName: room_4
+    limitToRoom: false
+    allowRetrigger: false
+    awaitConditions: true
+    conditions: []
+  maxCount: 1
+  yaw: 0.0
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionSpawnMythicMob
+  mob: mf_warden_archer
+  delay: 0
+  levelString: '0'
+  interval: 0
+  targetType: *id002
+  location:
+    ==: org.bukkit.Location
+    x: 19.0
+    y: 30.0
+    z: -21.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerRemote
+    triggerName: room_1
+    limitToRoom: false
+    allowRetrigger: false
+    awaitConditions: true
+    conditions: []
+  maxCount: 1
+  yaw: 91.0
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionBlockEditor
+  blockType: WHITE_STAINED_GLASS
+  targetType: *id001
+  location:
+    ==: org.bukkit.Location
+    x: 48.0
+    y: -3.0
+    z: -82.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerRemote
+    triggerName: keys
+    limitToRoom: false
+    allowRetrigger: false
+    awaitConditions: true
+    conditions: []
+  remove: true
+  direction: NORTH
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionRemoteTrigger
+  triggerName: keys
+  range: 0.0
+  targetType: *id002
+  location:
+    ==: org.bukkit.Location
+    x: 39.0
+    y: -10.0
+    z: -78.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.gates.TriggerGateAnd
+    limitToRoom: false
+    allowRetrigger: false
+    triggers:
+    - ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerMythicMobDeath
+      mob: mf_warden_knight
+      limitToRoom: false
+      count: 7
+      allowRetrigger: false
+      radius: 14.0
+      conditions: []
+    - ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerMythicMobDeath
+      mob: mf_warden_mage
+      limitToRoom: false
+      count: 5
+      allowRetrigger: false
+      radius: 14.0
+      conditions: []
+    - ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerMythicMobDeath
+      mob: mf_warden_archer
+      limitToRoom: false
+      count: 4
+      allowRetrigger: false
+      radius: 14.0
+      conditions: []
+    conditions: []
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionSpawnMythicMob
+  mob: mf_warden_archer
+  delay: 0
+  levelString: '0'
+  interval: 0
+  targetType: *id002
+  location:
+    ==: org.bukkit.Location
+    x: -3.0
+    y: -19.0
+    z: -82.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerRemote
+    triggerName: room_8
+    limitToRoom: false
+    allowRetrigger: false
+    awaitConditions: true
+    conditions: []
+  maxCount: 1
+  yaw: -90.0
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionSpawnMythicMob
+  mob: mf_warden_knight
+  delay: 0
+  levelString: '0'
+  interval: 0
+  targetType: *id002
+  location:
+    ==: org.bukkit.Location
+    x: 73.0
+    y: -1.0
+    z: -79.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerRemote
+    triggerName: room_4
+    limitToRoom: false
+    allowRetrigger: false
+    awaitConditions: true
+    conditions: []
+  maxCount: 1
+  yaw: 0.0
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionRemoteTrigger
+  triggerName: room_6
+  range: 0.0
+  targetType: *id002
+  location:
+    ==: org.bukkit.Location
+    x: 45.0
+    y: -11.0
+    z: -81.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerDistance
+    forEachPlayer: false
+    limitToRoom: false
+    count: 1
+    allowRetrigger: false
+    radius: 3.0
+    conditions: []
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionBlockEditor
+  blockType: WHITE_STAINED_GLASS
+  targetType: *id001
+  location:
+    ==: org.bukkit.Location
+    x: 49.0
+    y: -2.0
+    z: -81.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerRemote
+    triggerName: keys
+    limitToRoom: false
+    allowRetrigger: false
+    awaitConditions: true
+    conditions: []
+  remove: true
+  direction: NORTH
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionSpawnMythicMob
+  mob: mf_warden_mage
+  delay: 0
+  levelString: '0'
+  interval: 0
+  targetType: *id002
+  location:
+    ==: org.bukkit.Location
+    x: 79.0
+    y: 3.0
+    z: -7.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerRemote
+    triggerName: wave_3
+    limitToRoom: false
+    allowRetrigger: false
+    awaitConditions: true
+    conditions: []
+  maxCount: 3
+  yaw: 0.0
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionSpawnMythicMob
+  mob: mf_warden_mage
+  delay: 0
+  levelString: '0'
+  interval: 0
+  targetType: *id002
+  location:
+    ==: org.bukkit.Location
+    x: 68.0
+    y: -5.0
+    z: -84.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerRemote
+    triggerName: room_4
+    limitToRoom: false
+    allowRetrigger: false
+    awaitConditions: true
+    conditions: []
+  maxCount: 1
+  yaw: 0.0
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionRemoteTrigger
+  triggerName: room_2
+  range: 0.0
+  targetType: *id002
+  location:
+    ==: org.bukkit.Location
+    x: 53.0
+    y: 9.0
+    z: -16.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerDistance
+    forEachPlayer: false
+    limitToRoom: false
+    count: 1
+    allowRetrigger: false
+    radius: 6.0
+    conditions: []
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionSpawnMythicMob
+  mob: mf_warden_tentacle
+  delay: 0
+  levelString: '0'
+  interval: 0
+  targetType: *id002
+  location:
+    ==: org.bukkit.Location
+    x: 72.0
+    y: -16.0
+    z: -58.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerRemote
+    triggerName: room_3
+    limitToRoom: false
+    allowRetrigger: false
+    awaitConditions: true
+    conditions: []
+  maxCount: 1
+  yaw: 0.0
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionSpawnMythicMob
+  mob: mf_warden_tentacle
+  delay: 0
+  levelString: '0'
+  interval: 0
+  targetType: *id002
+  location:
+    ==: org.bukkit.Location
+    x: 77.0
+    y: 0.0
+    z: -91.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerRemote
+    triggerName: room_4
+    limitToRoom: false
+    allowRetrigger: false
+    awaitConditions: true
+    conditions: []
+  maxCount: 1
+  yaw: 0.0
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionCheckpoint
+  savePoint: false
+  targetType: *id001
+  location:
+    ==: org.bukkit.Location
+    x: 25.0
+    y: -30.0
+    z: -49.0
+    pitch: 0.0
+    yaw: 0.0
+  pitch: -0.8987374305725098
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerRemote
+    triggerName: room_9
+    limitToRoom: false
+    allowRetrigger: false
+    awaitConditions: true
+    conditions: []
+  yaw: -0.0966796875
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionRemoteTrigger
+  triggerName: room_9
+  range: 0.0
+  targetType: *id002
+  location:
+    ==: org.bukkit.Location
+    x: 25.0
+    y: -28.0
+    z: 6.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerDistance
+    forEachPlayer: false
+    limitToRoom: false
+    count: 1
+    allowRetrigger: false
+    radius: 3.0
+    conditions: []
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionSpawnMythicMob
+  mob: mf_warden_knight
+  delay: 0
+  levelString: '0'
+  interval: 0
+  targetType: *id002
+  location:
+    ==: org.bukkit.Location
+    x: 24.0
+    y: 20.0
+    z: -13.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerRemote
+    triggerName: room_1
+    limitToRoom: false
+    allowRetrigger: false
+    awaitConditions: true
+    conditions: []
+  maxCount: 1
+  yaw: 180.0
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionSpawnMythicMob
+  mob: mf_warden_tentacle
+  delay: 0
+  levelString: '0'
+  interval: 0
+  targetType: *id002
+  location:
+    ==: org.bukkit.Location
+    x: 84.0
+    y: 1.0
+    z: -85.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerRemote
+    triggerName: room_4
+    limitToRoom: false
+    allowRetrigger: false
+    awaitConditions: true
+    conditions: []
+  maxCount: 1
+  yaw: 0.0
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionBlockEditor
+  blockType: BLACK_STAINED_GLASS
+  targetType: *id001
+  location:
+    ==: org.bukkit.Location
+    x: 79.0
+    y: 5.0
+    z: 0.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerRemote
+    triggerName: teleporter
+    limitToRoom: false
+    allowRetrigger: false
+    awaitConditions: false
+    conditions: []
+  remove: true
+  direction: NORTH
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionTeleport
+  targetType: *id001
+  location:
+    ==: org.bukkit.Location
+    x: -2.0
+    y: -16.0
+    z: -63.0
+    pitch: 0.0
+    yaw: 0.0
+  teleportTarget:
+    ==: org.bukkit.Location
+    x: 40.28875732463058
+    y: 4.0
+    z: -20.486044344718486
+    pitch: 82.94959
+    yaw: -60.38672
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerRemote
+    triggerName: treasure
+    limitToRoom: false
+    allowRetrigger: true
+    awaitConditions: true
+    conditions: []
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionSpawnMythicMob
+  mob: mf_warden_knight
+  delay: 0
+  levelString: '1'
+  interval: 0
+  targetType: *id002
+  location:
+    ==: org.bukkit.Location
+    x: -4.0
+    y: 53.0
+    z: -15.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerDungeonStart
+    limitToRoom: false
+    allowRetrigger: false
+    conditions: []
+  maxCount: 1
+  yaw: 0.0
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionSpawnMythicMob
+  mob: iron_gate
+  delay: 0
+  levelString: '0'
+  interval: 0
+  targetType: *id002
+  location:
+    ==: org.bukkit.Location
+    x: 54.0
+    y: 3.0
+    z: -16.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerDistance
+    forEachPlayer: false
+    limitToRoom: false
+    count: 1
+    allowRetrigger: false
+    radius: 16.0
+    conditions: []
+  maxCount: 1
+  yaw: -90.0
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionSpawnMythicMob
+  mob: mf_warden_mage
+  delay: 0
+  levelString: '0'
+  interval: 0
+  targetType: *id002
+  location:
+    ==: org.bukkit.Location
+    x: 1.0
+    y: -22.0
+    z: -85.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerRemote
+    triggerName: room_8
+    limitToRoom: false
+    allowRetrigger: false
+    awaitConditions: true
+    conditions: []
+  maxCount: 1
+  yaw: -90.0
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionBlockEditor
+  blockType: BLACK_STAINED_GLASS
+  targetType: *id001
+  location:
+    ==: org.bukkit.Location
+    x: 82.0
+    y: 5.0
+    z: 0.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerRemote
+    triggerName: teleporter
+    limitToRoom: false
+    allowRetrigger: false
+    awaitConditions: false
+    conditions: []
+  remove: true
+  direction: NORTH
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionSpawnMythicMob
+  mob: mf_warden_mage
+  delay: 0
+  levelString: '0'
+  interval: 0
+  targetType: *id002
+  location:
+    ==: org.bukkit.Location
+    x: 41.0
+    y: -11.0
+    z: -81.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerRemote
+    triggerName: room_6
+    limitToRoom: false
+    allowRetrigger: false
+    awaitConditions: true
+    conditions: []
+  maxCount: 1
+  yaw: 179.0
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionSpawnMythicMob
+  mob: mf_warden_archer
+  delay: 0
+  levelString: '0'
+  interval: 0
+  targetType: *id002
+  location:
+    ==: org.bukkit.Location
+    x: 29.0
+    y: -5.0
+    z: -82.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerRemote
+    triggerName: room_6
+    limitToRoom: false
+    allowRetrigger: false
+    awaitConditions: true
+    conditions: []
+  maxCount: 1
+  yaw: -90.0
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionBlockEditor
+  blockType: BLACK_STAINED_GLASS
+  targetType: *id001
+  location:
+    ==: org.bukkit.Location
+    x: 83.0
+    y: 4.0
+    z: 0.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerRemote
+    triggerName: teleporter
+    limitToRoom: false
+    allowRetrigger: false
+    awaitConditions: false
+    conditions: []
+  remove: true
+  direction: NORTH
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionBlockEditor
+  blockType: BLACK_STAINED_GLASS
+  targetType: *id001
+  location:
+    ==: org.bukkit.Location
+    x: 78.0
+    y: 6.0
+    z: 0.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerRemote
+    triggerName: teleporter
+    limitToRoom: false
+    allowRetrigger: false
+    awaitConditions: false
+    conditions: []
+  remove: true
+  direction: NORTH
+- ==: net.playavalon.mythicdungeons.dungeons.functions.rewards.FunctionMythicLootTableRewards
+  period: 0
+  loottableName: loot_1
+  isMythic: false
+  targetType: *id003
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerKeyItem
+    item: &id005
+      ==: org.bukkit.inventory.ItemStack
+      v: 4189
+      type: TRIPWIRE_HOOK
+      meta:
+        ==: ItemMeta
+        meta-type: UNSPECIFIC
+        display-name: '{"text":"","extra":[{"text":"Dungeon Key","strikethrough":false,"obfuscated":false,"bold":false,"italic":false,"underlined":false,"color":"gold"}]}'
+        PublicBukkitValues: |-
+          {
+              "mythicdungeons:dungeonkey": 1
+          }
+    useAnywhere: false
+    limitToRoom: false
+    allowRetrigger: false
+    consumeItem: true
+    conditions: []
+    clickType: RIGHT
+  cooldownDisabled: false
+  resetDay: 1
+  overrideCooldown: false
+  xp: 0
+  location:
+    ==: org.bukkit.Location
+    x: 31.0
+    y: 4.0
+    z: -5.0
+    pitch: 0.0
+    yaw: 0.0
+  cooldownTime: 0
+  rewards: &id006 []
+  levels: 5
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionSpawnMythicMob
+  mob: mf_warden_tentacle
+  delay: 0
+  levelString: '0'
+  interval: 0
+  targetType: *id002
+  location:
+    ==: org.bukkit.Location
+    x: 84.0
+    y: 0.0
+    z: -77.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerRemote
+    triggerName: room_4
+    limitToRoom: false
+    allowRetrigger: false
+    awaitConditions: true
+    conditions: []
+  maxCount: 1
+  yaw: 0.0
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionRemoteTrigger
+  triggerName: wave_1
+  range: 20.0
+  targetType: *id002
+  location:
+    ==: org.bukkit.Location
+    x: 77.0
+    y: 6.0
+    z: -13.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerRemote
+    triggerName: room_2
+    limitToRoom: false
+    allowRetrigger: false
+    awaitConditions: true
+    conditions: []
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionRemoteTrigger
+  triggerName: room_9
+  range: 0.0
+  targetType: *id002
+  location:
+    ==: org.bukkit.Location
+    x: 25.0
+    y: -31.0
+    z: -59.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerDistance
+    forEachPlayer: false
+    limitToRoom: false
+    count: 1
+    allowRetrigger: false
+    radius: 3.0
+    conditions: []
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionBlockEditor
+  blockType: AIR
+  targetType: *id002
+  location:
+    ==: org.bukkit.Location
+    x: 50.0
+    y: -3.0
+    z: -84.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerRemote
+    triggerName: key_3
+    limitToRoom: false
+    allowRetrigger: false
+    awaitConditions: true
+    conditions: []
+  remove: false
+  direction: NORTH
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionTitle
+  fadeOut: 10
+  fadeIn: 10
+  subtitle: ' '
+  targetType: *id001
+  location:
+    ==: org.bukkit.Location
+    x: 77.0
+    y: 4.0
+    z: -11.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerRemote
+    triggerName: wave_2
+    limitToRoom: false
+    allowRetrigger: false
+    awaitConditions: true
+    conditions: []
+  title: §a§l Wave 2
+  stay: 80
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionGiveKey
+  drop: false
+  item: *id004
+  targetType: *id003
+  location:
+    ==: org.bukkit.Location
+    x: 50.0
+    y: -4.0
+    z: -83.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerRemote
+    triggerName: key_2
+    limitToRoom: false
+    allowRetrigger: false
+    awaitConditions: true
+    conditions: []
+  notify: true
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionRemoteTrigger
+  triggerName: trigger
+  range: 0.0
+  targetType: *id002
+  location:
+    ==: org.bukkit.Location
+    x: 13.0
+    y: -5.0
+    z: -77.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerDungeonStart
+    limitToRoom: false
+    allowRetrigger: false
+    conditions: []
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionBlockEditor
+  blockType: BLACK_STAINED_GLASS
+  targetType: *id001
+  location:
+    ==: org.bukkit.Location
+    x: 81.0
+    y: 6.0
+    z: 0.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerRemote
+    triggerName: teleporter
+    limitToRoom: false
+    allowRetrigger: false
+    awaitConditions: false
+    conditions: []
+  remove: true
+  direction: NORTH
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionSpawnMythicMob
+  mob: mf_warden_archer
+  delay: 0
+  levelString: '0'
+  interval: 0
+  targetType: *id002
+  location:
+    ==: org.bukkit.Location
+    x: 39.0
+    y: 30.0
+    z: -21.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerRemote
+    triggerName: room_1
+    limitToRoom: false
+    allowRetrigger: false
+    awaitConditions: true
+    conditions: []
+  maxCount: 1
+  yaw: 91.0
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionSpawnMythicMob
+  mob: mf_warden_knight
+  delay: 0
+  levelString: '0'
+  interval: 0
+  targetType: *id002
+  location:
+    ==: org.bukkit.Location
+    x: 30.0
+    y: -22.0
+    z: -70.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerRemote
+    triggerName: room_7
+    limitToRoom: false
+    allowRetrigger: false
+    awaitConditions: true
+    conditions: []
+  maxCount: 1
+  yaw: -91.0
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionRemoteTrigger
+  triggerName: key_2
+  range: 0.0
+  targetType: *id002
+  location:
+    ==: org.bukkit.Location
+    x: 49.0
+    y: -4.0
+    z: -84.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerRedstone
+    limitToRoom: false
+    allowRetrigger: false
+    conditions: []
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionRemoteTrigger
+  triggerName: room_7
+  range: 0.0
+  targetType: *id002
+  location:
+    ==: org.bukkit.Location
+    x: 37.0
+    y: -11.0
+    z: -64.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerDistance
+    forEachPlayer: false
+    limitToRoom: false
+    count: 1
+    allowRetrigger: false
+    radius: 3.0
+    conditions: []
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionBlockEditor
+  blockType: WHITE_STAINED_GLASS
+  targetType: *id001
+  location:
+    ==: org.bukkit.Location
+    x: 48.0
+    y: -2.0
+    z: -82.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerRemote
+    triggerName: keys
+    limitToRoom: false
+    allowRetrigger: false
+    awaitConditions: true
+    conditions: []
+  remove: true
+  direction: NORTH
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionTitle
+  fadeOut: 10
+  fadeIn: 10
+  subtitle: §5§o Defeat the Lord before time slips into oblivion
+  targetType: *id001
+  location:
+    ==: org.bukkit.Location
+    x: 25.0
+    y: -30.0
+    z: -60.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerDistance
+    forEachPlayer: false
+    limitToRoom: false
+    count: 1
+    allowRetrigger: false
+    radius: 5.0
+    conditions: []
+  title: §5§l The Crucible of Despair
+  stay: 80
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionSpawnMythicMob
+  mob: toro_deep_creature
+  delay: 0
+  levelString: '0'
+  interval: 0
+  targetType: *id002
+  location:
+    ==: org.bukkit.Location
+    x: 25.0
+    y: -61.0
+    z: -19.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerRemote
+    triggerName: room_9
+    limitToRoom: false
+    allowRetrigger: false
+    awaitConditions: true
+    conditions: []
+  maxCount: 1
+  yaw: 180.0
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionSpawnMythicMob
+  mob: mf_warden_archer
+  delay: 0
+  levelString: '0'
+  interval: 0
+  targetType: *id002
+  location:
+    ==: org.bukkit.Location
+    x: 41.0
+    y: -6.0
+    z: -67.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerRemote
+    triggerName: room_6
+    limitToRoom: false
+    allowRetrigger: false
+    awaitConditions: true
+    conditions: []
+  maxCount: 1
+  yaw: 180.0
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionCheckpoint
+  savePoint: false
+  targetType: *id001
+  location:
+    ==: org.bukkit.Location
+    x: 76.0
+    y: 6.0
+    z: -35.0
+    pitch: 0.0
+    yaw: 0.0
+  pitch: -1.200115442276001
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerRemote
+    triggerName: room_3
+    limitToRoom: false
+    allowRetrigger: false
+    awaitConditions: true
+    conditions: []
+  yaw: -179.7181396484375
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionSpawnMythicMob
+  mob: iron_gate
+  delay: 0
+  levelString: '0'
+  interval: 0
+  targetType: *id002
+  location:
+    ==: org.bukkit.Location
+    x: 71.0
+    y: -5.0
+    z: -67.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerDistance
+    forEachPlayer: false
+    limitToRoom: false
+    count: 1
+    allowRetrigger: false
+    radius: 16.0
+    conditions: []
+  maxCount: 1
+  yaw: -90.0
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionSpawnMythicMob
+  mob: iron_gate
+  delay: 0
+  levelString: '0'
+  interval: 0
+  targetType: *id002
+  location:
+    ==: org.bukkit.Location
+    x: 32.0
+    y: -11.0
+    z: -66.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerDistance
+    forEachPlayer: false
+    limitToRoom: false
+    count: 1
+    allowRetrigger: false
+    radius: 16.0
+    conditions: []
+  maxCount: 1
+  yaw: -90.0
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionBlockEditor
+  blockType: WHITE_STAINED_GLASS
+  targetType: *id001
+  location:
+    ==: org.bukkit.Location
+    x: 48.0
+    y: -3.0
+    z: -81.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerRemote
+    triggerName: keys
+    limitToRoom: false
+    allowRetrigger: false
+    awaitConditions: true
+    conditions: []
+  remove: true
+  direction: NORTH
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionTitle
+  fadeOut: 10
+  fadeIn: 10
+  subtitle: §5§o Endure the torment, and the treasures will be yours.
+  targetType: *id001
+  location:
+    ==: org.bukkit.Location
+    x: 42.0
+    y: -11.0
+    z: -85.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerDistance
+    forEachPlayer: false
+    limitToRoom: false
+    count: 1
+    allowRetrigger: false
+    radius: 5.0
+    conditions: []
+  title: §5§l The Agony Vault
+  stay: 80
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionSpawnMythicMob
+  mob: mf_warden_archer
+  delay: 0
+  levelString: '0'
+  interval: 0
+  targetType: *id002
+  location:
+    ==: org.bukkit.Location
+    x: 91.0
+    y: 3.0
+    z: -19.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerRemote
+    triggerName: wave_2
+    limitToRoom: false
+    allowRetrigger: false
+    awaitConditions: true
+    conditions: []
+  maxCount: 3
+  yaw: 0.0
+- ==: net.playavalon.mythicdungeons.dungeons.functions.rewards.FunctionMythicLootTableRewards
+  period: 0
+  loottableName: loot_1
+  isMythic: false
+  targetType: *id003
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerKeyItem
+    item: *id005
+    useAnywhere: false
+    limitToRoom: false
+    allowRetrigger: false
+    consumeItem: true
+    conditions: []
+    clickType: RIGHT
+  cooldownDisabled: false
+  resetDay: 1
+  overrideCooldown: false
+  xp: 0
+  location:
+    ==: org.bukkit.Location
+    x: 35.0
+    y: 4.0
+    z: -13.0
+    pitch: 0.0
+    yaw: 0.0
+  cooldownTime: 0
+  rewards: *id006
+  levels: 5
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionSpawnMythicMob
+  mob: mf_warden_knight
+  delay: 0
+  levelString: '0'
+  interval: 0
+  targetType: *id002
+  location:
+    ==: org.bukkit.Location
+    x: 30.0
+    y: -22.0
+    z: -81.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerRemote
+    triggerName: room_7
+    limitToRoom: false
+    allowRetrigger: false
+    awaitConditions: true
+    conditions: []
+  maxCount: 1
+  yaw: -91.0
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionSpawnMythicMob
+  mob: mf_warden_mage
+  delay: 0
+  levelString: '0'
+  interval: 0
+  targetType: *id002
+  location:
+    ==: org.bukkit.Location
+    x: 1.0
+    y: -22.0
+    z: -73.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerRemote
+    triggerName: room_8
+    limitToRoom: false
+    allowRetrigger: false
+    awaitConditions: true
+    conditions: []
+  maxCount: 1
+  yaw: -90.0
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionTitle
+  fadeOut: 10
+  fadeIn: 10
+  subtitle: §5§o Overcome the chaos or risk being overwhelmed—escape is your only
+    option
+  targetType: *id001
+  location:
+    ==: org.bukkit.Location
+    x: 73.0
+    y: -5.0
+    z: -65.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerDistance
+    forEachPlayer: false
+    limitToRoom: false
+    count: 1
+    allowRetrigger: false
+    radius: 5.0
+    conditions: []
+  title: §5§l Screamer's Descent
+  stay: 80
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionBlockEditor
+  blockType: BLACK_STAINED_GLASS
+  targetType: *id001
+  location:
+    ==: org.bukkit.Location
+    x: 78.0
+    y: 4.0
+    z: 0.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerRemote
+    triggerName: teleporter
+    limitToRoom: false
+    allowRetrigger: false
+    awaitConditions: false
+    conditions: []
+  remove: true
+  direction: NORTH
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionSpawnMythicMob
+  mob: mf_warden_archer
+  delay: 0
+  levelString: '0'
+  interval: 0
+  targetType: *id002
+  location:
+    ==: org.bukkit.Location
+    x: 60.0
+    y: -5.0
+    z: -75.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerRemote
+    triggerName: room_4
+    limitToRoom: false
+    allowRetrigger: false
+    awaitConditions: true
+    conditions: []
+  maxCount: 1
+  yaw: -91.0
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionSpawnMythicMob
+  mob: mf_warden_tentacle
+  delay: 0
+  levelString: '0'
+  interval: 0
+  targetType: *id002
+  location:
+    ==: org.bukkit.Location
+    x: 61.0
+    y: 0.0
+    z: -79.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerRemote
+    triggerName: room_4
+    limitToRoom: false
+    allowRetrigger: false
+    awaitConditions: true
+    conditions: []
+  maxCount: 1
+  yaw: 0.0
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionTitle
+  fadeOut: 10
+  fadeIn: 10
+  subtitle: ' '
+  targetType: *id001
+  location:
+    ==: org.bukkit.Location
+    x: 60.0
+    y: 9.0
+    z: -16.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerDistance
+    forEachPlayer: false
+    limitToRoom: false
+    count: 1
+    allowRetrigger: false
+    radius: 5.0
+    conditions: []
+  title: §a§l Wave 1
+  stay: 80
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionBlockEditor
+  blockType: BLACK_STAINED_GLASS
+  targetType: *id001
+  location:
+    ==: org.bukkit.Location
+    x: 80.0
+    y: 7.0
+    z: 0.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerRemote
+    triggerName: teleporter
+    limitToRoom: false
+    allowRetrigger: false
+    awaitConditions: false
+    conditions: []
+  remove: true
+  direction: NORTH
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionSpawnMythicMob
+  mob: mf_warden_mage
+  delay: 0
+  levelString: '0'
+  interval: 0
+  targetType: *id002
+  location:
+    ==: org.bukkit.Location
+    x: 84.0
+    y: -5.0
+    z: -88.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerRemote
+    triggerName: room_4
+    limitToRoom: false
+    allowRetrigger: false
+    awaitConditions: true
+    conditions: []
+  maxCount: 1
+  yaw: 0.0
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionSpawnMythicMob
+  mob: mf_warden_knight
+  delay: 0
+  levelString: '0'
+  interval: 0
+  targetType: *id002
+  location:
+    ==: org.bukkit.Location
+    x: 34.0
+    y: 20.0
+    z: -13.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerRemote
+    triggerName: room_1
+    limitToRoom: false
+    allowRetrigger: false
+    awaitConditions: true
+    conditions: []
+  maxCount: 1
+  yaw: 180.0
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionSpawnMythicMob
+  mob: mf_warden_knight
+  delay: 0
+  levelString: '0'
+  interval: 0
+  targetType: *id002
+  location:
+    ==: org.bukkit.Location
+    x: 23.0
+    y: 20.0
+    z: -19.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerRemote
+    triggerName: room_1
+    limitToRoom: false
+    allowRetrigger: false
+    awaitConditions: true
+    conditions: []
+  maxCount: 1
+  yaw: 0.0
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionSpawnMythicMob
+  mob: mf_warden_archer
+  delay: 0
+  levelString: '0'
+  interval: 0
+  targetType: *id002
+  location:
+    ==: org.bukkit.Location
+    x: 29.0
+    y: 30.0
+    z: -11.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerRemote
+    triggerName: room_1
+    limitToRoom: false
+    allowRetrigger: false
+    awaitConditions: true
+    conditions: []
+  maxCount: 1
+  yaw: 91.0
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionBlockEditor
+  blockType: BLACK_STAINED_GLASS
+  targetType: *id001
+  location:
+    ==: org.bukkit.Location
+    x: 77.0
+    y: 5.0
+    z: 0.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerRemote
+    triggerName: teleporter
+    limitToRoom: false
+    allowRetrigger: false
+    awaitConditions: false
+    conditions: []
+  remove: true
+  direction: NORTH
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionTitle
+  fadeOut: 10
+  fadeIn: 10
+  subtitle: §5§o Only those with the keys may reveal the hidden wealth
+  targetType: *id001
+  location:
+    ==: org.bukkit.Location
+    x: 40.0
+    y: 3.0
+    z: -21.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerDistance
+    forEachPlayer: false
+    limitToRoom: false
+    count: 1
+    allowRetrigger: false
+    radius: 5.0
+    conditions: []
+  title: §5§l The Forgotten Hoard
+  stay: 80
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionSpawnMythicMob
+  mob: mf_warden_mage
+  delay: 0
+  levelString: '0'
+  interval: 0
+  targetType: *id002
+  location:
+    ==: org.bukkit.Location
+    x: 1.0
+    y: -23.0
+    z: -76.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerRemote
+    triggerName: room_8
+    limitToRoom: false
+    allowRetrigger: false
+    awaitConditions: true
+    conditions: []
+  maxCount: 1
+  yaw: -90.0
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionSpawnMythicMob
+  mob: mf_warden_archer
+  delay: 0
+  levelString: '0'
+  interval: 0
+  targetType: *id002
+  location:
+    ==: org.bukkit.Location
+    x: 62.0
+    y: -5.0
+    z: -83.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerRemote
+    triggerName: room_4
+    limitToRoom: false
+    allowRetrigger: false
+    awaitConditions: true
+    conditions: []
+  maxCount: 1
+  yaw: -91.0
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionTitle
+  fadeOut: 10
+  fadeIn: 10
+  subtitle: §5§o Find the hidden lever to unlock the path to the Treasury — it awaits
+    atop the southwest towers
+  targetType: *id001
+  location:
+    ==: org.bukkit.Location
+    x: 39.0
+    y: -22.0
+    z: -64.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerDistance
+    forEachPlayer: false
+    limitToRoom: false
+    count: 1
+    allowRetrigger: false
+    radius: 5.0
+    conditions: []
+  title: §5§l Eldritch Sanctum
+  stay: 80
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionSpawnMythicMob
+  mob: mf_warden_mage
+  delay: 0
+  levelString: '0'
+  interval: 0
+  targetType: *id002
+  location:
+    ==: org.bukkit.Location
+    x: 90.0
+    y: -5.0
+    z: -83.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerRemote
+    triggerName: room_4
+    limitToRoom: false
+    allowRetrigger: false
+    awaitConditions: true
+    conditions: []
+  maxCount: 1
+  yaw: 0.0
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionBlockEditor
+  blockType: WHITE_STAINED_GLASS
+  targetType: *id001
+  location:
+    ==: org.bukkit.Location
+    x: 50.0
+    y: -4.0
+    z: -82.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerRemote
+    triggerName: keys
+    limitToRoom: false
+    allowRetrigger: false
+    awaitConditions: true
+    conditions: []
+  remove: true
+  direction: NORTH
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionRemoteTrigger
+  triggerName: wave_3
+  range: 20.0
+  targetType: *id002
+  location:
+    ==: org.bukkit.Location
+    x: 77.0
+    y: 4.0
+    z: -13.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerMythicMobDeath
+    mob: any
+    limitToRoom: false
+    count: 14
+    allowRetrigger: false
+    radius: 20.0
+    conditions: []
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionSpawnMythicMob
+  mob: mf_warden_mage
+  delay: 0
+  levelString: '0'
+  interval: 0
+  targetType: *id002
+  location:
+    ==: org.bukkit.Location
+    x: 1.0
+    y: -23.0
+    z: -82.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerRemote
+    triggerName: room_8
+    limitToRoom: false
+    allowRetrigger: false
+    awaitConditions: true
+    conditions: []
+  maxCount: 1
+  yaw: -90.0
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionSpawnMythicMob
+  mob: mf_warden_knight
+  delay: 0
+  levelString: '0'
+  interval: 0
+  targetType: *id002
+  location:
+    ==: org.bukkit.Location
+    x: 41.0
+    y: -8.0
+    z: -71.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerRemote
+    triggerName: room_6
+    limitToRoom: false
+    allowRetrigger: false
+    awaitConditions: true
+    conditions: []
+  maxCount: 1
+  yaw: -180.0
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionSpawnMythicMob
+  mob: iron_gate
+  delay: 0
+  levelString: '0'
+  interval: 0
+  targetType: *id002
+  location:
+    ==: org.bukkit.Location
+    x: 77.0
+    y: 4.0
+    z: -27.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerDistance
+    forEachPlayer: false
+    limitToRoom: false
+    count: 1
+    allowRetrigger: false
+    radius: 16.0
+    conditions: []
+  maxCount: 1
+  yaw: -90.0
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionSpawnMythicMob
+  mob: mf_warden_archer
+  delay: 0
+  levelString: '0'
+  interval: 0
+  targetType: *id002
+  location:
+    ==: org.bukkit.Location
+    x: -3.0
+    y: -19.0
+    z: -75.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerRemote
+    triggerName: room_8
+    limitToRoom: false
+    allowRetrigger: false
+    awaitConditions: true
+    conditions: []
+  maxCount: 1
+  yaw: -90.0
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionSpawnMythicMob
+  mob: mf_warden_tentacle
+  delay: 0
+  levelString: '0'
+  interval: 0
+  targetType: *id002
+  location:
+    ==: org.bukkit.Location
+    x: 75.0
+    y: -16.0
+    z: -52.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerRemote
+    triggerName: room_3
+    limitToRoom: false
+    allowRetrigger: false
+    awaitConditions: true
+    conditions: []
+  maxCount: 1
+  yaw: 0.0
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionBlockEditor
+  blockType: BLACK_STAINED_GLASS
+  targetType: *id001
+  location:
+    ==: org.bukkit.Location
+    x: 84.0
+    y: 6.0
+    z: 0.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerRemote
+    triggerName: teleporter
+    limitToRoom: false
+    allowRetrigger: false
+    awaitConditions: false
+    conditions: []
+  remove: true
+  direction: NORTH
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionBlockEditor
+  blockType: AIR
+  targetType: *id002
+  location:
+    ==: org.bukkit.Location
+    x: 49.0
+    y: -3.0
+    z: -84.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerRemote
+    triggerName: key_2
+    limitToRoom: false
+    allowRetrigger: false
+    awaitConditions: true
+    conditions: []
+  remove: false
+  direction: NORTH
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionSpawnMythicMob
+  mob: mf_warden_knight
+  delay: 0
+  levelString: '0'
+  interval: 0
+  targetType: *id002
+  location:
+    ==: org.bukkit.Location
+    x: 29.0
+    y: 20.0
+    z: -13.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerRemote
+    triggerName: room_1
+    limitToRoom: false
+    allowRetrigger: false
+    awaitConditions: true
+    conditions: []
+  maxCount: 1
+  yaw: 180.0
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionGiveKey
+  drop: false
+  item: *id004
+  targetType: *id003
+  location:
+    ==: org.bukkit.Location
+    x: 49.0
+    y: -4.0
+    z: -83.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerRemote
+    triggerName: key_3
+    limitToRoom: false
+    allowRetrigger: false
+    awaitConditions: true
+    conditions: []
+  notify: true
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionSpawnMythicMob
+  mob: mf_warden_mage
+  delay: 0
+  levelString: '0'
+  interval: 0
+  targetType: *id002
+  location:
+    ==: org.bukkit.Location
+    x: 74.0
+    y: -5.0
+    z: -72.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerRemote
+    triggerName: room_4
+    limitToRoom: false
+    allowRetrigger: false
+    awaitConditions: true
+    conditions: []
+  maxCount: 1
+  yaw: 0.0
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionSpawnMythicMob
+  mob: mf_warden_tentacle
+  delay: 0
+  levelString: '0'
+  interval: 0
+  targetType: *id002
+  location:
+    ==: org.bukkit.Location
+    x: 45.0
+    y: -8.0
+    z: -70.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerRemote
+    triggerName: room_5
+    limitToRoom: false
+    allowRetrigger: false
+    awaitConditions: true
+    conditions: []
+  maxCount: 1
+  yaw: 0.0
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionSpawnMythicMob
+  mob: mf_warden_tentacle
+  delay: 0
+  levelString: '0'
+  interval: 0
+  targetType: *id002
+  location:
+    ==: org.bukkit.Location
+    x: 69.0
+    y: -16.0
+    z: -37.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerRemote
+    triggerName: room_3
+    limitToRoom: false
+    allowRetrigger: false
+    awaitConditions: true
+    conditions: []
+  maxCount: 1
+  yaw: 0.0
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionTitle
+  fadeOut: 10
+  fadeIn: 10
+  subtitle: §5§o Only those with the keys may reveal the hidden wealth
+  targetType: *id001
+  location:
+    ==: org.bukkit.Location
+    x: 53.0
+    y: 3.0
+    z: -16.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerDistance
+    forEachPlayer: false
+    limitToRoom: false
+    count: 1
+    allowRetrigger: false
+    radius: 5.0
+    conditions: []
+  title: §5§l The Forgotten Hoard
+  stay: 80
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionBlockEditor
+  blockType: WHITE_STAINED_GLASS
+  targetType: *id001
+  location:
+    ==: org.bukkit.Location
+    x: 48.0
+    y: -2.0
+    z: -81.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerRemote
+    triggerName: keys
+    limitToRoom: false
+    allowRetrigger: false
+    awaitConditions: true
+    conditions: []
+  remove: true
+  direction: NORTH
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionSpawnMythicMob
+  mob: mf_warden_archer
+  delay: 0
+  levelString: '0'
+  interval: 0
+  targetType: *id002
+  location:
+    ==: org.bukkit.Location
+    x: 82.0
+    y: 3.0
+    z: -8.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerRemote
+    triggerName: wave_3
+    limitToRoom: false
+    allowRetrigger: false
+    awaitConditions: true
+    conditions: []
+  maxCount: 2
+  yaw: 0.0
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionBlockEditor
+  blockType: BLACK_STAINED_GLASS
+  targetType: *id001
+  location:
+    ==: org.bukkit.Location
+    x: 83.0
+    y: 7.0
+    z: 0.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerRemote
+    triggerName: teleporter
+    limitToRoom: false
+    allowRetrigger: false
+    awaitConditions: false
+    conditions: []
+  remove: true
+  direction: NORTH
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionSpawnMythicMob
+  mob: mf_warden_tentacle
+  delay: 0
+  levelString: '0'
+  interval: 0
+  targetType: *id002
+  location:
+    ==: org.bukkit.Location
+    x: 69.0
+    y: -15.0
+    z: -45.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerRemote
+    triggerName: room_3
+    limitToRoom: false
+    allowRetrigger: false
+    awaitConditions: true
+    conditions: []
+  maxCount: 1
+  yaw: 0.0
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionBlockEditor
+  blockType: BLACK_STAINED_GLASS
+  targetType: *id001
+  location:
+    ==: org.bukkit.Location
+    x: 81.0
+    y: 4.0
+    z: 0.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerRemote
+    triggerName: teleporter
+    limitToRoom: false
+    allowRetrigger: false
+    awaitConditions: false
+    conditions: []
+  remove: true
+  direction: NORTH
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionRemoteTrigger
+  triggerName: trigger
+  range: 0.0
+  targetType: *id002
+  location:
+    ==: org.bukkit.Location
+    x: -3.0
+    y: -14.0
+    z: -63.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerDungeonStart
+    limitToRoom: false
+    allowRetrigger: false
+    conditions: []
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionSpawnMythicMob
+  mob: mf_warden_knight
+  delay: 0
+  levelString: '0'
+  interval: 0
+  targetType: *id002
+  location:
+    ==: org.bukkit.Location
+    x: 45.0
+    y: -11.0
+    z: -85.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerRemote
+    triggerName: room_5
+    limitToRoom: false
+    allowRetrigger: false
+    awaitConditions: true
+    conditions: []
+  maxCount: 1
+  yaw: 0.0
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionSpawnMythicMob
+  mob: mf_warden_knight
+  delay: 0
+  levelString: '0'
+  interval: 0
+  targetType: *id002
+  location:
+    ==: org.bukkit.Location
+    x: 58.0
+    y: 1.0
+    z: -79.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerRemote
+    triggerName: room_4
+    limitToRoom: false
+    allowRetrigger: false
+    awaitConditions: true
+    conditions: []
+  maxCount: 1
+  yaw: 0.0
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionSpawnMythicMob
+  mob: mf_warden_archer
+  delay: 0
+  levelString: '0'
+  interval: 0
+  targetType: *id002
+  location:
+    ==: org.bukkit.Location
+    x: -3.0
+    y: -19.0
+    z: -86.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerRemote
+    triggerName: room_8
+    limitToRoom: false
+    allowRetrigger: false
+    awaitConditions: true
+    conditions: []
+  maxCount: 1
+  yaw: -90.0
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionRemoteTrigger
+  triggerName: room_4
+  range: 0.0
+  targetType: *id002
+  location:
+    ==: org.bukkit.Location
+    x: 73.0
+    y: -5.0
+    z: -64.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerDistance
+    forEachPlayer: false
+    limitToRoom: false
+    count: 1
+    allowRetrigger: false
+    radius: 3.0
+    conditions: []
+- ==: net.playavalon.mythicdungeons.dungeons.functions.rewards.FunctionMythicLootTableRewards
+  period: 0
+  loottableName: loot_1
+  isMythic: false
+  targetType: *id003
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerKeyItem
+    item: *id005
+    useAnywhere: false
+    limitToRoom: false
+    allowRetrigger: false
+    consumeItem: true
+    conditions: []
+    clickType: RIGHT
+  cooldownDisabled: false
+  resetDay: 1
+  overrideCooldown: false
+  xp: 0
+  location:
+    ==: org.bukkit.Location
+    x: 44.0
+    y: 4.0
+    z: -14.0
+    pitch: 0.0
+    yaw: 0.0
+  cooldownTime: 0
+  rewards: *id006
+  levels: 5
+- ==: net.playavalon.mythicdungeons.dungeons.functions.rewards.FunctionMythicLootTableRewards
+  period: 0
+  loottableName: loot_1
+  isMythic: false
+  targetType: *id003
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerKeyItem
+    item: *id005
+    useAnywhere: false
+    limitToRoom: false
+    allowRetrigger: false
+    consumeItem: true
+    conditions: []
+    clickType: RIGHT
+  cooldownDisabled: false
+  resetDay: 1
+  overrideCooldown: false
+  xp: 0
+  location:
+    ==: org.bukkit.Location
+    x: 35.0
+    y: 4.0
+    z: -31.0
+    pitch: 0.0
+    yaw: 0.0
+  cooldownTime: 0
+  rewards: *id006
+  levels: 5
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionSpawnMythicMob
+  mob: mf_warden_mage
+  delay: 0
+  levelString: '0'
+  interval: 0
+  targetType: *id002
+  location:
+    ==: org.bukkit.Location
+    x: 19.0
+    y: -20.0
+    z: -78.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerRemote
+    triggerName: room_7
+    limitToRoom: false
+    allowRetrigger: false
+    awaitConditions: true
+    conditions: []
+  maxCount: 1
+  yaw: -90.0
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionSpawnMythicMob
+  mob: mf_warden_mage
+  delay: 0
+  levelString: '0'
+  interval: 0
+  targetType: *id002
+  location:
+    ==: org.bukkit.Location
+    x: 31.0
+    y: -22.0
+    z: -77.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerRemote
+    triggerName: room_7
+    limitToRoom: false
+    allowRetrigger: false
+    awaitConditions: true
+    conditions: []
+  maxCount: 1
+  yaw: -90.0
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionTitle
+  fadeOut: 10
+  fadeIn: 10
+  subtitle: §5§o Hidden riches await, but beware what lies beneath
+  targetType: *id001
+  location:
+    ==: org.bukkit.Location
+    x: 54.0
+    y: -1.0
+    z: -79.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerDistance
+    forEachPlayer: false
+    limitToRoom: false
+    count: 1
+    allowRetrigger: false
+    radius: 5.0
+    conditions: []
+  title: §5§l The Hoarder's Passage
+  stay: 80
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionSpawnMythicMob
+  mob: mf_warden_mage
+  delay: 0
+  levelString: '0'
+  interval: 0
+  targetType: *id002
+  location:
+    ==: org.bukkit.Location
+    x: 37.0
+    y: -11.0
+    z: -74.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerRemote
+    triggerName: room_6
+    limitToRoom: false
+    allowRetrigger: false
+    awaitConditions: true
+    conditions: []
+  maxCount: 1
+  yaw: 179.0
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionBlockEditor
+  blockType: WHITE_STAINED_GLASS
+  targetType: *id001
+  location:
+    ==: org.bukkit.Location
+    x: 50.0
+    y: -3.0
+    z: -82.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerRemote
+    triggerName: keys
+    limitToRoom: false
+    allowRetrigger: false
+    awaitConditions: true
+    conditions: []
+  remove: true
+  direction: NORTH
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionRemoteTrigger
+  triggerName: wave_2
+  range: 20.0
+  targetType: *id002
+  location:
+    ==: org.bukkit.Location
+    x: 77.0
+    y: 3.0
+    z: -13.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerMythicMobDeath
+    mob: any
+    limitToRoom: false
+    count: 6
+    allowRetrigger: false
+    radius: 20.0
+    conditions: []
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionBlockEditor
+  blockType: BLACK_STAINED_GLASS
+  targetType: *id001
+  location:
+    ==: org.bukkit.Location
+    x: 79.0
+    y: 6.0
+    z: 0.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerRemote
+    triggerName: teleporter
+    limitToRoom: false
+    allowRetrigger: false
+    awaitConditions: false
+    conditions: []
+  remove: true
+  direction: NORTH
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionBlockEditor
+  blockType: WHITE_STAINED_GLASS
+  targetType: *id001
+  location:
+    ==: org.bukkit.Location
+    x: 50.0
+    y: -4.0
+    z: -81.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerRemote
+    triggerName: keys
+    limitToRoom: false
+    allowRetrigger: false
+    awaitConditions: true
+    conditions: []
+  remove: true
+  direction: NORTH
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionSpawnMythicMob
+  mob: iron_gate
+  delay: 0
+  levelString: '0'
+  interval: 0
+  targetType: *id002
+  location:
+    ==: org.bukkit.Location
+    x: -2.0
+    y: -23.0
+    z: -78.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerDistance
+    forEachPlayer: false
+    limitToRoom: false
+    count: 1
+    allowRetrigger: false
+    radius: 16.0
+    conditions: []
+  maxCount: 1
+  yaw: -90.0
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionTitle
+  fadeOut: 10
+  fadeIn: 10
+  subtitle: §5§o Defeat the Lord before time slips into oblivion
+  targetType: *id001
+  location:
+    ==: org.bukkit.Location
+    x: 25.0
+    y: -29.0
+    z: 5.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerDistance
+    forEachPlayer: false
+    limitToRoom: false
+    count: 1
+    allowRetrigger: false
+    radius: 5.0
+    conditions: []
+  title: §5§l The Crucible of Despair
+  stay: 80
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionRemoteTrigger
+  triggerName: room_8
+  range: 0.0
+  targetType: *id002
+  location:
+    ==: org.bukkit.Location
+    x: 25.0
+    y: -22.0
+    z: -78.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerDistance
+    forEachPlayer: false
+    limitToRoom: false
+    count: 1
+    allowRetrigger: false
+    radius: 3.0
+    conditions: []
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionSpawnMythicMob
+  mob: mf_warden_tentacle
+  delay: 0
+  levelString: '0'
+  interval: 0
+  targetType: *id002
+  location:
+    ==: org.bukkit.Location
+    x: 79.0
+    y: -16.0
+    z: -36.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerRemote
+    triggerName: room_3
+    limitToRoom: false
+    allowRetrigger: false
+    awaitConditions: true
+    conditions: []
+  maxCount: 1
+  yaw: 0.0
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionBlockEditor
+  blockType: BLACK_STAINED_GLASS
+  targetType: *id001
+  location:
+    ==: org.bukkit.Location
+    x: 80.0
+    y: 5.0
+    z: 0.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerRemote
+    triggerName: teleporter
+    limitToRoom: false
+    allowRetrigger: false
+    awaitConditions: false
+    conditions: []
+  remove: true
+  direction: NORTH
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionSpawnMythicMob
+  mob: mf_warden_tentacle
+  delay: 0
+  levelString: '0'
+  interval: 0
+  targetType: *id002
+  location:
+    ==: org.bukkit.Location
+    x: 84.0
+    y: 0.0
+    z: -81.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerRemote
+    triggerName: room_4
+    limitToRoom: false
+    allowRetrigger: false
+    awaitConditions: true
+    conditions: []
+  maxCount: 1
+  yaw: 0.0
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionSpawnMythicMob
+  mob: mf_warden_archer
+  delay: 0
+  levelString: '0'
+  interval: 0
+  targetType: *id002
+  location:
+    ==: org.bukkit.Location
+    x: -3.0
+    y: -19.0
+    z: -80.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerRemote
+    triggerName: room_8
+    limitToRoom: false
+    allowRetrigger: false
+    awaitConditions: true
+    conditions: []
+  maxCount: 1
+  yaw: -90.0
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionSpawnMythicMob
+  mob: mf_warden_archer
+  delay: 0
+  levelString: '0'
+  interval: 0
+  targetType: *id002
+  location:
+    ==: org.bukkit.Location
+    x: 29.0
+    y: -5.0
+    z: -74.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerRemote
+    triggerName: room_6
+    limitToRoom: false
+    allowRetrigger: false
+    awaitConditions: true
+    conditions: []
+  maxCount: 1
+  yaw: -90.0
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionBlockEditor
+  blockType: BLACK_STAINED_GLASS
+  targetType: *id001
+  location:
+    ==: org.bukkit.Location
+    x: 78.0
+    y: 7.0
+    z: 0.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerRemote
+    triggerName: teleporter
+    limitToRoom: false
+    allowRetrigger: false
+    awaitConditions: false
+    conditions: []
+  remove: true
+  direction: NORTH
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionCheckpoint
+  savePoint: false
+  targetType: *id001
+  location:
+    ==: org.bukkit.Location
+    x: 86.0
+    y: 3.0
+    z: -78.0
+    pitch: 0.0
+    yaw: 0.0
+  pitch: 1.349979281425476
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerRemote
+    triggerName: room_4
+    limitToRoom: false
+    allowRetrigger: false
+    awaitConditions: true
+    conditions: []
+  yaw: 179.87744140625
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionTitle
+  fadeOut: 10
+  fadeIn: 10
+  subtitle: ' '
+  targetType: *id001
+  location:
+    ==: org.bukkit.Location
+    x: 77.0
+    y: 5.0
+    z: -11.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerRemote
+    triggerName: wave_3
+    limitToRoom: false
+    allowRetrigger: false
+    awaitConditions: true
+    conditions: []
+  title: §a§l Wave 3
+  stay: 80
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionSpawnMythicMob
+  mob: mf_warden_tentacle
+  delay: 0
+  levelString: '0'
+  interval: 0
+  targetType: *id002
+  location:
+    ==: org.bukkit.Location
+    x: 67.0
+    y: 0.0
+    z: -79.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerRemote
+    triggerName: room_4
+    limitToRoom: false
+    allowRetrigger: false
+    awaitConditions: true
+    conditions: []
+  maxCount: 1
+  yaw: 0.0
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionCheckpoint
+  savePoint: false
+  targetType: *id001
+  location:
+    ==: org.bukkit.Location
+    x: 17.0
+    y: -20.0
+    z: -78.0
+    pitch: 0.0
+    yaw: 0.0
+  pitch: 0.6012840867042542
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerRemote
+    triggerName: room_8
+    limitToRoom: false
+    allowRetrigger: false
+    awaitConditions: true
+    conditions: []
+  yaw: 90.06134033203125
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionBlockEditor
+  blockType: BLACK_STAINED_GLASS
+  targetType: *id001
+  location:
+    ==: org.bukkit.Location
+    x: 83.0
+    y: 5.0
+    z: 0.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerRemote
+    triggerName: teleporter
+    limitToRoom: false
+    allowRetrigger: false
+    awaitConditions: false
+    conditions: []
+  remove: true
+  direction: NORTH
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionSpawnMythicMob
+  mob: mf_warden_tentacle
+  delay: 0
+  levelString: '0'
+  interval: 0
+  targetType: *id002
+  location:
+    ==: org.bukkit.Location
+    x: 75.0
+    y: -16.0
+    z: -43.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerRemote
+    triggerName: room_3
+    limitToRoom: false
+    allowRetrigger: false
+    awaitConditions: true
+    conditions: []
+  maxCount: 1
+  yaw: 0.0
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionSpawnMythicMob
+  mob: mf_warden_knight
+  delay: 0
+  levelString: '0'
+  interval: 0
+  targetType: *id002
+  location:
+    ==: org.bukkit.Location
+    x: 84.0
+    y: 0.0
+    z: -75.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerRemote
+    triggerName: room_4
+    limitToRoom: false
+    allowRetrigger: false
+    awaitConditions: true
+    conditions: []
+  maxCount: 1
+  yaw: 0.0
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionTitle
+  fadeOut: 10
+  fadeIn: 10
+  subtitle: §5§o Collect your keys
+  targetType: *id001
+  location:
+    ==: org.bukkit.Location
+    x: 38.0
+    y: -11.0
+    z: -78.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerRemote
+    triggerName: keys
+    limitToRoom: false
+    allowRetrigger: false
+    awaitConditions: true
+    conditions: []
+  title: §5§l The Keys Have Awoken...
+  stay: 80
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionRemoteTrigger
+  triggerName: key_1
+  range: 0.0
+  targetType: *id002
+  location:
+    ==: org.bukkit.Location
+    x: 48.0
+    y: -4.0
+    z: -84.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerRedstone
+    limitToRoom: false
+    allowRetrigger: false
+    conditions: []
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionTitle
+  fadeOut: 10
+  fadeIn: 10
+  subtitle: §5§o Defeat the Lord before time slips into oblivion
+  targetType: *id001
+  location:
+    ==: org.bukkit.Location
+    x: 50.0
+    y: -16.0
+    z: -45.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerDistance
+    forEachPlayer: false
+    limitToRoom: false
+    count: 1
+    allowRetrigger: false
+    radius: 5.0
+    conditions: []
+  title: §5§l The Crucible of Despair
+  stay: 80
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionSpawnMythicMob
+  mob: iron_gate
+  delay: 0
+  levelString: '0'
+  interval: 0
+  targetType: *id002
+  location:
+    ==: org.bukkit.Location
+    x: 25.0
+    y: -31.0
+    z: -58.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerRemote
+    triggerName: room_9
+    limitToRoom: false
+    allowRetrigger: false
+    awaitConditions: true
+    conditions: []
+  maxCount: 1
+  yaw: -90.0
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionSpawnMythicMob
+  mob: mf_warden_knight
+  delay: 0
+  levelString: '0'
+  interval: 0
+  targetType: *id002
+  location:
+    ==: org.bukkit.Location
+    x: 30.0
+    y: -22.0
+    z: -74.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerRemote
+    triggerName: room_7
+    limitToRoom: false
+    allowRetrigger: false
+    awaitConditions: true
+    conditions: []
+  maxCount: 1
+  yaw: -91.0
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionSpawnMythicMob
+  mob: mf_warden_tentacle
+  delay: 0
+  levelString: '0'
+  interval: 0
+  targetType: *id002
+  location:
+    ==: org.bukkit.Location
+    x: 71.0
+    y: -16.0
+    z: -53.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerRemote
+    triggerName: room_3
+    limitToRoom: false
+    allowRetrigger: false
+    awaitConditions: true
+    conditions: []
+  maxCount: 1
+  yaw: 0.0
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionRemoteTrigger
+  triggerName: room_5
+  range: 0.0
+  targetType: *id002
+  location:
+    ==: org.bukkit.Location
+    x: 56.0
+    y: 0.0
+    z: -79.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerDistance
+    forEachPlayer: false
+    limitToRoom: false
+    count: 1
+    allowRetrigger: false
+    radius: 3.0
+    conditions: []
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionBlockEditor
+  blockType: BLACK_STAINED_GLASS
+  targetType: *id001
+  location:
+    ==: org.bukkit.Location
+    x: 82.0
+    y: 6.0
+    z: 0.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerRemote
+    triggerName: teleporter
+    limitToRoom: false
+    allowRetrigger: false
+    awaitConditions: false
+    conditions: []
+  remove: true
+  direction: NORTH
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionSpawnMythicMob
+  mob: mf_warden_knight
+  delay: 0
+  levelString: '0'
+  interval: 0
+  targetType: *id002
+  location:
+    ==: org.bukkit.Location
+    x: 33.0
+    y: -11.0
+    z: -68.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerRemote
+    triggerName: room_6
+    limitToRoom: false
+    allowRetrigger: false
+    awaitConditions: true
+    conditions: []
+  maxCount: 1
+  yaw: -180.0
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionSpawnMythicMob
+  mob: mf_warden_archer
+  delay: 0
+  levelString: '0'
+  interval: 0
+  targetType: *id002
+  location:
+    ==: org.bukkit.Location
+    x: 19.0
+    y: 30.0
+    z: -11.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerRemote
+    triggerName: room_1
+    limitToRoom: false
+    allowRetrigger: false
+    awaitConditions: true
+    conditions: []
+  maxCount: 1
+  yaw: 91.0
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionSpawnMythicMob
+  mob: mf_warden_knight
+  delay: 0
+  levelString: '0'
+  interval: 0
+  targetType: *id002
+  location:
+    ==: org.bukkit.Location
+    x: 39.0
+    y: 20.0
+    z: -19.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerRemote
+    triggerName: room_1
+    limitToRoom: false
+    allowRetrigger: false
+    awaitConditions: true
+    conditions: []
+  maxCount: 1
+  yaw: 0.0
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionSpawnMythicMob
+  mob: iron_gate
+  delay: 0
+  levelString: '0'
+  interval: 0
+  targetType: *id002
+  location:
+    ==: org.bukkit.Location
+    x: 39.0
+    y: -23.0
+    z: -66.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerDistance
+    forEachPlayer: false
+    limitToRoom: false
+    count: 1
+    allowRetrigger: false
+    radius: 16.0
+    conditions: []
+  maxCount: 1
+  yaw: -90.0
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionSpawnMythicMob
+  mob: mf_warden_knight
+  delay: 0
+  levelString: '0'
+  interval: 0
+  targetType: *id002
+  location:
+    ==: org.bukkit.Location
+    x: 88.0
+    y: -5.0
+    z: -89.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerRemote
+    triggerName: room_4
+    limitToRoom: false
+    allowRetrigger: false
+    awaitConditions: true
+    conditions: []
+  maxCount: 1
+  yaw: 0.0
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionSpawnMythicMob
+  mob: mf_warden_knight
+  delay: 0
+  levelString: '0'
+  interval: 0
+  targetType: *id002
+  location:
+    ==: org.bukkit.Location
+    x: 86.0
+    y: 3.0
+    z: -16.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerRemote
+    triggerName: wave_2
+    limitToRoom: false
+    allowRetrigger: false
+    awaitConditions: true
+    conditions: []
+  maxCount: 3
+  yaw: 0.0
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionSpawnMythicMob
+  mob: mf_warden_tank
+  delay: 0
+  levelString: '0'
+  interval: 0
+  targetType: *id002
+  location:
+    ==: org.bukkit.Location
+    x: 80.0
+    y: 3.0
+    z: -3.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerRemote
+    triggerName: wave_3
+    limitToRoom: false
+    allowRetrigger: false
+    awaitConditions: true
+    conditions: []
+  maxCount: 1
+  yaw: 0.0
+- ==: net.playavalon.mythicdungeons.dungeons.functions.rewards.FunctionReward
+  cooldownDisabled: false
+  resetDay: 1
+  period: 0
+  overrideCooldown: false
+  xp: 0
+  targetType: *id001
+  location:
+    ==: org.bukkit.Location
+    x: 38.0
+    y: 21.0
+    z: -16.0
+    pitch: 0.0
+    yaw: 0.0
+  cooldownTime: 0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerRemote
+    triggerName: reward_1
+    limitToRoom: false
+    allowRetrigger: false
+    awaitConditions: true
+    conditions: []
+  rewards:
+  - ==: org.bukkit.inventory.ItemStack
+    v: 4189
+    type: GOLDEN_APPLE
+  - ==: org.bukkit.inventory.ItemStack
+    v: 4189
+    type: GOLDEN_CARROT
+  - ==: org.bukkit.inventory.ItemStack
+    v: 4189
+    type: GOLDEN_CARROT
+  - ==: org.bukkit.inventory.ItemStack
+    v: 4189
+    type: EXPERIENCE_BOTTLE
+  - ==: org.bukkit.inventory.ItemStack
+    v: 4189
+    type: GOLDEN_CARROT
+  - null
+  - ==: org.bukkit.inventory.ItemStack
+    v: 4189
+    type: GOLDEN_APPLE
+  - ==: org.bukkit.inventory.ItemStack
+    v: 4189
+    type: GOLDEN_CARROT
+  - ==: org.bukkit.inventory.ItemStack
+    v: 4189
+    type: EXPERIENCE_BOTTLE
+  - ==: org.bukkit.inventory.ItemStack
+    v: 4189
+    type: GOLDEN_CARROT
+  - ==: org.bukkit.inventory.ItemStack
+    v: 4189
+    type: GOLDEN_APPLE
+  - ==: org.bukkit.inventory.ItemStack
+    v: 4189
+    type: GOLDEN_CARROT
+  - ==: org.bukkit.inventory.ItemStack
+    v: 4189
+    type: EXPERIENCE_BOTTLE
+  - ==: org.bukkit.inventory.ItemStack
+    v: 4189
+    type: EXPERIENCE_BOTTLE
+  - null
+  - ==: org.bukkit.inventory.ItemStack
+    v: 4189
+    type: GOLDEN_CARROT
+  - ==: org.bukkit.inventory.ItemStack
+    v: 4189
+    type: EXPERIENCE_BOTTLE
+    amount: 2
+  - ==: org.bukkit.inventory.ItemStack
+    v: 4189
+    type: GOLDEN_APPLE
+  - ==: org.bukkit.inventory.ItemStack
+    v: 4189
+    type: EXPERIENCE_BOTTLE
+  - ==: org.bukkit.inventory.ItemStack
+    v: 4189
+    type: GOLDEN_CARROT
+  - ==: org.bukkit.inventory.ItemStack
+    v: 4189
+    type: EXPERIENCE_BOTTLE
+    amount: 2
+  - ==: org.bukkit.inventory.ItemStack
+    v: 4189
+    type: GOLDEN_CARROT
+  - ==: org.bukkit.inventory.ItemStack
+    v: 4189
+    type: GOLDEN_APPLE
+  - ==: org.bukkit.inventory.ItemStack
+    v: 4189
+    type: EXPERIENCE_BOTTLE
+  - null
+  - ==: org.bukkit.inventory.ItemStack
+    v: 4189
+    type: EXPERIENCE_BOTTLE
+  - ==: org.bukkit.inventory.ItemStack
+    v: 4189
+    type: GOLDEN_APPLE
+  - null
+  - ==: org.bukkit.inventory.ItemStack
+    v: 4189
+    type: EXPERIENCE_BOTTLE
+  - ==: org.bukkit.inventory.ItemStack
+    v: 4189
+    type: GOLDEN_CARROT
+  - null
+  - ==: org.bukkit.inventory.ItemStack
+    v: 4189
+    type: GOLDEN_APPLE
+  - null
+  - ==: org.bukkit.inventory.ItemStack
+    v: 4189
+    type: GOLDEN_CARROT
+  - ==: org.bukkit.inventory.ItemStack
+    v: 4189
+    type: GOLDEN_CARROT
+  - null
+  - ==: org.bukkit.inventory.ItemStack
+    v: 4189
+    type: EXPERIENCE_BOTTLE
+    amount: 2
+  - ==: org.bukkit.inventory.ItemStack
+    v: 4189
+    type: EXPERIENCE_BOTTLE
+  - ==: org.bukkit.inventory.ItemStack
+    v: 4189
+    type: EXPERIENCE_BOTTLE
+  - ==: org.bukkit.inventory.ItemStack
+    v: 4189
+    type: GOLDEN_APPLE
+  - ==: org.bukkit.inventory.ItemStack
+    v: 4189
+    type: EXPERIENCE_BOTTLE
+    amount: 2
+  - ==: org.bukkit.inventory.ItemStack
+    v: 4189
+    type: TOTEM_OF_UNDYING
+  - ==: org.bukkit.inventory.ItemStack
+    v: 4189
+    type: EXPERIENCE_BOTTLE
+    amount: 3
+  - ==: org.bukkit.inventory.ItemStack
+    v: 4189
+    type: EXPERIENCE_BOTTLE
+    amount: 2
+  - ==: org.bukkit.inventory.ItemStack
+    v: 4189
+    type: EXPERIENCE_BOTTLE
+  levels: 0
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionTitle
+  fadeOut: 10
+  fadeIn: 10
+  subtitle: §5§o Leap through the void, where only the bold can reach the hidden path
+  targetType: *id001
+  location:
+    ==: org.bukkit.Location
+    x: 74.0
+    y: 3.0
+    z: -31.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerRemote
+    triggerName: trigger
+    limitToRoom: false
+    allowRetrigger: false
+    awaitConditions: true
+    conditions: []
+  title: §5§l Voidbound Hallway
+  stay: 80
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionBlockEditor
+  blockType: WHITE_STAINED_GLASS
+  targetType: *id001
+  location:
+    ==: org.bukkit.Location
+    x: 49.0
+    y: -4.0
+    z: -82.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerRemote
+    triggerName: keys
+    limitToRoom: false
+    allowRetrigger: false
+    awaitConditions: true
+    conditions: []
+  remove: true
+  direction: NORTH
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionCheckpoint
+  savePoint: false
+  targetType: *id001
+  location:
+    ==: org.bukkit.Location
+    x: 4.0
+    y: 23.0
+    z: -38.0
+    pitch: 0.0
+    yaw: 0.0
+  pitch: -0.7501559853553772
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerRemote
+    triggerName: room_1
+    limitToRoom: false
+    allowRetrigger: false
+    awaitConditions: true
+    conditions: []
+  yaw: 1.0526491403579712
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionRemoteTrigger
+  triggerName: room_9
+  range: 0.0
+  targetType: *id002
+  location:
+    ==: org.bukkit.Location
+    x: 51.0
+    y: -16.0
+    z: -44.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerDistance
+    forEachPlayer: false
+    limitToRoom: false
+    count: 1
+    allowRetrigger: false
+    radius: 3.0
+    conditions: []
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionSpawnMythicMob
+  mob: iron_gate
+  delay: 0
+  levelString: '0'
+  interval: 0
+  targetType: *id002
+  location:
+    ==: org.bukkit.Location
+    x: -2.0
+    y: -23.0
+    z: -77.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerDistance
+    forEachPlayer: false
+    limitToRoom: false
+    count: 1
+    allowRetrigger: false
+    radius: 16.0
+    conditions: []
+  maxCount: 1
+  yaw: -90.0
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionBlockEditor
+  blockType: WHITE_STAINED_GLASS
+  targetType: *id001
+  location:
+    ==: org.bukkit.Location
+    x: 50.0
+    y: -2.0
+    z: -82.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerRemote
+    triggerName: keys
+    limitToRoom: false
+    allowRetrigger: false
+    awaitConditions: true
+    conditions: []
+  remove: true
+  direction: NORTH
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionSpawnMythicMob
+  mob: mf_warden_tentacle
+  delay: 0
+  levelString: '0'
+  interval: 0
+  targetType: *id002
+  location:
+    ==: org.bukkit.Location
+    x: 78.0
+    y: -16.0
+    z: -40.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerRemote
+    triggerName: room_3
+    limitToRoom: false
+    allowRetrigger: false
+    awaitConditions: true
+    conditions: []
+  maxCount: 1
+  yaw: 0.0
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionBlockEditor
+  blockType: BLACK_STAINED_GLASS
+  targetType: *id001
+  location:
+    ==: org.bukkit.Location
+    x: 79.0
+    y: 4.0
+    z: 0.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerRemote
+    triggerName: teleporter
+    limitToRoom: false
+    allowRetrigger: false
+    awaitConditions: false
+    conditions: []
+  remove: true
+  direction: NORTH
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionSpawnMythicMob
+  mob: mf_warden_knight
+  delay: 0
+  levelString: '0'
+  interval: 0
+  targetType: *id002
+  location:
+    ==: org.bukkit.Location
+    x: 29.0
+    y: 21.0
+    z: -19.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerRemote
+    triggerName: room_1
+    limitToRoom: false
+    allowRetrigger: false
+    awaitConditions: true
+    conditions: []
+  maxCount: 1
+  yaw: 0.0
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionBlockEditor
+  blockType: WHITE_STAINED_GLASS
+  targetType: *id001
+  location:
+    ==: org.bukkit.Location
+    x: 50.0
+    y: -3.0
+    z: -81.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerRemote
+    triggerName: keys
+    limitToRoom: false
+    allowRetrigger: false
+    awaitConditions: true
+    conditions: []
+  remove: true
+  direction: NORTH
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionSpawnMythicMob
+  mob: mf_warden_knight
+  delay: 0
+  levelString: '0'
+  interval: 0
+  targetType: *id002
+  location:
+    ==: org.bukkit.Location
+    x: 44.0
+    y: -11.0
+    z: -85.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerRemote
+    triggerName: room_5
+    limitToRoom: false
+    allowRetrigger: false
+    awaitConditions: true
+    conditions: []
+  maxCount: 1
+  yaw: 0.0
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionSpawnMythicMob
+  mob: iron_gate
+  delay: 0
+  levelString: '0'
+  interval: 0
+  targetType: *id002
+  location:
+    ==: org.bukkit.Location
+    x: 75.0
+    y: -5.0
+    z: -67.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerDistance
+    forEachPlayer: false
+    limitToRoom: false
+    count: 1
+    allowRetrigger: false
+    radius: 16.0
+    conditions: []
+  maxCount: 1
+  yaw: -90.0
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionSpawnMythicMob
+  mob: iron_gate
+  delay: 0
+  levelString: '0'
+  interval: 0
+  targetType: *id002
+  location:
+    ==: org.bukkit.Location
+    x: 72.0
+    y: 3.0
+    z: -27.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerDistance
+    forEachPlayer: false
+    limitToRoom: false
+    count: 1
+    allowRetrigger: false
+    radius: 16.0
+    conditions: []
+  maxCount: 1
+  yaw: -90.0
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionBlockEditor
+  blockType: AIR
+  targetType: *id002
+  location:
+    ==: org.bukkit.Location
+    x: 48.0
+    y: -3.0
+    z: -84.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerRemote
+    triggerName: key_1
+    limitToRoom: false
+    allowRetrigger: false
+    awaitConditions: true
+    conditions: []
+  remove: false
+  direction: NORTH
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionSpawnMythicMob
+  mob: mf_warden_tentacle
+  delay: 0
+  levelString: '0'
+  interval: 0
+  targetType: *id002
+  location:
+    ==: org.bukkit.Location
+    x: 78.0
+    y: -16.0
+    z: -57.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerRemote
+    triggerName: room_3
+    limitToRoom: false
+    allowRetrigger: false
+    awaitConditions: true
+    conditions: []
+  maxCount: 1
+  yaw: 0.0
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionGiveKey
+  drop: false
+  item: *id004
+  targetType: *id003
+  location:
+    ==: org.bukkit.Location
+    x: 48.0
+    y: -4.0
+    z: -83.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerRemote
+    triggerName: key_4
+    limitToRoom: false
+    allowRetrigger: false
+    awaitConditions: true
+    conditions: []
+  notify: true
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionRemoteTrigger
+  triggerName: clear_1
+  range: 0.0
+  targetType: *id002
+  location:
+    ==: org.bukkit.Location
+    x: 5.0
+    y: 20.0
+    z: -18.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerMythicMobDeath
+    mob: any
+    limitToRoom: false
+    count: 10
+    allowRetrigger: false
+    radius: 50.0
+    conditions: []
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionTitle
+  fadeOut: 10
+  fadeIn: 10
+  subtitle: §5§o Survive the onslaught to earn your prize
+  targetType: *id001
+  location:
+    ==: org.bukkit.Location
+    x: 51.0
+    y: 9.0
+    z: -16.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerDistance
+    forEachPlayer: false
+    limitToRoom: false
+    count: 1
+    allowRetrigger: false
+    radius: 5.0
+    conditions: []
+  title: §5§l Veil of Shadows
+  stay: 80
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionSpawnMythicMob
+  mob: mf_warden_knight
+  delay: 0
+  levelString: '0'
+  interval: 0
+  targetType: *id002
+  location:
+    ==: org.bukkit.Location
+    x: 83.0
+    y: 3.0
+    z: -20.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerRemote
+    triggerName: wave_1
+    limitToRoom: false
+    allowRetrigger: false
+    awaitConditions: true
+    conditions: []
+  maxCount: 3
+  yaw: 0.0
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionBlockEditor
+  blockType: BLACK_STAINED_GLASS
+  targetType: *id001
+  location:
+    ==: org.bukkit.Location
+    x: 81.0
+    y: 7.0
+    z: 0.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerRemote
+    triggerName: teleporter
+    limitToRoom: false
+    allowRetrigger: false
+    awaitConditions: false
+    conditions: []
+  remove: true
+  direction: NORTH
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionRemoteTrigger
+  triggerName: start
+  range: 0.0
+  targetType: *id002
+  location:
+    ==: org.bukkit.Location
+    x: 0.0
+    y: 64.0
+    z: -1.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerInteract
+    limitToRoom: false
+    allowRetrigger: false
+    conditions: []
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionHologram
+  visibleByDefault: false
+  hologramLoc:
+    ==: org.bukkit.Location
+    x: 80.51568107368587
+    y: 6.75
+    z: 3.699999988079071
+    pitch: 10.949763
+    yaw: -179.99976
+  targetType: *id002
+  location:
+    ==: org.bukkit.Location
+    x: 80.0
+    y: 5.0
+    z: 1.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerRemote
+    triggerName: teleporter
+    limitToRoom: false
+    allowRetrigger: true
+    awaitConditions: true
+    conditions: []
+  message: §4 Teleporter
+  radius: 25
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionCheckpoint
+  savePoint: false
+  targetType: *id001
+  location:
+    ==: org.bukkit.Location
+    x: 61.0
+    y: 6.0
+    z: -22.0
+    pitch: 0.0
+    yaw: 0.0
+  pitch: -0.899518609046936
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerRemote
+    triggerName: room_2
+    limitToRoom: false
+    allowRetrigger: false
+    awaitConditions: true
+    conditions: []
+  yaw: 0.14306640625
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionRemoteTrigger
+  triggerName: teleporter
+  range: 0.0
+  targetType: *id002
+  location:
+    ==: org.bukkit.Location
+    x: 77.0
+    y: 5.0
+    z: -13.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.gates.TriggerGateAnd
+    limitToRoom: false
+    allowRetrigger: false
+    triggers:
+    - ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerMythicMobDeath
+      mob: mf_warden_knight
+      limitToRoom: false
+      count: 8
+      allowRetrigger: false
+      radius: 20.0
+      conditions: []
+    - ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerMythicMobDeath
+      mob: mf_warden_archer
+      limitToRoom: false
+      count: 8
+      allowRetrigger: false
+      radius: 20.0
+      conditions: []
+    - ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerMythicMobDeath
+      mob: mf_warden_mage
+      limitToRoom: false
+      count: 5
+      allowRetrigger: false
+      radius: 20.0
+      conditions: []
+    - ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerMythicMobDeath
+      mob: mf_warden_tank
+      limitToRoom: false
+      count: 1
+      allowRetrigger: false
+      radius: 20.0
+      conditions: []
+    conditions: []
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionSpawnMythicMob
+  mob: mf_warden_knight
+  delay: 0
+  levelString: '1'
+  interval: 0
+  targetType: *id002
+  location:
+    ==: org.bukkit.Location
+    x: 2.0
+    y: 53.0
+    z: -15.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerDungeonStart
+    limitToRoom: false
+    allowRetrigger: false
+    conditions: []
+  maxCount: 1
+  yaw: 0.0
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionSpawnMythicMob
+  mob: mf_warden_archer
+  delay: 0
+  levelString: '0'
+  interval: 0
+  targetType: *id002
+  location:
+    ==: org.bukkit.Location
+    x: 89.0
+    y: -6.0
+    z: -70.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerRemote
+    triggerName: room_4
+    limitToRoom: false
+    allowRetrigger: false
+    awaitConditions: true
+    conditions: []
+  maxCount: 1
+  yaw: -91.0
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionSpawnMythicMob
+  mob: mf_warden_mage
+  delay: 0
+  levelString: '0'
+  interval: 0
+  targetType: *id002
+  location:
+    ==: org.bukkit.Location
+    x: 72.0
+    y: -5.0
+    z: -72.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerRemote
+    triggerName: room_4
+    limitToRoom: false
+    allowRetrigger: false
+    awaitConditions: true
+    conditions: []
+  maxCount: 1
+  yaw: 0.0
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionRemoteTrigger
+  triggerName: key_4
+  range: 0.0
+  targetType: *id002
+  location:
+    ==: org.bukkit.Location
+    x: 51.0
+    y: -4.0
+    z: -84.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerRedstone
+    limitToRoom: false
+    allowRetrigger: false
+    conditions: []
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionSpawnMythicMob
+  mob: mf_warden_archer
+  delay: 0
+  levelString: '0'
+  interval: 0
+  targetType: *id002
+  location:
+    ==: org.bukkit.Location
+    x: 29.0
+    y: 30.0
+    z: -21.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerRemote
+    triggerName: room_1
+    limitToRoom: false
+    allowRetrigger: false
+    awaitConditions: true
+    conditions: []
+  maxCount: 1
+  yaw: 91.0
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionBlockEditor
+  blockType: BLACK_STAINED_GLASS
+  targetType: *id001
+  location:
+    ==: org.bukkit.Location
+    x: 78.0
+    y: 5.0
+    z: 0.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerRemote
+    triggerName: teleporter
+    limitToRoom: false
+    allowRetrigger: false
+    awaitConditions: false
+    conditions: []
+  remove: true
+  direction: NORTH
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionSpawnMythicMob
+  mob: mf_warden_knight
+  delay: 0
+  levelString: '0'
+  interval: 0
+  targetType: *id002
+  location:
+    ==: org.bukkit.Location
+    x: 87.0
+    y: -5.0
+    z: -80.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerRemote
+    triggerName: room_4
+    limitToRoom: false
+    allowRetrigger: false
+    awaitConditions: true
+    conditions: []
+  maxCount: 1
+  yaw: 0.0
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionCheckpoint
+  savePoint: false
+  targetType: *id001
+  location:
+    ==: org.bukkit.Location
+    x: 0.0
+    y: 54.0
+    z: 3.0
+    pitch: 0.0
+    yaw: 0.0
+  pitch: 3.6000401973724365
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerDungeonStart
+    limitToRoom: false
+    allowRetrigger: false
+    conditions: []
+  yaw: -177.30029296875
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionSpawnMythicMob
+  mob: mf_warden_knight
+  delay: 0
+  levelString: '0'
+  interval: 0
+  targetType: *id002
+  location:
+    ==: org.bukkit.Location
+    x: 36.0
+    y: -11.0
+    z: -68.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerRemote
+    triggerName: room_6
+    limitToRoom: false
+    allowRetrigger: false
+    awaitConditions: true
+    conditions: []
+  maxCount: 1
+  yaw: -180.0
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionSpawnMythicMob
+  mob: mf_warden_archer
+  delay: 0
+  levelString: '0'
+  interval: 0
+  targetType: *id002
+  location:
+    ==: org.bukkit.Location
+    x: 39.0
+    y: 30.0
+    z: -11.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerRemote
+    triggerName: room_1
+    limitToRoom: false
+    allowRetrigger: false
+    awaitConditions: true
+    conditions: []
+  maxCount: 1
+  yaw: 91.0
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionBlockEditor
+  blockType: WHITE_STAINED_GLASS
+  targetType: *id001
+  location:
+    ==: org.bukkit.Location
+    x: 49.0
+    y: -3.0
+    z: -82.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerRemote
+    triggerName: keys
+    limitToRoom: false
+    allowRetrigger: false
+    awaitConditions: true
+    conditions: []
+  remove: true
+  direction: NORTH
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionSpawnMythicMob
+  mob: mf_warden_tentacle
+  delay: 0
+  levelString: '0'
+  interval: 0
+  targetType: *id002
+  location:
+    ==: org.bukkit.Location
+    x: 86.0
+    y: 0.0
+    z: -72.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerRemote
+    triggerName: room_4
+    limitToRoom: false
+    allowRetrigger: false
+    awaitConditions: true
+    conditions: []
+  maxCount: 1
+  yaw: 0.0
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionBlockEditor
+  blockType: BLACK_STAINED_GLASS
+  targetType: *id001
+  location:
+    ==: org.bukkit.Location
+    x: 77.0
+    y: 6.0
+    z: 0.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerRemote
+    triggerName: teleporter
+    limitToRoom: false
+    allowRetrigger: false
+    awaitConditions: false
+    conditions: []
+  remove: true
+  direction: NORTH
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionBlockEditor
+  blockType: WHITE_STAINED_GLASS
+  targetType: *id001
+  location:
+    ==: org.bukkit.Location
+    x: 49.0
+    y: -4.0
+    z: -81.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerRemote
+    triggerName: keys
+    limitToRoom: false
+    allowRetrigger: false
+    awaitConditions: true
+    conditions: []
+  remove: true
+  direction: NORTH
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionSpawnMythicMob
+  mob: mf_warden_mage
+  delay: 0
+  levelString: '0'
+  interval: 0
+  targetType: *id002
+  location:
+    ==: org.bukkit.Location
+    x: 89.0
+    y: -5.0
+    z: -73.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerRemote
+    triggerName: room_4
+    limitToRoom: false
+    allowRetrigger: false
+    awaitConditions: true
+    conditions: []
+  maxCount: 1
+  yaw: 0.0
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionSpawnMythicMob
+  mob: iron_gate
+  delay: 0
+  levelString: '0'
+  interval: 0
+  targetType: *id002
+  location:
+    ==: org.bukkit.Location
+    x: 75.0
+    y: 3.0
+    z: -27.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerDistance
+    forEachPlayer: false
+    limitToRoom: false
+    count: 1
+    allowRetrigger: false
+    radius: 16.0
+    conditions: []
+  maxCount: 1
+  yaw: -90.0
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionRemoteTrigger
+  triggerName: room_1
+  range: 0.0
+  targetType: *id002
+  location:
+    ==: org.bukkit.Location
+    x: 4.0
+    y: 20.0
+    z: -18.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerDistance
+    forEachPlayer: false
+    limitToRoom: false
+    count: 1
+    allowRetrigger: false
+    radius: 22.0
+    conditions: []
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionSpawnMythicMob
+  mob: mf_warden_knight
+  delay: 0
+  levelString: '0'
+  interval: 0
+  targetType: *id002
+  location:
+    ==: org.bukkit.Location
+    x: 30.0
+    y: -22.0
+    z: -84.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerRemote
+    triggerName: room_7
+    limitToRoom: false
+    allowRetrigger: false
+    awaitConditions: true
+    conditions: []
+  maxCount: 1
+  yaw: -91.0
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionBlockEditor
+  blockType: BLACK_STAINED_GLASS
+  targetType: *id001
+  location:
+    ==: org.bukkit.Location
+    x: 82.0
+    y: 4.0
+    z: 0.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerRemote
+    triggerName: teleporter
+    limitToRoom: false
+    allowRetrigger: false
+    awaitConditions: false
+    conditions: []
+  remove: true
+  direction: NORTH
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionSpawnMythicMob
+  mob: mf_warden_tank
+  delay: 0
+  levelString: '3'
+  interval: 0
+  targetType: *id002
+  location:
+    ==: org.bukkit.Location
+    x: 37.0
+    y: 21.0
+    z: -16.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerRemote
+    triggerName: clear_1
+    limitToRoom: false
+    allowRetrigger: false
+    awaitConditions: true
+    conditions: []
+  maxCount: 1
+  yaw: 93.0
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionSpawnMythicMob
+  mob: iron_gate
+  delay: 0
+  levelString: '0'
+  interval: 0
+  targetType: *id002
+  location:
+    ==: org.bukkit.Location
+    x: 54.0
+    y: 9.0
+    z: -16.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerDistance
+    forEachPlayer: false
+    limitToRoom: false
+    count: 1
+    allowRetrigger: false
+    radius: 16.0
+    conditions: []
+  maxCount: 1
+  yaw: -90.0
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionBlockEditor
+  blockType: WHITE_STAINED_GLASS
+  targetType: *id001
+  location:
+    ==: org.bukkit.Location
+    x: 48.0
+    y: -4.0
+    z: -82.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerRemote
+    triggerName: keys
+    limitToRoom: false
+    allowRetrigger: false
+    awaitConditions: true
+    conditions: []
+  remove: true
+  direction: NORTH
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionCheckpoint
+  savePoint: false
+  targetType: *id003
+  location:
+    ==: org.bukkit.Location
+    x: 50.0
+    y: -16.0
+    z: -44.0
+    pitch: 0.0
+    yaw: 0.0
+  pitch: 51.59999465942383
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerDistance
+    forEachPlayer: true
+    limitToRoom: false
+    count: 1
+    allowRetrigger: false
+    radius: 3.0
+    conditions: []
+  yaw: 45.57928466796875
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionSpawnMythicMob
+  mob: mf_warden_tentacle
+  delay: 0
+  levelString: '0'
+  interval: 0
+  targetType: *id002
+  location:
+    ==: org.bukkit.Location
+    x: 84.0
+    y: 1.0
+    z: -92.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerRemote
+    triggerName: room_4
+    limitToRoom: false
+    allowRetrigger: false
+    awaitConditions: true
+    conditions: []
+  maxCount: 1
+  yaw: 0.0
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionSpawnMythicMob
+  mob: mf_warden_tentacle
+  delay: 0
+  levelString: '0'
+  interval: 0
+  targetType: *id002
+  location:
+    ==: org.bukkit.Location
+    x: 73.0
+    y: -1.0
+    z: -86.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerRemote
+    triggerName: room_4
+    limitToRoom: false
+    allowRetrigger: false
+    awaitConditions: true
+    conditions: []
+  maxCount: 1
+  yaw: 0.0
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionBlockEditor
+  blockType: AIR
+  targetType: *id002
+  location:
+    ==: org.bukkit.Location
+    x: 51.0
+    y: -3.0
+    z: -84.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerRemote
+    triggerName: key_4
+    limitToRoom: false
+    allowRetrigger: false
+    awaitConditions: true
+    conditions: []
+  remove: false
+  direction: NORTH
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionSpawnMythicMob
+  mob: iron_gate
+  delay: 0
+  levelString: '0'
+  interval: 0
+  targetType: *id002
+  location:
+    ==: org.bukkit.Location
+    x: 55.0
+    y: 0.0
+    z: -79.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerDistance
+    forEachPlayer: false
+    limitToRoom: false
+    count: 1
+    allowRetrigger: false
+    radius: 16.0
+    conditions: []
+  maxCount: 1
+  yaw: -90.0
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionBlockEditor
+  blockType: BLACK_STAINED_GLASS
+  targetType: *id001
+  location:
+    ==: org.bukkit.Location
+    x: 80.0
+    y: 6.0
+    z: 0.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerRemote
+    triggerName: teleporter
+    limitToRoom: false
+    allowRetrigger: false
+    awaitConditions: false
+    conditions: []
+  remove: true
+  direction: NORTH
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionSpawnMythicMob
+  mob: mf_warden_mage
+  delay: 0
+  levelString: '0'
+  interval: 0
+  targetType: *id002
+  location:
+    ==: org.bukkit.Location
+    x: 1.0
+    y: -22.0
+    z: -70.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerRemote
+    triggerName: room_8
+    limitToRoom: false
+    allowRetrigger: false
+    awaitConditions: true
+    conditions: []
+  maxCount: 1
+  yaw: -90.0
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionBlockEditor
+  blockType: BLACK_STAINED_GLASS
+  targetType: *id001
+  location:
+    ==: org.bukkit.Location
+    x: 81.0
+    y: 5.0
+    z: 0.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerRemote
+    triggerName: teleporter
+    limitToRoom: false
+    allowRetrigger: false
+    awaitConditions: false
+    conditions: []
+  remove: true
+  direction: NORTH
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionSpawnMythicMob
+  mob: mf_warden_mage
+  delay: 0
+  levelString: '0'
+  interval: 0
+  targetType: *id002
+  location:
+    ==: org.bukkit.Location
+    x: 19.0
+    y: -20.0
+    z: -76.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerRemote
+    triggerName: room_7
+    limitToRoom: false
+    allowRetrigger: false
+    awaitConditions: true
+    conditions: []
+  maxCount: 1
+  yaw: -90.0
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionSpawnMythicMob
+  mob: mf_warden_archer
+  delay: 0
+  levelString: '0'
+  interval: 0
+  targetType: *id002
+  location:
+    ==: org.bukkit.Location
+    x: 29.0
+    y: -5.0
+    z: -78.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerRemote
+    triggerName: room_6
+    limitToRoom: false
+    allowRetrigger: false
+    awaitConditions: true
+    conditions: []
+  maxCount: 1
+  yaw: -90.0
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionSpawnMythicMob
+  mob: mf_warden_mage
+  delay: 0
+  levelString: '0'
+  interval: 0
+  targetType: *id002
+  location:
+    ==: org.bukkit.Location
+    x: 1.0
+    y: -23.0
+    z: -79.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerRemote
+    triggerName: room_8
+    limitToRoom: false
+    allowRetrigger: false
+    awaitConditions: true
+    conditions: []
+  maxCount: 1
+  yaw: -90.0
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionBlockEditor
+  blockType: WHITE_STAINED_GLASS
+  targetType: *id001
+  location:
+    ==: org.bukkit.Location
+    x: 50.0
+    y: -2.0
+    z: -81.0
+    pitch: 0.0
+    yaw: 0.0
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerRemote
+    triggerName: keys
+    limitToRoom: false
+    allowRetrigger: false
+    awaitConditions: true
+    conditions: []
+  remove: true
+  direction: NORTH
+- ==: net.playavalon.mythicdungeons.dungeons.functions.FunctionCheckpoint
+  savePoint: false
+  targetType: *id001
+  location:
+    ==: org.bukkit.Location
+    x: 47.0
+    y: -7.0
+    z: -68.0
+    pitch: 0.0
+    yaw: 0.0
+  pitch: 2.5499351024627686
+  trigger:
+    ==: net.playavalon.mythicdungeons.dungeons.triggers.TriggerRemote
+    triggerName: room_5
+    limitToRoom: false
+    allowRetrigger: false
+    awaitConditions: true
+    conditions: []
+  yaw: 179.08306884765625

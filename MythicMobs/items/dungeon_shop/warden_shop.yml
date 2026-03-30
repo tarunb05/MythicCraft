@@ -1,0 +1,59 @@
+warden_bow:
+  Id: BOW
+  CustomModelData: 1
+  Options:
+    Repairable: false
+  Attributes:
+    MainHand:
+      damage: 2
+  Enchantments:
+  - BREACH 7
+  - UNBREAKING 3
+  - MENDING 1
+  Display: "&6ᴡᴀʀᴅᴇɴ ʙᴏᴡ"
+  Lore:
+    - '&7How do you use this?'
+#    - '&7Makes a mob smaller'
+  Skills:
+    - cancelevent ~onShoot
+#    - delay 1
+    - projectile{bulletType=MOB;mob=mf_warden_archer_arrow;oH=mf_warden_archer_attack-1_player;onTick=mf_warden_archer_attack-2_player;v=50;i=1;syo=1.5;hnp=true;sB=true;sE=false;g=1} @targetlocation ~onShoot
+
+#    - cancelevent{sync=true} @self ~onAttack
+
+warden_rod:
+  Id: FISHING_ROD
+  Options:
+    Repairable: false
+    Unbreakable: true
+  Enchantments:
+  - BREACH 2
+  - SHARPNESS 8
+  Display: "&6ᴀɴᴄɪᴇɴᴛ ꜰɪꜱʜɪɴɢ ʀᴏᴅ"
+  Lore:
+    - '&7Catch fish in the ground(?)'
+  Skills:
+    - pull{v=20} @EntitiessNearOrigin{r=0.1} ~onFishGrab
+    - damage{a=5}ntitiessNearOrigin{r=0.1} ~onFishGrab
+    - summon{m=toro_blue_explosion_large;cooldown=10} @origin ~onFishGround
+    - damage{a=15;cooldown=10} @EntitiesNearOrigin{r=5} ~onFishGround
+    - throw{v=0.1;yv=10;cooldown=10} @PlayersNearOrigin{r=5} ~onFishGround
+    - aura{bartimer=true;d=200;cod=false;bartimercolor=WHITE;bartimerdisplay="&7Ancient Catch Cooldown";cooldown=10} @self ~onFishGround
+
+warden_spear:
+  Id: GOLD_SWORD
+  CustomModelData: 1
+  Options:
+    Repairable: false
+  Attributes:
+    MainHand:
+      AttackSpeed: -3 0
+      Damage: 4
+      EntityInteractionRange: 2 ADD
+  Enchantments:
+  - BREACH 7
+  - UNBREAKING 3
+  - MENDING 1
+  Display: "&6ᴡᴀʀᴅᴇɴ ꜱᴘᴇᴀʀ"
+  Lore:
+    - '&7How is this fair?'

@@ -1,0 +1,15 @@
+bgs_boots:
+  Conditions:
+  - onGround true
+  - equipslot{slot=FEET} true
+  - crouching false
+  Skills:
+  - potion{type=SPEED;duration=20;level=1}
+  - damage{amount=1} @MobsInRadius{r=64;types=PHANTOM}
+
+bgs_chestplate:
+  Conditions:
+  - equipslot{slot=CHEST} true
+  Skills:
+  #- potion{type=SPEED;duration=2;level=1} @self
+  - damage{a=40} @MobsNearOrigin{r=64;types=PHANTOM}

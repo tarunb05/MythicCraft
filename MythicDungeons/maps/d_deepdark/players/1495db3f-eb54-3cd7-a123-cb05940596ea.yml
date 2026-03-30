@@ -1,0 +1,5 @@
+RewardsInfo:
+  ==: net.playavalon.mythicdungeons.dungeons.rewards.PlayerLootData
+  Player: super_goat
+  UUID: 1495db3f-eb54-3cd7-a123-cb05940596ea
+  Loot: []

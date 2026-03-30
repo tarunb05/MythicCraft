@@ -1,0 +1,102 @@
+DGSPIDER_LEAP:
+  Conditions:
+  - mounted false
+  - targetnotwithin{d=3} true
+  TargetConditions:
+#  - hasaura{n=DGSPIDER_MOUNT} false
+  Skills:
+  - state{mid=spider;s=attack} @self
+  - message{m="attack state"} @PiR{r=10} 
+  - delay 40
+  - Leap{v=300} @forward
+  - message{m="leap"} @PiR{r=10}
+  - delay 40
+  - look @target
+  - message{m="look"} @PiR{r=10}
+  - delay 40
+  - Aura{auraName=DGSPIDER_LEAP;interval=1;duration=10;maxStacks=1;onEndSkill=DGSPIDER_LEAPHB;ma=true} @self
+  - message{m="4"} @PiR{r=10}
+  - delay 40
+
+HANGFLIP:
+  Skills:
+  - state{mid=spider;s=hanging} @self
+  - delay 20
+  - state{mid=spider;s=flip} @self
+
+DGSPIDER_LEAPHB:
+  Conditions:
+  Skills:
+  - totem{md=2;c=1;oH=DGSPIDER_LEAPDMG;hnp=true;hp=true;hR=0.75;vR=0.75;i=1} @Forward{f=1;y=0.0;sideOffset=2}
+  - message{m="5"} @PiR{r=10}
+  - delay 40
+  - damage{a=1} @target
+  - message{m="6"} @PiR{r=10}
+  - delay 40
+  - stun{d=5} @target
+  - message{m="7"} @PiR{r=10}
+  - delay 40
+  - mounttarget @NearestPlayer{r=3}
+  - message{m="8"} @PiR{r=10}
+  - delay 40
+  - delay 1
+  - state{mid=spider;s=grab} @self{r=10;conditions=[
+                              - mounted true
+                              ]}
+  - message{m="9"} @PiR{r=10}
+  - delay 40
+  
+DGSPIDER_LEAPTOTEM:
+  Conditions:
+  - mounted true
+  Skills:
+  - totem{md=2;c=1;oH=DGSPIDER_LEAPDMG;hnp=true;hp=true;hR=0;vR=0;i=1} @NearestPlayer{r=2}
+
+DGSPIDER_BITEDMG:
+  Skills:
+  - damage{a=1}
+  - throw{v=1}
+  - potion{type=poison;duration=100;level=3}
+
+DGSPIDER_LEAPDMG:
+  Skills:
+  - damage{a=1}
+  - potion{type=poison;duration=100;level=3}
+
+DGSPIDER_BITE:
+  Conditions:
+  - targetwithin{d=30} true
+  - mounted false
+  Skills:
+#  - leap{v=100} @target
+#  - leap{velocity=200} @target
+  - Aura{auraName=DGSPIDER_BITE;interval=1;duration=11;maxStacks=1;oE=DGSPIDER_BITE_TOTEM;ma=true} @self
+  - state{mid=spider;s=attack} @self
+  - delay 1
+  - stun{d=20;facing=true} @self
+ 
+DGSPIDER_BITE_TOTEM:
+  Skills:
+  - totem{md=2;c=1;oH=DGSPIDER_BITEDMG;hnp=true;hp=true;hR=2;vR=2;i=1} @Forward{f=2;y=0.0;sideOffset=0}
+  - totem{md=2;c=1;oH=DGSPIDER_BITEDMG;hnp=true;hp=true;hR=0;vR=0;i=1} @Forward{f=0;y=0.0;sideOffset=0}
+
+DGSPIDER_WEBTRAIL:
+  Conditions:
+  - onground{} true
+  Skills:
+  - Aura{auraName=DGSPIDER_WEBTRAIL;onTick=DGSPIDER_WEBTRAIL_TOTEM;interval=10;duration=60} @self
+
+
+DGSPIDER_WEBTRAIL_TOTEM:
+  Skills:
+  #commented out by neo, shows error in console
+  #- summon{type=DGSPIDERWEB;amount=1;radius=0} @SelfLocation{y=0.0}
+
+
+DGSPIDER_WEBTRAIL_TOTEMSLOW:
+  Skills:
+  - potion{type=SLOW;duration=10;level=3} @PIR{r=2}
+
+mountspider:
+  Skills:
+  - mounttarget @trigger

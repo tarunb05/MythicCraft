@@ -1,0 +1,246 @@
+mf_warden_knight:
+  Type: husk
+  Display: '&6Warden knight'
+  Armor: 10
+  Health: 25
+  Damage: 17 # adjust damage here
+  Faction: WARDEN
+  AIGoalSelectors:
+  - 0 clear
+  - 1 meleeattack
+  AITargetSelectors:
+  - 0 clear
+  - 1 players
+  - 2 monsters
+  - 3 OtherFaction
+  Modules:
+    ThreatTable: true
+  Options:
+    Despawn: persistent
+    AlwaysShowName: false
+    PreventOtherDrops: true
+    Silent: true
+    FollowRange: 50
+    PreventItemPickup: true
+    PreventRandomEquipment: true
+    MovementSpeed: 0.31
+    KnockbackResistance: 1
+    PreventJockeyMounts: true
+  DamageModifiers:
+  - SUFFOCATION 200
+  - PROJECTILE -0.1
+  Skills:
+  - model{mid=e_warden_knight;usestatemachine=true} @self ~onSpawn
+  - CancelEvent{sync=true} @self ~onAttack
+  - randomskill{s=mf_warden_knight_attack,mf_warden_knight_heavy_slash} @target ~onTimer:20
+  - sound{s=entity.warden.hurt;p=0.8;v=2.5} @self ~onDamaged
+  - sound{s=entity.blaze.hurt;p=0.8;v=2.5} @self ~onDamaged
+  - sound{s=entity.warden.death;p=1.1;v=2.5} @self ~onDeath
+  - sound{s=entity.blaze.death;p=1.1;v=2.5} @self ~onDeath
+  - effect:sound{s=block.fire.extinguish;v=0.6;p=0;delay=25} @self ~onDeath
+  - effect:particles{particle=cloud;amount=40;hs=0.8;vs=0.5;y=0.4;size=1;delay=25} @ModelPart{m=mf_warden_knight;p=body} ~onDeath
+
+mf_warden_archer:
+  Type: skeleton
+  Display: '&6Warden Archer'
+  Equipment:
+  - BOW HAND
+  Armor: 5
+  Health: 22
+  Damage: 22.12
+  Faction: WARDEN
+  AIGoalSelectors:
+  - 0 clear
+  - 1 rangedAttack{speed=1.17;smax=80;amin=40;radius=25}
+  - 2 meleeattack
+  AITargetSelectors:
+  - 0 clear
+  - 1 players
+  - 2 monsters
+  - 3 OtherFaction
+  Modules:
+    ThreatTable: true
+  Options:
+    Despawn: persistent
+    AlwaysShowName: false
+    PreventOtherDrops: true
+    Silent: true
+    FollowRange: 50
+    PreventItemPickup: true
+    PreventSunburn: true
+    PreventRandomEquipment: true
+    MovementSpeed: 0.0
+    KnockbackResistance: 1
+    PreventJockeyMounts: true
+  DamageModifiers:
+  - SUFFOCATION 200
+  - PROJECTILE -0.1
+  Skills:
+  - model{mid=e_warden_archer;usestatemachine=true} @self ~onSpawn
+  - bodyclamp{m=desert_worm;mh=30;rdu=0;rde=0} @self ~onSpawn
+  - CancelEvent{sync=true} @self ~onAttack
+  - CancelEvent{sync=true} @self ~onShoot  
+  - skill{s=mf_warden_archer_attack} @target ~onTimer:20
+  - skill{s=mf_warden_archer_kick} @target ~onTimer:10
+  - sound{s=entity.warden.hurt;p=1.4;v=2.5} @self ~onDamaged
+  - sound{s=entity.blaze.hurt;p=0.8;v=2.5} @self ~onDamaged
+  - sound{s=entity.warden.death;p=1.3;v=2.5} @self ~onDeath
+  - sound{s=entity.blaze.death;p=1.1;v=2.5} @self ~onDeath
+  - effect:sound{s=block.fire.extinguish;v=0.6;p=0;delay=35} @self ~onDeath
+  - effect:particles{particle=cloud;amount=40;hs=0.8;vs=0.5;y=0.4;size=1;delay=35} @ModelPart{m=mf_warden_archer;p=body} ~onDeath
+  
+mf_warden_tank:
+  Type: husk
+  Display: '&6Warden Bug'
+  Armor: 18
+  Health: 22.12
+  Damage: 19.6
+  Faction: WARDEN
+  AIGoalSelectors:
+  - 0 clear
+  - 1 meleeattack
+  AITargetSelectors:
+  - 0 clear
+  - 1 players
+  - 2 monsters
+  - 3 OtherFaction
+  Modules:
+    ThreatTable: true
+  Options:
+    Despawn: persistent
+    AlwaysShowName: false
+    PreventOtherDrops: true
+    Silent: true
+    FollowRange: 50
+    PreventItemPickup: true
+    PreventRandomEquipment: true
+    MovementSpeed: 0.25
+    KnockbackResistance: 0.9
+    PreventJockeyMounts: true
+  DamageModifiers:
+  - SUFFOCATION 200
+  - PROJECTILE -0.1
+  Skills:
+  - model{mid=e_warden_tank;usestatemachine=true} @self ~onSpawn
+  - CancelEvent{sync=true} @self ~onAttack
+  - randomskill{s=mf_warden_tank_attack,mf_warden_tank_pillar} @target ~onTimer:20
+  - sound{s=entity.warden.hurt;p=0.8;v=2.5} @self ~onDamaged
+  - sound{s=entity.ravager.hurt;p=0.8;v=2.5} @self ~onDamaged
+  - sound{s=entity.warden.death;p=1.1;v=2.5} @self ~onDeath
+  - sound{s=entity.ravager.death;p=1.1;v=2.5} @self ~onDeath
+  - effect:sound{s=block.fire.extinguish;v=0.6;p=0;delay=20} @self ~onDeath
+  - effect:particles{particle=cloud;amount=40;hs=0.8;vs=0.5;y=0.4;size=1;delay=20} @ModelPart{m=mf_warden_tank;p=body} ~onDeath
+  
+mf_warden_mage:
+  Type: skeleton
+  Display: '&6Warden Mage'
+  Equipment:
+  - BOW HAND
+  Health: 35
+  Damage: 0
+  Faction: WARDEN
+  AIGoalSelectors:
+  - 0 clear
+  - 1 rangedAttack{speed=1.17;smax=80;amin=40;radius=25}
+  AITargetSelectors:
+  - 0 clear
+  - 1 players
+  - 2 monsters
+  - 3 OtherFaction
+  Modules:
+    ThreatTable: true
+  Options:
+    Despawn: persistent
+    AlwaysShowName: false
+    PreventOtherDrops: true
+    Silent: true
+    FollowRange: 50
+    PreventItemPickup: true
+    PreventRandomEquipment: true
+    MovementSpeed: 0.17
+    KnockbackResistance: 0.4
+    PreventSunburn: true
+  DamageModifiers:
+  - SUFFOCATION 200
+  - PROJECTILE -0.1
+  Skills:
+  - model{mid=e_warden_mage;usestatemachine=true} @self ~onSpawn
+  - CancelEvent{sync=true} @self ~onAttack
+  - CancelEvent{sync=true} @self ~onShoot
+  - randomskill{s=mf_warden_mage_attack,mf_warden_mage_tentacle} @target ~onTimer:20
+  - sound{s=entity.warden.hurt;p=1.1;v=2.5} @self ~onDamaged
+  - sound{s=entity.warden.death;p=1.1;v=2.5} @self ~onDeath
+  - sound{s=entity.vex.death;p=1.1;v=2.5} @self ~onDeath
+  
+  
+mf_warden_tentacle:
+  Type: husk
+  Display: '&6Warden Tentacle'
+  Health: 30
+  Damage: 2
+  Faction: WARDEN
+  AIGoalSelectors:
+  - 0 clear
+  - 1 meleeattack
+  AITargetSelectors:
+  - 0 clear
+  - 1 players
+  - 2 monsters
+  - 3 OtherFaction
+  Modules:
+    ThreatTable: true
+  Options:
+    Despawn: persistent
+    AlwaysShowName: false
+    PreventOtherDrops: true
+    Silent: true
+    FollowRange: 50
+    PreventItemPickup: true
+    PreventRandomEquipment: true
+    MovementSpeed: 0
+    KnockbackResistance: 0.9
+    PreventJockeyMounts: true
+    PreventSunburn: true
+  DamageModifiers:
+  - SUFFOCATION 200
+  Skills:
+  - model{mid=e_warden_tentacle;usestatemachine=true;scale=0.8} @self ~onSpawn
+  - bodyclamp{m=desert_worm;c=0;mh=0;rdu=0;rde=0} @self ~onSpawn
+  - CancelEvent{sync=true} @self ~onAttack
+  - skill{s=mf_warden_tentacle_attack} @target ~onTimer:10 0.6
+  - skill{s=mf_warden_tentacle_spawn} @self ~onSpawn
+  - sound{s=entity.warden.hurt;p=1.3;v=2.5} @self ~onDamaged
+  - sound{s=entity.warden.death;p=1.3;v=2.5} @self ~onDeath
+  
+mf_warden_archer_arrow:
+  Type: ARMOR_STAND
+  Display: '&6'
+  AITargetSelectors:
+  - 0 clear
+  AIGoalSelectors:
+  - 0 clear
+  Options:
+    NoAI: true
+#    Marker: true
+    ApplyInvisibility: true
+    Invisible: true
+  Skills:
+  - model{mid=e_warden_archer_arrow;usestatemachine=true} @self ~onSpawn
+  - bodyclamp{m=mf_warden_archer_arrow;c=0;mh=0;rdu=0;rde=0} @self ~onSpawn
+
+mf_warden_tank_pillar:
+  Type: ARMOR_STAND
+  Display: '&6'
+  AITargetSelectors:
+  - 0 clear
+  AIGoalSelectors:
+  - 0 clear
+  Options:
+    NoAI: true
+    Marker: true
+    ApplyInvisibility: true
+    Invisible: true
+  Skills:
+  - model{mid=e_warden_tank_pillar;usestatemachine=true} @self ~onSpawn
+  - bodyclamp{m=mf_warden_tank_pillar;c=0;mh=0;rdu=0;rde=0} @self ~onSpawn
+  - remove{delay=49} @self ~onSpawn

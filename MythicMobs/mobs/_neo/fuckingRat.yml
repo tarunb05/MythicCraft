@@ -1,0 +1,61 @@
+fucking_rat:
+  Damage: 1
+  Health: 3
+  Type: TURTLE
+  Display: <red><bold>Fucking</bold></red> Rat
+
+  Options:
+    Baby: true
+    AgeLock: true
+    MovementSpeed: 4
+    PreventOtherDrops: true
+    Silent: true
+    attackInterval: 140
+    #CanPickupItems: true
+
+  Drops:
+    - rotten_flesh 1 0.5
+
+  Conditions:
+    - lastdamagecause{c=ENTITY_ATTACK} true
+  
+  AIGoalSelectors:
+    - clear
+    - meleeattack
+    - randomstroll
+    - lookatplayers
+    - randomlookaround
+  AITargetSelectors:
+    - clear
+    - attacker
+
+
+  Skills:  
+    - model{mid=fucking_rat;n=false;drive=true;ride=true;step=2} @self ~onSpawn
+    
+    # Sound Effects
+    - effect:sound{s=entity.enderman.teleport;v=1;p=0.2} @self ~onSpawn
+    - effect:sound{s=entity.silverfish.step;v=.2;p=0.2} @self ~onTimer:50
+    - effect:sound{s=entity.endermite.ambient;v=.2;p=0.2} @self ~onTimer:100 
+    - effect:sound{s=entity.silverfish.hurt;v=.3;p=2} @self ~onDamaged
+    - effect:sound{s=entity.silverfish.hit;v=.3;p=2} @self ~onAttack
+    
+    - skill{skill=rat_react} @Self ~onDamaged
+    - skill{skill=rat_teleport} @Self ~onDamaged
+    - skill{s=RatPickUpSkill} ~onRightClick ~onInteract
+    - skill{skill=rat_attack} @Self ~onAttack
+
+
+fucking_rat_projectile:
+  Type: ARMOR_STAND
+  Display: '&6'
+  AITargetSelectors:
+  - 0 clear
+  AIGoalSelectors:
+  - 0 clear
+  Options:
+    NoAI: true
+    ApplyInvisibility: true
+    Invisible: true
+  Skills:
+    - model{mid=fucking_rat;usestatemachine=true} @self ~onSpawn

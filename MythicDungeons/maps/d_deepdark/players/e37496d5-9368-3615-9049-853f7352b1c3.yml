@@ -1,0 +1,5 @@
+RewardsInfo:
+  ==: net.playavalon.mythicdungeons.dungeons.rewards.PlayerLootData
+  Player: TE_KILLWISH
+  UUID: e37496d5-9368-3615-9049-853f7352b1c3
+  Loot: []

@@ -1,0 +1,23 @@
+frostTick:
+  Skills:
+  - effect:particles{p=witch} @origin
+    
+frostShoot:
+  Skills:
+  - projectile{bulletType=ARROW;arrowType=SPECTRAL;onTick=frostTick;onHit=frostDamage;v=30;i=1;syo=1.5;hnp=false;sB=true} @target
+
+frostDamage:
+  TargetConditions:
+  - isblocking castinstead frostblock
+  - hasaura{name=freezeCooldown} false
+  Skills:
+  - basedamage{m=1} @target
+  - Aura{d=100;i=1;onTick=[  - freeze{ticks=200} - damage{a=4;cd=2;damagecause=FREEZE} - potion{type=SLOWNESS;duration=100;level=2}]} @target
+  - Aura{auraName=freezeCooldown;d=101} @self
+
+frostblock:
+ Skills:
+ - endprojectile
+ - sound{s=item.shield.block} @target
+
+  

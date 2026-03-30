@@ -1,0 +1,32 @@
+frat_launcher:
+  Id: GOLD_NUGGET
+  Options:
+    PreventStacking: true
+    PreventEnchanting: true
+  Display: '&6Fucking Rat Launcher'
+  Lore:
+  - '&d&oSqueak. Boom.'
+  Attributes:
+    MainHand:
+      AttackSpeed: -0.9
+  Skills:
+#  - cancelevent{sync=true} @self ~onUse
+  - skill{s=rat_fireball} ~onUse
+  - removeHeldItem{amount=1} ~onUse
+  Group: fr_grp
+
+frat_launcher_staff:
+  Id: GOLD_NUGGET
+  Options:
+    PreventStacking: true
+    PreventEnchanting: true
+  Display: '&6Fucking Rat Launcher'
+  Lore:
+  - '&d&oSqueak. Boom.'
+  Skills:
+ # - cancelevent{sync=true} @self ~onUse
+  - skill{s=rat_fireball} ~onUse
+  Group: fr_grp
+  Enchantments:
+  - VANISHING_CURSE 1
+

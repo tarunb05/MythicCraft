@@ -1,0 +1,5 @@
+RewardsInfo:
+  ==: net.playavalon.mythicdungeons.dungeons.rewards.PlayerLootData
+  Player: GolumPlayer
+  UUID: efe411a6-1440-3195-a328-734910eaf8a4
+  Loot: []

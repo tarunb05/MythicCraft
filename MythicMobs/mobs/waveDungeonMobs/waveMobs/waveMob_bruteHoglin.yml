@@ -1,0 +1,285 @@
+#====================< BRUTE >====================
+waveMob_brute:
+  Type: VINDICATOR
+  Display: '&6Gorthok'
+  Armor: 8
+  Health: 75
+  Damage: 14
+  Disguise: PIGLIN_BRUTE
+  Options:
+    PreventSunburn: true
+    Despawn: PERSISTENT
+    PreventOtherDrops: true
+    PreventJockeyMounts: true
+    FollowRange: 10
+    PreventItemPickup: true
+    PreventRandomEquipment: true
+    PreventItemPickup: true
+    PreventLeashing: true
+    Scale: 1.5
+  Modules:
+    ThreatTable: true
+  Equipment:
+    - NETHERITE_AXE{model=1;enchantments=DAMAGE_ALL:5} HAND
+  LevelModifiers:
+    Health: 5
+    Damage: 2
+  AIGoalSelectors:
+  - clear
+  - meleeattack
+  - randomstroll
+  AITargetSelectors:
+  - clear
+  - players
+
+  Skills:
+  - particle{p=trial_spawner_detection_ominous;a=50;hS=1;vS=1} @self ~onSpawn  
+  - sound{s=entity.ravager.roar} @self ~onSpawn
+  - mount{type=waveMob_hoglin} @self ~onSpawn
+  - summon{type=toro_deep_creature_debris_small;amount=1;radius=0} @target ~onAttack 0.5
+  - sound{s=item.goat_horn.sound.0} @self ~onDamaged =80%
+  - sound{s=item.goat_horn.sound.0} @self ~onDamaged =60%
+  - sound{s=item.goat_horn.sound.0} @self onDamaged =40%
+  - randomskill{skills=
+      [- summon{t=waveMob_bruteSummon1;a=1}],
+      [- summon{t=waveMob_bruteSummon2;a=1}],
+      [- summon{t=waveMob_bruteSummon3;a=1}],
+      [- summon{t=waveMob_bruteSummon4;a=1}],
+      [- summon{t=waveMob_bruteSummon5;a=1}],
+      [- summon{t=waveMob_bruteSummon6;a=1}]} @self ~onDamaged =80%
+  - randomskill{skills=
+      [- summon{t=waveMob_bruteSummon1;a=1}],
+      [- summon{t=waveMob_bruteSummon2;a=1}],
+      [- summon{t=waveMob_bruteSummon3;a=1}],
+      [- summon{t=waveMob_bruteSummon4;a=1}],
+      [- summon{t=waveMob_bruteSummon5;a=1}],
+      [- summon{t=waveMob_bruteSummon6;a=1}]} @self ~onDamaged =60%
+  - randomskill{skills=
+      [- summon{t=waveMob_bruteSummon1;a=1}],
+      [- summon{t=waveMob_bruteSummon2;a=1}],
+      [- summon{t=waveMob_bruteSummon3;a=1}],
+      [- summon{t=waveMob_bruteSummon4;a=1}],
+      [- summon{t=waveMob_bruteSummon5;a=1}],
+      [- summon{t=waveMob_bruteSummon6;a=1}]} @self ~onDamaged =40%
+  - particle{p=trial_spawner_detection;hS=1;vS=1;a=40} @target ~onAttack
+  - particle{p=trial_omen;a=50;hS=1;vS=1} @self ~onDeath
+
+#====================< HOGLIN >====================
+
+waveMob_hoglin:
+  Type: RAVAGER
+  Display: '&6Ruk’gar'
+  Armor: 2
+  Health: 75
+  Damage: 10
+  Disguise: HOGLIN
+  Options:
+    PreventSunburn: true
+    MovementSpeed: 1
+    Despawn: PERSISTENT
+    PreventOtherDrops: true
+    PreventJockeyMounts: true
+    FollowRange: 50
+    PreventItemPickup: true
+    PreventRandomEquipment: true
+    PreventItemPickup: true
+    PreventLeashing: true
+    Scale: 2
+  Modules:
+    ThreatTable: true
+  AIGoalSelectors:
+  - clear
+  - meleeattack{r=30}
+  - randomstroll
+  AITargetSelectors:
+  - clear
+  - players
+  LevelModifiers:
+    Health: 3
+    Damage: 1
+  Skills:
+  - particle{p=trial_spawner_detection_ominous;a=50;hS=1;vS=1} @self ~onSpawn  
+  - summon{type=toro_deep_creature_dust_ring;amount=1;radius=0} @self ~onSpawn
+  - throw{velocity=5;velocityY=2} @PIR{r=3} ~onAttack 0.5
+  - summon{type=toro_deep_creature_debris_small;amount=1;radius=0} @target ~onAttack 0.5
+  - particle{p=trial_spawner_detection;hS=1;vS=1;a=40} @target ~onAttack
+  - particle{p=trial_omen;a=1;hS=1;vS=1} @self ~onDeath
+  
+
+#====================< BRUTE SUMMONS >====================
+
+waveMob_bruteSummon1:
+  Type: PIGLIN
+  Display: '&6Grimslag'
+  Armor: 4
+  Health: 16
+  Damage: 6
+  Options:
+    PreventSunburn: true
+    Despawn: PERSISTENT
+    PreventOtherDrops: true
+    PreventJockeyMounts: true
+    FollowRange: 50
+    PreventItemPickup: true
+    PreventRandomEquipment: true
+    PreventItemPickup: true
+    PreventLeashing: true
+  Modules:
+    ThreatTable: true
+  Equipment:
+    - DIAMOND_AXE{model=2;enchantments=DAMAGE_ALL:5} HAND
+  LevelModifiers:
+    Health: 2
+    Damage: 0.5
+  AIGoalSelectors:
+  - clear
+  - meleeattack
+  - randomstroll
+  AITargetSelectors:
+  - clear
+  - players
+  Skills:
+  - particle{p=trial_spawner_detection_ominous;a=50;hS=1;vS=1} @self ~onSpawn  
+  - sound{s=entity.piglin.jealous} @self ~onSpawn
+  - particle{p=trial_omen;a=50;hS=1;vS=1} @self ~onDeath  
+ 
+waveMob_bruteSummon2:
+  Type: PIGLIN
+  Display: '&6Grimslag'
+  Armor: 4
+  Health: 16
+  Damage: 6
+  Options:
+    PreventSunburn: true
+    Despawn: PERSISTENT
+    PreventOtherDrops: true
+    PreventJockeyMounts: true
+    FollowRange: 50
+    PreventItemPickup: true
+    PreventRandomEquipment: true
+    PreventItemPickup: true
+    PreventLeashing: true
+  Modules:
+    ThreatTable: true
+  Equipment:
+    - DIAMOND_SWORD{model=1;enchantments=DAMAGE_ALL:5} HAND
+  LevelModifiers:
+    Health: 2
+    Damage: 0.5
+  AIGoalSelectors:
+  - clear
+  - meleeattack
+  - randomstroll
+  AITargetSelectors:
+  - clear
+  - players
+  Skills:
+  - particle{p=trial_spawner_detection_ominous;a=50;hS=1;vS=1} @self ~onSpawn  
+  - sound{s=entity.piglin.jealous} @self ~onSpawn
+  - particle{p=trial_omen;a=50;hS=1;vS=1} @self ~onDeath  
+
+waveMob_bruteSummon3:
+  Type: PIGLIN
+  Display: '&6Grimslag'
+  Armor: 4
+  Health: 16
+  Damage: 6
+  Options:
+    PreventSunburn: true
+    Despawn: PERSISTENT
+    PreventOtherDrops: true
+    PreventJockeyMounts: true
+    FollowRange: 50
+    PreventItemPickup: true
+    PreventRandomEquipment: true
+    PreventItemPickup: true
+    PreventLeashing: true
+  Modules:
+    ThreatTable: true
+  Equipment:
+    - DIAMOND_SWORD{model=2;enchantments=DAMAGE_ALL:5} HAND
+  LevelModifiers:
+    Health: 2
+    Damage: 0.5
+  AIGoalSelectors:
+  - clear
+  - meleeattack
+  - randomstroll
+  AITargetSelectors:
+  - clear
+  - players
+  Skills:
+  - particle{p=trial_spawner_detection_ominous;a=50;hS=1;vS=1} @self ~onSpawn  
+  - sound{s=entity.piglin.jealous} @self ~onSpawn
+  - particle{p=trial_omen;a=50;hS=1;vS=1} @self ~onDeath 
+
+waveMob_bruteSummon4:
+  Type: PIGLIN
+  Display: '&6Grimslag'
+  Armor: 4
+  Health: 16
+  Damage: 6
+  Options:
+    PreventSunburn: true
+    Despawn: PERSISTENT
+    PreventOtherDrops: true
+    PreventJockeyMounts: true
+    FollowRange: 50
+    PreventItemPickup: true
+    PreventRandomEquipment: true
+    PreventItemPickup: true
+    PreventLeashing: true
+  Modules:
+    ThreatTable: true
+  Equipment:
+    - DIAMOND_SWORD{model=3;enchantments=DAMAGE_ALL:5} HAND
+  LevelModifiers:
+    Health: 2
+    Damage: 0.5
+  AIGoalSelectors:
+  - clear
+  - meleeattack
+  - randomstroll
+  AITargetSelectors:
+  - clear
+  - players
+  Skills:
+  - particle{p=trial_spawner_detection_ominous;a=50;hS=1;vS=1} @self ~onSpawn  
+  - sound{s=entity.piglin.jealous} @self ~onSpawn
+  - particle{p=trial_omen;a=50;hS=1;vS=1} @self ~onDeath  
+
+waveMob_bruteSummon5:
+  Type: PIGLIN
+  Display: '&6Grimslag'
+  Armor: 4
+  Health: 16
+  Damage: 6
+  Options:
+    PreventSunburn: true
+    Despawn: PERSISTENT
+    PreventOtherDrops: true
+    PreventJockeyMounts: true
+    FollowRange: 50
+    PreventItemPickup: true
+    PreventRandomEquipment: true
+    PreventItemPickup: true
+    PreventLeashing: true
+  Modules:
+    ThreatTable: true
+  Equipment:
+    - DIAMOND_SWORD{model=4;enchantments=DAMAGE_ALL:5} HAND
+  LevelModifiers:
+    Health: 2
+    Damage: 0.5
+  AIGoalSelectors:
+  - clear
+  - meleeattack
+  - randomstroll
+  AITargetSelectors:
+  - clear
+  - players
+  Skills:
+  - particle{p=trial_spawner_detection_ominous;a=50;hS=1;vS=1} @self ~onSpawn  
+  - sound{s=entity.piglin.jealous} @self ~onSpawn
+  - particle{p=trial_omen;a=50;hS=1;vS=1} @self ~onDeath 
+  

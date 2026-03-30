@@ -1,0 +1,167 @@
+test-flamespiral-projectile:
+  Skills:
+  - projectile{fo=true;origin=@selfeyelocation;sfo=0;syo=0;ham=true;
+    mr=32;i=1;v=16;hnp=true;
+    ot=test-flamespiral-projectile-tick} @forward{f=3;uel=true}
+
+test-flamespiral-projectile-tick:
+  Skills:
+  - skill{s=test-flamespiral-exec;origin=@origin;arc=360;speed=0.1;
+    duration=1;radius=<random.float.1to2>;roll=90+<random.-90to90>;pitch=<random.-12to12>;yaw=<random.-12to12>} @projectileforward{f=3}
+   
+test-flamespiral-cast:
+  Skills:
+  - skill{origin=@selfeyelocation;repeat=12;repeati=1;
+    s=[
+    - skill{s=test-flamespiral-exec;duration=12;radius=2;roll=<random.-12to12>;pitch=<random.-12to12>;yaw=45+<random.-12to12>;arc=360}
+    ]} @forward{f=12;uel=true}
+  
+
+test-flamespiral-exec:
+  Skills:
+  - skill{s=test-flamespiral-start;branch=true}
+  
+test-flamespiral-start:
+  Skills:
+  - setvar{var=arc;value=<skill.arc|360>}
+  - setvar{var=points;value=<skill.points|32>}
+
+  - setvar{var=duration;value=<skill.duration|4>}
+  - setvar{var=radius;value=<skill.radius|2>;type=FLOAT}
+  - setvar{var=outer_radius;value=<skill.radius|2>;type=FLOAT}
+
+  - setvar{var=yaw;value=<skill.yaw|0>}
+  - setvar{var=pitch;value=<skill.pitch|0>}
+  - setvar{var=roll;value=<skill.roll|0>}
+  
+
+  
+  - setvarloc{var=originloc;v=@origin}
+  - setvar{var=iteration;value="0";type=INTEGER}
+
+  - slash{fromorigin=true;a=<skill.var.arc>;w=<skill.var.radius>;h=<skill.var.radius>;p=<skill.var.points>;
+    yaw=<skill.var.yaw>;pitch=<skill.var.pitch>;roll=<skill.var.roll>;duration=<skill.var.duration>;
+    mpd=false;dtt=true;fo=0;yo=0;
+    oP=test-flamespiral-point}
+
+test-flamespiral-point:
+  Skills:
+  - setvarloc{var=target;val=@targetedLocation}
+  - e:p{fo=true;origin=@variableLocation{var=origin};
+    p=flame;a=1;directional=true;speed=<skill.speed|2/5>} @varLocation{var=target} ?varisset{var=origin}
+  - setvarloc{var=origin;val=@targetedlocation}
+  
+
+flamespiral-projectile:
+  Skills:
+  - projectile{fo=true;origin=@selfeyelocation;sfo=0;syo=0;ham=true;
+    mr=32;i=1;v=16;hnp=true;
+    ot=flamespiral-projectile-tick} @forward{f=3;uel=true}
+  - sound{s=entity.blaze.shoot;v=1;p=1} @self
+
+flamespiral-projectile-tick:
+  Skills:
+  - skill{s=flamespiral-execute;origin=@origin;arc=360;speed=0.1;
+    duration=1;radius=<random.float.1to2>;roll=90+<random.-90to90>;pitch=<random.-12to12>;yaw=<random.-12to12>} @projectileforward{f=3}
+  - particles{p=smoke;a=10;hS=0.5;vS=0.5;speed=0.2} @origin
+  - particles{p=flame;a=15;hS=0.3;vS=0.3;speed=0.5} @origin
+
+flamespiral-cast:
+  Skills:
+  - skill{origin=@selfeyelocation;repeat=12;repeati=1;
+    s=[
+    - skill{s=flamespiral-execute;duration=12;radius=2;roll=<random.-12to12>;pitch=<random.-12to12>;yaw=45+<random.-12to12>;arc=360}
+    ]} @forward{f=12;uel=true}
+  - particles{p=redstone;a=10;hS=0.2;vS=0.2;color=255,69,0} @origin
+
+flamespiral-execute:
+  Skills:
+  - skill{s=flamespiral-start;branch=true}
+
+flamespiral-start:
+  Skills:
+  - setvar{var=arc;value=<skill.arc|360>}
+  - setvar{var=points;value=<skill.points|32>}
+  - setvar{var=duration;value=<skill.duration|4>}
+  - setvar{var=radius;value=<skill.radius|2>;type=FLOAT}
+  - setvar{var=outer_radius;value=<skill.radius|2>;type=FLOAT}
+  - setvar{var=yaw;value=<skill.yaw|0>}
+  - setvar{var=pitch;value=<skill.pitch|0>}
+  - setvar{var=roll;value=<skill.roll|0>}
+  - setvarloc{var=originloc;v=@origin}
+  - setvar{var=iteration;value="0";type=INTEGER}
+  - slash{fromorigin=true;a=<skill.var.arc>;w=<skill.var.radius>;h=<skill.var.radius>;p=<skill.var.points>;
+    yaw=<skill.var.yaw>;pitch=<skill.var.pitch>;roll=<skill.var.roll>;duration=<skill.var.duration>;
+    mpd=false;dtt=true;fo=0;yo=0;
+    oP=flamespiral-point}
+
+flamespiral-point:
+  Skills:
+  - setvarloc{var=target;val=@targetedLocation}
+  - e:p{fo=true;origin=@variableLocation{var=origin};
+    p=redstone;a=1;color=255,140,0;directional=true;speed=<skill.speed|2/5>} @varLocation{var=target} ?varisset{var=origin}
+  - setvarloc{var=origin;val=@targetedlocation}
+  - sound{s=entity.generic.explode;v=0.7;p=1} @origin
+  - particles{p=lava;a=5;hS=0.3;vS=0.3;speed=0.3} @origin
+  - damage{amount=5;types=fire} @target
+
+
+
+
+spiralnova-cast:
+  Skills:
+  - skill{origin=@selfeyelocation;repeat=10;repeati=2;
+    s=[
+    - skill{s=spiralnova-projectile;arc=360;radius=1;duration=2;speed=0.5;roll=<random.-10to10>;yaw=<random.-180to180>}
+    ]} @forward{f=5;uel=true}
+  - sound{s=entity.generic.explode;v=1;p=1} @origin
+
+spiralnova-projectile:
+  Skills:
+  - projectile{fo=true;origin=@origin;sfo=0;syo=0;ham=true;mr=10;v=5;hnp=true;
+    ot=spiralnova-projectile-tick} @forward{f=3}
+  - particles{p=fireworks_spark;a=20;hS=0.5;vS=0.5;speed=0.2} @origin
+
+spiralnova-projectile-tick:
+  Skills:
+  - particles{p=flame;a=10;hS=0.2;vS=0.2;speed=0.2} @origin
+  - particles{p=smoke;a=15;hS=0.2;vS=0.2;speed=0.3} @origin
+  - damage{amount=3;types=magic} @target
+
+
+
+
+
+
+
+rainbowspiral-cast:
+  Skills:
+  - skill{origin=@selfeyelocation;repeat=20;repeati=1;
+    s=[
+    - skill{s=rainbowspiral-projectile;arc=360;radius=<random.float.2to4>;duration=5;speed=0.5;roll=<random.-15to15>}
+    ]} @forward{f=6}
+  - sound{s=entity.firework.launch;v=1;p=1} @origin
+
+rainbowspiral-projectile:
+  Skills:
+  - projectile{fo=true;origin=@origin;sfo=0;syo=0;ham=true;mr=15;v=6;hnp=true;
+    ot=rainbowspiral-projectile-tick} @forward{f=3}
+  - particles{p=fireworks_spark;a=15;hS=0.3;vS=0.3;speed=0.3;color=<random.red>} @origin
+
+rainbowspiral-projectile-tick:
+  Skills:
+  - skill{s=rainbow-color-cycle} @origin
+  - damage{amount=3;types=magic} @target
+
+rainbow-color-cycle:
+  Skills:
+  - particles{p=redstone;color=255,0,0;hS=0.3;vS=0.3;speed=0.1} @origin
+  - particles{p=redstone;color=255,165,0;hS=0.3;vS=0.3;speed=0.1} @origin
+  - particles{p=redstone;color=255,255,0;hS=0.3;vS=0.3;speed=0.1} @origin
+  - particles{p=redstone;color=0,255,0;hS=0.3;vS=0.3;speed=0.1} @origin
+  - particles{p=redstone;color=0,0,255;hS=0.3;vS=0.3;speed=0.1} @origin
+  - particles{p=redstone;color=75,0,130;hS=0.3;vS=0.3;speed=0.1} @origin
+  - particles{p=redstone;color=238,130,238;hS=0.3;vS=0.3;speed=0.1} @origin
+
+
+

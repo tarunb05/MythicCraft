@@ -1,0 +1,33 @@
+Combat_Fishing_Rod:
+  Id: FISHING_ROD
+  Options:
+    Repairable: false
+    Unbreakable: true
+  Attributes:
+    MainHand:
+      damage: 10
+      AttackSpeed: -3.5 0
+  Enchantments:
+  - BREACH 1
+  Display: "&6Ezekiel's Scythe"
+  Lore:
+    - '&7Heals a certain amount of health on hit'
+#    - '&7Makes a mob smaller'
+  Skills:
+#    - heal{a=5;cooldown=60} @self ~onAttack
+    - pull{v=20} @EntitiessNearOrigin{r=0.1} ~onFishGrab
+    - damage{a=1} @EntitiessNearOrigin{r=0.1} ~onFishGrab
+#    - summon{m=toro_blue_explosion_large} @origin ~onFishGround
+    - leap{velocity=250;repeat=10;repeatInterval=1} @origin ~onFishGround
+
+Grapple_Rod:
+  Id: FISHING_ROD
+  Options:
+    Repairable: false
+    Unbreakable: true
+  Display: "&6ɢʀᴀᴘᴘʟɪɴɢ ʀᴏᴅ"
+  Lore:
+    - '&7Almost like a grappling hook'
+  Skills:
+    - leap{velocity=250;repeat=10;repeatInterval=1} @origin ~onFishGround
+

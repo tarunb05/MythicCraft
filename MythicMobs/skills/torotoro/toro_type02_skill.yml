@@ -1,0 +1,359 @@
+toro_type02_setAItrue:
+    Skills:
+        - setAI{ai=true} @self
+
+CancelEventSkill:
+    Skills:
+        - CancelEvent
+
+toro_type02_spawn:
+    Skills:
+        - delay 10
+        - partvisibility{m=toro_type02;p=left_fire;v=false} @self
+        - partvisibility{m=toro_type02;p=right_fire;v=false} @self
+
+toro_type02_hit:
+    Skills:
+        - effect:sound{s=entity.iron_golem.repair;v=2;p=1.5} @self
+        - particles{p=block;m=black_stained_glass;a=20;hs=2;vs=1;yOffset=1} @self
+
+toro_type02_death:
+    Skills:
+        - particles{p=explosion_large;a=1;hs=1;vs=2;repeat=8;repeatInterval=4} @ModelPart{mid=toro_type02;part=body}
+        - effect:sound{s=entity.generic.explode;v=4;p=0.5;repeat=2;repeatInterval=10} @self
+        - delay 66
+        - particles{p=explosion_huge;a=2;hs=3} @ModelPart{mid=toro_type02;part=body}
+        - effect:sound{s=entity.generic.explode;v=4;p=0} @self
+        - particles{p=block;m=black_stained_glass;a=100;hs=4;vs=0.5} @ModelPart{mid=toro_type02;part=body}
+#Stomp
+toro_type02_stomp:
+    Conditions:
+        - incombat true
+        - offgcd
+        - onground true
+    TargetConditions:
+        - distance{d=0to11} true
+    Skills:
+        - randomskill{s=toro_type02_rightstomp,toro_type02_leftstomp;sync=true} @target
+
+toro_type02_leftstomp:
+    Skills:
+        - gcd{ticks=58} @self
+        - state{s=left_stomp;lerpin=5} @self
+        - setAI{ai=false} @self
+        - delay 15
+        - setAI{ai=true} @self
+        - effect:sound{s=block.iron_trapdoor.open;v=5;p=1} @self
+        - potion{t=SPEED;l=7;d=14;p=false} @self
+        - delay 14
+        - setAI{ai=false} @self
+        - delay 4
+        - effect:sound{s=entity.generic.explode;v=5;p=1} @self
+        - effect:particles{particle=CAMPFIRE_COSY_SMOKE;amount=10;speed=0.01;hs=1.5;vs=1} @ModelPart{mid=toro_type02;part=leftfoot}
+        - effect:particles{particle=reddust;color=#F45082;amount=100;size=2;speed=0.25;hs=1.5;vs=1} @ModelPart{mid=toro_type02;part=leftfoot}
+        - totem{ch=1;onStart=toro_type02_stomp_damage;int=1;hR=3;md=1} @ModelPart{mid=toro_type02;part=leftfoot}
+        - delay 10
+        - randomskill{s=toro_type02_leftquick_punch,toro_type02_left_heavypunch} @target
+
+toro_type02_rightstomp:
+    Skills:
+        - gcd{ticks=58} @self
+        - state{s=right_stomp;lerpin=5} @self
+        - setAI{ai=false} @self
+        - delay 15
+        - setAI{ai=true} @self
+        - effect:sound{s=block.iron_trapdoor.open;v=5;p=1} @self
+        - potion{t=SPEED;l=7;d=14;p=false} @self
+        - delay 14
+        - setAI{ai=false} @self
+        - delay 4
+        - effect:sound{s=entity.generic.explode;v=5;p=1} @self
+        - effect:particles{particle=CAMPFIRE_COSY_SMOKE;amount=10;speed=0.01;hs=1.5;vs=1} @ModelPart{mid=toro_type02;part=rightfoot}
+        - effect:particles{particle=reddust;color=#F45082;amount=100;size=2;speed=0.25;hs=1.5;vs=1} @ModelPart{mid=toro_type02;part=rightfoot}
+        - totem{ch=1;onStart=toro_type02_stomp_damage;int=1;hR=3;md=1} @ModelPart{mid=toro_type02;part=rightfoot}
+        - delay 10
+        - randomskill{s=toro_type02_rightquick_punch,toro_type02_right_heavypunch} @target
+
+toro_type02_stomp_damage:
+    Skills:
+        - damage{a=10} @PlayersNearOrigin{r=6;conditions=[ - haspotioneffect{t=DAMAGE_RESISTANCE;l=100-256} false ]}
+        - skill{s=toro_type02_stomp_knockback} @PlayersNearOrigin{r=6;conditions=[ - haspotioneffect{t=DAMAGE_RESISTANCE;l=100-256} false ]}
+
+#===quick punch
+toro_type02_quickpunch:
+    Conditions:
+        - incombat true
+        - offgcd
+        - onground true
+    TargetConditions:
+        - distance{d=0to10} true
+    Skills:
+        - randomskill{s=toro_type02_leftquick_punch,toro_type02_rightquick_punch;sync=true} @target
+
+toro_type02_leftquick_punch:
+    TargetConditions:
+        - distance{d=15to100} CastInstead toro_type02_setAItrue
+    Skills:
+        - gcd{ticks=40} @self
+        - state{s=left_quick_punch;lerpin=5} @self
+        - setAI{ai=false} @self
+        - delay 12
+        - setAI{ai=true} @self
+        - effect:sound{s=block.iron_trapdoor.open;v=2;p=1} @self
+        - potion{t=SPEED;l=12;d=6;p=false} @self
+        - delay 6
+        - setAI{ai=false} @self
+        - delay 2
+        - effect:sound{s=item.armor.equip_leather;v=5;p=0} @self
+        - effect:sound{s=entity.blaze.hurt;v=5;p=0} @self
+        - effect:particles{particle=reddust;color=#F45082;amount=50;size=1;speed=0.25;hs=2;vs=0.5;repeat=1;repeatInterval=2} @ModelPart{mid=toro_type02;part=leftfront_arm}
+        - totem{ch=1;onStart=toro_type02_quickpunch_damage;int=1;hR=3;md=1;repeat=1;repeatInterval=2} @ModelPart{mid=toro_type02;part=leftfront_arm}
+        - delay 5
+        - skill{s=toro_type02_left_sidestrike} @target
+
+toro_type02_rightquick_punch:
+    TargetConditions:
+        - distance{d=15to100} CastInstead toro_type02_setAItrue
+    Skills:
+        - gcd{ticks=40} @self
+        - state{s=right_quick_punch;lerpin=5} @self
+        - setAI{ai=false} @self
+        - delay 12
+        - setAI{ai=true} @self
+        - effect:sound{s=block.iron_trapdoor.open;v=2;p=1} @self
+        - potion{t=SPEED;l=12;d=6;p=false} @self
+        - delay 6
+        - setAI{ai=false} @self
+        - delay 2
+        - effect:sound{s=item.armor.equip_leather;v=5;p=0} @self
+        - effect:sound{s=entity.blaze.hurt;v=5;p=0} @self
+        - effect:particles{particle=reddust;color=#F45082;amount=50;size=1;speed=0.25;hs=2;vs=0.5;repeat=1;repeatInterval=2} @ModelPart{mid=toro_type02;part=rightfront_arm}
+        - totem{ch=1;onStart=toro_type02_quickpunch_damage;int=1;hR=3;md=1;repeat=1;repeatInterval=2} @ModelPart{mid=toro_type02;part=rightfront_arm}
+        - delay 5
+        - skill{s=toro_type02_right_sidestrike} @target
+
+toro_type02_quickpunch_damage:
+    Skills:
+        - potion{t=SLOW;l=1;d=2;p=false;icon=false} @PlayersNearOrigin{r=8;conditions=[ - haspotioneffect{t=DAMAGE_RESISTANCE;l=100-256} false ]}
+        - damage{a=8} @PlayersNearOrigin{r=6;conditions=[ - haspotioneffect{t=DAMAGE_RESISTANCE;l=100-256} false ]}
+        - skill{s=toro_type02_quickpunch_knockback} @PlayersNearOrigin{r=6;conditions=[ - haspotioneffect{t=DAMAGE_RESISTANCE;l=100-256} false ]}
+
+#sidestrike
+toro_type02_left_sidestrike:
+    TargetConditions:
+        - distance{d=10to100} CastInstead toro_type02_setAItrue
+    Skills:
+        - gcd{ticks=60} @self
+        - state{s=left_side_strike;lerpin=2} @self
+        - setAI{ai=false} @self
+        - delay 6
+        - setAI{ai=true} @self
+        - effect:sound{s=block.iron_trapdoor.open;v=2;p=1} @self
+        - potion{t=SPEED;l=12;d=4;p=false} @self
+        - delay 4
+        - setAI{ai=false} @self
+        - delay 4
+        - effect:sound{s=item.armor.equip_iron;v=5;p=0} @self
+        - effect:sound{s=entity.blaze.hurt;v=5;p=0} @self
+        - effect:sound{s=entity.iron_golem.hurt;v=5;p=2} @self
+        - effect:particles{particle=reddust;color=#F45082;amount=100;size=1;speed=0.25;hs=2;vs=2} @forward{f=2}
+        - effect:particles{particle=reddust;color=#F45082;amount=100;size=1;speed=0.25;hs=2;vs=2} @forward{f=2;y=3}
+        - totem{ch=1;onStart=toro_type02_sidestrike_damage;int=1;hR=3;md=1;repeat=1} @ModelPart{mid=toro_type02;part=left_frontleg}
+        - delay 36
+        - skill{s=toro_type02_setAItrue} @self
+
+toro_type02_right_sidestrike:
+    TargetConditions:
+        - distance{d=10to100} CastInstead toro_type02_setAItrue
+    Skills:
+        - gcd{ticks=60} @self
+        - state{s=right_side_strike;lerpin=2} @self
+        - setAI{ai=false} @self
+        - delay 6
+        - setAI{ai=true} @self
+        - effect:sound{s=block.iron_trapdoor.open;v=2;p=1} @self
+        - potion{t=SPEED;l=12;d=4;p=false} @self
+        - delay 4
+        - setAI{ai=false} @self
+        - delay 4
+        - effect:sound{s=item.armor.equip_iron;v=5;p=0} @self
+        - effect:sound{s=entity.blaze.hurt;v=5;p=0} @self
+        - effect:sound{s=entity.iron_golem.hurt;v=5;p=2} @self
+        - effect:particles{particle=reddust;color=#F45082;amount=100;size=1;speed=0.25;hs=2;vs=2} @forward{f=2}
+        - effect:particles{particle=reddust;color=#F45082;amount=100;size=1;speed=0.25;hs=2;vs=2} @forward{f=2;y=3}
+        - totem{ch=1;onStart=toro_type02_sidestrike_damage;int=1;hR=3;md=1;repeat=1} @ModelPart{mid=toro_type02;part=right_frontleg}
+        - delay 36
+        - skill{s=toro_type02_setAItrue} @self
+
+toro_type02_sidestrike_damage:
+    Skills:
+        - potion{t=SLOW;l=3;d=2;p=false;icon=false} @PlayersNearOrigin{r=8;conditions=[ - haspotioneffect{t=DAMAGE_RESISTANCE;l=100-256} false ]}
+        - damage{a=6} @PlayersNearOrigin{r=8;conditions=[ - haspotioneffect{t=DAMAGE_RESISTANCE;l=100-256} false ]}
+        - skill{s=toro_type02_sidestrike_knockback} @PlayersNearOrigin{r=8;conditions=[ - haspotioneffect{t=DAMAGE_RESISTANCE;l=100-256} false ]}
+
+#Heavy punch==
+toro_type02_heavypunch:
+    Conditions:
+        - incombat true
+        - offgcd
+        - onground true
+    TargetConditions:
+        - distance{d=0to10} true
+    Skills:
+        - randomskill{s=toro_type02_left_heavypunch,toro_type02_right_heavypunch;sync=true} @target
+
+toro_type02_left_heavypunch:
+    TargetConditions:
+        - distance{d=15to100} CastInstead toro_type02_setAItrue
+    Skills:
+        - gcd{ticks=45} @self
+        - state{s=left_heavy_punch;lerpin=5} @self
+        - setAI{ai=false} @self
+        - delay 22
+        - setAI{ai=true} @self
+        - effect:sound{s=block.iron_trapdoor.open;v=2;p=1} @self
+        - potion{t=SPEED;l=16;d=4;p=false} @self
+        - delay 4
+        - setAI{ai=false} @self
+        - delay 4
+        - effect:sound{s=entity.generic.explode;v=5;p=0} @self
+        - effect:particles{particle=CAMPFIRE_COSY_SMOKE;amount=10;speed=0.01;hs=1.5;vs=1;yOffset=-1} @ModelPart{mid=toro_type02;part=leftfront_arm}
+        - effect:particles{particle=reddust;color=#F45082;amount=100;size=2;speed=0.25;hs=3;vs=1;yOffset=-1} @ModelPart{mid=toro_type02;part=leftfront_arm}
+        - totem{ch=1;onStart=toro_type02_heavypunch_damage;int=1;hR=3;md=1} @ModelPart{mid=toro_type02;part=leftfront_arm}
+        - delay 10
+        - randomskill{s=toro_type02_left_sidestrike} @target
+
+toro_type02_right_heavypunch:
+    TargetConditions:
+        - distance{d=15to100} CastInstead toro_type02_setAItrue
+    Skills:
+        - gcd{ticks=45} @self
+        - state{s=right_heavy_punch;lerpin=5} @self
+        - setAI{ai=false} @self
+        - delay 22
+        - setAI{ai=true} @self
+        - effect:sound{s=block.iron_trapdoor.open;v=2;p=1} @self
+        - potion{t=SPEED;l=16;d=4;p=false} @self
+        - delay 4
+        - setAI{ai=false} @self
+        - delay 4
+        - effect:sound{s=entity.generic.explode;v=5;p=0} @self
+        - effect:particles{particle=CAMPFIRE_COSY_SMOKE;amount=10;speed=0.01;hs=1.5;vs=1;yOffset=-1} @ModelPart{mid=toro_type02;part=rightfront_arm}
+        - effect:particles{particle=reddust;color=#F45082;amount=100;size=2;speed=0.25;hs=3;vs=1;yOffset=-1} @ModelPart{mid=toro_type02;part=rightfront_arm}
+        - totem{ch=1;onStart=toro_type02_heavypunch_damage;int=1;hR=3;md=1} @ModelPart{mid=toro_type02;part=rightfront_arm}
+        - delay 10
+        - randomskill{s=toro_type02_right_sidestrike} @target
+
+toro_type02_heavypunch_damage:
+    Skills:
+        - potion{t=SLOW;l=2;d=2;p=false;icon=false} @PlayersNearOrigin{r=8;conditions=[ - haspotioneffect{t=DAMAGE_RESISTANCE;l=100-256} false ]}
+        - damage{a=10} @PlayersNearOrigin{r=8;conditions=[ - haspotioneffect{t=DAMAGE_RESISTANCE;l=100-256} false ]}
+        - skill{s=toro_type02_heavypunch_knockback} @PlayersNearOrigin{r=8;conditions=[ - haspotioneffect{t=DAMAGE_RESISTANCE;l=100-256} false ]}
+
+#quick artillery
+toro_type02_quick_artillery:
+    Cooldown: 10
+    Conditions:
+        - incombat true
+        - offgcd
+        - onground true
+    TargetConditions:
+        - distance{d=10to100} true
+    Skills:
+        - gcd{ticks=35} @self
+        - state{s=left_quick_artillery;lerpin=10} @self
+        - setAI{ai=false} @self
+        - delay 10
+        - effect:sound{s=block.iron_trapdoor.open;v=2;p=1} @self
+        - delay 12
+        - effect:sound{s=entity.firework_rocket.launch;v=2;p=0;repeat=1;repeatInterval=4} @self
+        - particles{p=CAMPFIRE_COSY_SMOKE;a=4;s=0.02;hs=0.5} @ModelPart{mid=toro_type02;part=arti_case_left}
+        - totem{ch=1;onStart=toro_type02_arti_fire;int=1;hR=3;md=1} @ModelPart{mid=toro_type02;part=arti_case_left}
+        - delay 4
+        - particles{p=CAMPFIRE_COSY_SMOKE;a=4;s=0.02;hs=0.5} @ModelPart{mid=toro_type02;part=arti_case_right}
+        - totem{ch=1;onStart=toro_type02_arti_fire;int=1;hR=3;md=1} @ModelPart{mid=toro_type02;part=arti_case_right}
+        - delay 8
+        - setAI{ai=true} @self
+
+toro_type02_prearti_tick:
+    Skills:
+        - particles{p=reddust;color=#FFFFFF;size=2;a=1;s=0.01} @origin
+        - particles{p=cloud;a=2;s=0.01;hs=0.1;vs=0.2} @origin
+
+toro_type02_arti_tick:
+    Skills:
+        - particles{p=reddust;color=#F9B0D6;size=3;a=1;s=0.01} @origin
+
+toro_type02_arti_fire:
+    Skills:
+        - missile{oT=toro_type02_prearti_tick;oE=toro_type02_preArti_end1;i=1;v=20;tyo=5;md=10;sE=false;sB=false;fromOrigin=true} @RandomLocationsNearOrigin{a=1;r=5;s=0;minr=0}
+
+toro_type02_preArti_end1:
+    Skills:
+        - particles{p=cloud;a=1} @origin
+        - missile{oT=toro_type02_prearti_tick;oE=toro_type02_preArti_end2;i=1;v=20;tyo=5;md=15;sE=false;sB=false;fromOrigin=true} @RandomLocationsNearOrigin{a=1;r=5;s=0;minr=0}
+
+toro_type02_preArti_end2:
+    Skills:
+        - particles{p=cloud;a=1} @origin
+        - missile{oT=toro_type02_prearti_tick;oE=toro_type02_preArti_end3;i=1;v=20;tyo=10;md=20;sE=false;sB=false;fromOrigin=true} @RandomLocationsNearOrigin{a=1;r=15;s=0;minr=0}
+
+toro_type02_preArti_end3:
+    Skills:
+        - missile{bulletType=ITEM;material=CRIMSON_BUTTON;oT=toro_type02_prearti_tick;oE=toro_type02_arti_end;in=5;i=1;v=40;md=80;fromOrigin=true} @target
+
+toro_type02_arti_end:
+    Skills:
+        - particles{p=explosion_large;a=1} @origin
+        - effect:sound{s=entity.generic.explode;v=5;p=2} @self
+        - damage{a=4} @PlayersNearOrigin{r=4;conditions=[ - haspotioneffect{t=DAMAGE_RESISTANCE;l=100-256} false ]}
+
+#====Back step ---> full artillery
+toro_type02_backstep:
+    Cooldown: 30
+    Conditions:
+        - incombat true
+        - offgcd
+        - onground true
+    TargetConditions:
+        - distance{d=0to15} true
+    Skills:
+        - gcd{ticks=45} @self
+        - state{s=drift_back;lerpin=5} @self
+        - setAI{ai=false} @self
+        - delay 11
+        - setAI{ai=true} @self
+        - partvisibility{m=toro_type02;p=left_fire;v=true} @self
+        - partvisibility{m=toro_type02;p=right_fire;v=true} @self
+        - lunge{v=1;repeat=15;repeatInterval=1} @forward{f=-1}
+        - effect:sound{s=entity.blaze.shoot;v=4;p=1} @self
+        - particles{p=reddust;color=#F9B0D6;a=5;size=2;hs=0.5;vs=0.5;repeat=7;repeatInterval=2;sideOffset=3} @selflocation
+        - particles{p=reddust;color=#F9B0D6;a=5;size=2;hs=0.5;vs=0.5;repeat=7;repeatInterval=2;sideOffset=-3;yOffset=0.2} @selflocation
+        - delay 16
+        - setAI{ai=false} @self
+        - effect:sound{s=item.armor.equip_iron;v=5;p=0} @self
+        - effect:sound{s=entity.iron_golem.repair;v=5;p=1} @self
+        - particles{p=CAMPFIRE_COSY_SMOKE;a=10;s=0.01;hs=1;sideOffset=3} @selflocation
+        - particles{p=CAMPFIRE_COSY_SMOKE;a=10;s=0.01;hs=1;sideOffset=-3} @selflocation
+        - partvisibility{m=toro_type02;p=left_fire;v=false} @self
+        - partvisibility{m=toro_type02;p=right_fire;v=false} @self
+        - delay 8
+        - skill{s=toro_type02_artillery} @target
+
+toro_type02_artillery:
+    Skills:
+        - gcd{ticks=45} @self
+        - state{s=left_quick_artillery;lerpin=5} @self
+        - setAI{ai=false} @self
+        - delay 17
+        - effect:sound{s=block.iron_trapdoor.open;v=2;p=1} @self
+        - effect:sound{s=entity.firework_rocket.launch;v=2;p=0;repeat=3;repeatInterval=4} @self
+        - particles{p=CAMPFIRE_COSY_SMOKE;a=4;s=0.02;hs=0.5} @ModelPart{mid=toro_type02;part=arti_case_left}
+        - totem{ch=1;onStart=toro_type02_arti_fire;int=1;hR=3;md=1;repeat=2;repeatInterval=2} @ModelPart{mid=toro_type02;part=arti_case_left}
+        - delay 4
+        - particles{p=CAMPFIRE_COSY_SMOKE;a=4;s=0.02;hs=0.5} @ModelPart{mid=toro_type02;part=arti_case_right}
+        - totem{ch=1;onStart=toro_type02_arti_fire;int=1;hR=3;md=1;repeat=2;repeatInterval=2} @ModelPart{mid=toro_type02;part=arti_case_right}
+        - delay 19
+        - setAI{ai=true} @self
+
+#45c548613ce0baa6d939ae5b378649e5

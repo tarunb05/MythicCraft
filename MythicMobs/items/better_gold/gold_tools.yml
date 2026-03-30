@@ -1,0 +1,67 @@
+bg_pickaxe:
+  Id: GOLDEN_PICKAXE
+  Options:
+#    Repairable: false
+    PreventStacking: true
+    Unbreakable: true
+  Attributes:
+    MainHand:
+      BlockInteractionRange: 2 ADD
+  Display: '&6Builder Pickaxe'
+#  Lore:
+#    - '&7Attack:'
+#    - '&7Makes a mob smaller'
+#  Skills:
+#    - skill{s=gs_shrinkscale} @target ~onAttack
+#    - cancelevent{sync=true} @self ~onAttack
+
+bg_axe:
+  Id: GOLDEN_AXE
+  Options:
+#    Repairable: false
+    PreventStacking: true
+    Unbreakable: true
+  Attributes:
+    MainHand:
+      BlockInteractionRange: 2 ADD
+  Display: '&6Builder Axe'
+#  Lore:
+#    - '&7Attack:'
+#    - '&7Makes a mob smaller'
+#  Skills:
+#    - skill{s=gs_shrinkscale} @target ~onAttack
+#    - cancelevent{sync=true} @self ~onAttack
+
+bg_shovel:
+  Id: GOLDEN_SHOVEL
+  Options:
+#    Repairable: false
+    PreventStacking: true
+    Unbreakable: true
+  Attributes:
+    MainHand:
+      BlockInteractionRange: 2 ADD
+  Display: '&6Builder Shovel'
+#  Lore:
+#    - '&7Attack:'
+#    - '&7Makes a mob smaller'
+#  Skills:
+#    - skill{s=gs_shrinkscale} @target ~onAttack
+#    - cancelevent{sync=true} @self ~onAttack
+
+bg_stick:
+  Id: BLAZE_ROD
+  Options:
+#    Repairable: false
+    PreventStacking: true
+    Unbreakable: true
+  Display: '&6Mech Controls'
+#  Lore:
+#    - '&7Attack:'
+#    - '&7Makes a mob smaller'
+  Skills:
+    - skill{s=STAFF_FIREBALL} ~onSwing
+    - skill{s=STAFF_FLAMETHROWER} ~onUse
+    - skill{s=STAFF_PILLAR} ~onSwing
+    - skill{s=STAFF_AOE} ~onUse
+    - cancelevent{sync=true} @self ~onAttack

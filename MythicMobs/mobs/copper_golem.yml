@@ -1,0 +1,53 @@
+S1BUFFCOPPERBOI:
+  Type: zombie
+  Equipment:
+  #commented out by neo, shows error in console
+  #- S1GOLEMARMOR CHEST
+#  Disguise: cow 
+  Damage: 0
+  DamageModifiers:
+  - FALL -0.000001
+  Faction: GOLEM
+  Health: 4000	
+  AIGoalSelectors:
+  - 0 clear
+  - 1 meleeattack
+  - 2 randomstroll
+  AITargetSelectors:
+  - 0 clear
+  - 1 hurtbytarget
+  Modules:
+    ThreatTable: true
+  Skills:
+  - model{mid=stone_golem;n=false;drive=true;ride=true;step=2} @self ~onSpawn
+#  - SudoSkill{s=COWHOSTILE;setcasterastrigger=false} @trigger ~onDamaged
+#  - state{mid=buff_base_model;s=uppercut} @self ~onInteract
+#  - skill{s=BUFFDUNK} ~onTimer:50
+#  - randomskill{skills=STOMPPUNCHO 30,BUFFUPPERCUT 70} ~onTimer:70
+#  - skill{s=GOLEMBODYSLAM} ~onTimer:100
+#  - skill{s=GOLEMPIMPSLAP} ~onTimer:50
+  - skill{s=GOLEMLEAP} ~onTimer:200
+  - randomskill{skills=GOLEMBODYSLAM 10,GOLEMPIMPSLAP 45, GOLEMEXPLOSIVEPUNCH 45} ~onTimer:70
+#  - skill{s=GOLEMEXPLOSIVEPUNCH} ~onTimer:50
+#  - Aura{auraName=GOLEMBDSLAM;oT=GOLEMBODYSLAM_oT;duration=100;ms=1;i=1} @ModelPart{p=la1} ~onInteract
+#  - Aura{auraName=GOLEMBDSLAM;oT=GOLEMBODYSLAM_oT;duration=100;ms=1;i=1} @ModelPart{p=la2} ~onInteract
+#  - Aura{auraName=GOLEMBDSLAM;oT=GOLEMBODYSLAM_oT;duration=100;ms=1;i=1} @modelpart{p=rightleg} ~onInteract
+#  - mountmodel @trigger ~onInteract
+#  - explosion @ModelPart{p=la1} ~onInteract
+#  - explosion @ModelPart{p=la2} ~onInteract
+#  - explosion @ModelPart{p=la3} ~onInteract
+  Options:
+#    NoDamageTicks: 1
+    MovementSpeed: 0.15
+    FollowRange: 40
+    KnockbackResistance: 1
+    Silent: true
+    Despawn: persistent
+#    Invincible: false
+#    PreventBlockInfection: true
+    PreventOtherDrops: true
+    MaxCombatDistance: 100
+    PreventSunburn: true
+#    NoAI: true
+
+

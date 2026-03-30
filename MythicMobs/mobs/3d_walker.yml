@@ -1,0 +1,97 @@
+3D_WALKER: 
+  Damage: 0 
+  Health: 20
+  Type: SHEEP
+  Options: 
+    MovementSpeed: 0.1
+  DamageModifiers: 
+    - FALL -0.001
+  Skills:
+    - skill{s=15_damage;sync=true} @self ~onDamaged
+    - model{mid=walker;n=false;drive=true;ride=true;step=2} @self ~onSpawn
+    - mountmodel{mid=walker;mode=walking;driver=true} @trigger ~onInteract
+
+scout_strider:
+  Display: '&6Scout Strider'
+  Damage: 0 
+  Health: 10
+  Armor: 20
+  Type: IRON_GOLEM
+  AIGoalSelectors:
+  - clear
+  AITargetSelectors:
+  - clear
+  Options:
+    Collidable: false
+    Despawn: CHUNK
+    KnockbackResistance: 1
+    NoDamageTicks: 1
+    MovementSpeed: 0.1
+    PreventOtherDrops: true
+    Silent: true
+  Skills:
+    #- effect:particles{p=reddust;color=#ffcf16;size=1;speed=1;a=2;hs=0;vs=0} @modelpart{m=walker_new;p=leftlepistonB;x=0.1;z=1;y=-0.1} ~onTimer:1
+    #- effect:particles{p=reddust;color=#ffcf16;size=1;speed=1;a=2;hs=0;vs=0} @modelpart{m=walker_new;p=rightlepistonB;x=-0.1;z=1;y=-0.1} ~onTimer:1
+        # Strafing animation code
+        #- skill{s=ss_autocannon_top} ?variableInRange{var=skill.meg:side;value=>0} 
+        #- skill{s=ss_minigun} ?variableInRange{var=skill.meg:side;value=<0}
+    #- effect:particles{p=reddust;color=#ffcf16;size=1;speed=1;a=2;hs=0;vs=0} @modelpart{m=walker_new;p=minigun2} ~onTimer:1
+    - model{mid=walker_new;n=false;drive=true;ride=true;step=2} @self ~onSpawn
+    - skill{s=ss_standby} @self ~onSpawn
+    - skill{s=ss_startup} @self ~onInteract
+    - mountmodel{mode=[
+        - move{front=<skill.var.meg:front>;side=<skill.var.meg:side>}
+        - skill{s=ss_strafe} ?variableEquals{var=skill.meg:on_ground;value=1}
+        - skill{s=animation_stop} ?variableInRange{var=skill.meg:front;value=>-0.01}
+        - skill{s=animation_reverse} ?variableInRange{var=skill.meg:front;value=<0}
+        - skill{s=ss_falling} ?variableEquals{var=skill.meg:on_ground;value=0}
+        - skill{s=ss_jump} ?variableEquals{var=skill.meg:jump;value=1} ?variableEquals{var=skill.meg:on_ground;value=1}
+        - skill{s=ss_powerdown} ?variableEquals{var=skill.meg:sneak;value=1}
+        - actionmessage{m=<skill.var.meg:front> <skill.var.meg:side> <skill.var.meg:jump> <skill.var.meg:on_ground> <skill.var.meg:sneak>} @trigger
+      ]} @trigger ~onInteract
+    - skill{s=ss_minigun} @self ~onInteract
+    - onAttack{oH=ss_autocannon_top;d=40;i=1} @ModelDriver ~onTimer:20
+
+spider_strider:
+  Display: '&6Spider Strider'
+  Damage: 0 
+  Health: 1000
+  Armor: 20
+  Type: IRON_GOLEM
+  AIGoalSelectors:
+  - clear
+  AITargetSelectors:
+  - clear
+  Options:
+    Collidable: false
+    Despawn: CHUNK
+    KnockbackResistance: 1
+    NoDamageTicks: 1
+    MovementSpeed: 0.3
+    PreventOtherDrops: true
+    Silent: true
+  Skills:
+    - model{usm=true;mid=walker_tank;drive=false;ride=true;step=2} @self ~onSpawn
+    - mountmodel{d=false;p=driver;mid=walker_tank;mode=[
+        - move{z=<skill.var.meg:front>;speed=1} @self
+        - skill{s=animation_reverse} @self ?variableEquals{var=skill.meg:front;value=-0.98}
+        - skill{s=animation_stop} @self ?variableInRange{var=skill.meg:front;value=>-0.01}
+        - skill{s=animation_turn_left} @self ?variableEquals{var=skill.meg:side;value=0.98}
+        - skill{s=animation_turn_right} @self ?variableEquals{var=skill.meg:side;value=-0.98}
+        - teleportto{location=@selflocation{y=1}} @trigger ?variableEquals{var=skill.meg:sneak;value=1}
+        - actionmessage{m=<skill.var.meg:front> <skill.var.meg:side> <skill.var.meg:jump> <skill.var.meg:on_ground> <skill.var.meg:sneak>} @trigger
+      ]} @trigger ~onInteract
+    - mountmodel{d=false;p=seat1,seat2,seat3,seat4;mid=walker_tank} @trigger ~onInteract
+
+#Car controls
+#    - mountmodel{d=false;p=seat1;mid=walker_tank;mode=[
+#        - move{z=<skill.var.meg:front>;speed=1} @self ?variableEquals{var=skill.meg:jump;value=0}
+#        - move{z=<skill.var.meg:front>;speed=1.5;y=1} @self ?variableEquals{var=skill.meg:jump;value=1}
+#        - move{z=<skill.var.meg:front>;speed=1.5;y=-1} @self ?variableEquals{var=skill.meg:sneak;value=1}
+#        - setrotation{yaw=5;relative=true} @self ?variableEquals{var=skill.meg:side;value=-0.98} ?variableEquals{var=skill.meg:front;value=0.98}
+#        - setrotation{yaw=-5;relative=true} @self ?variableEquals{var=skill.meg:side;value=0.98} ?variableEquals{var=skill.meg:front;value=0.98}
+#        - setrotation{yaw=-5;relative=true} @self ?variableEquals{var=skill.meg:side;value=-0.98} ?variableEquals{var=skill.meg:front;value=-0.98}
+#        - setrotation{yaw=5;relative=true} @self ?variableEquals{var=skill.meg:side;value=0.98} ?variableEquals{var=skill.meg:front;value=-0.98}
+#        - dismountmodel @trigger ?variableEquals{var=skill.meg:sneak;value=1}
+#        - actionmessage{m=<skill.var.meg:rider> <skill.var.meg:side> <skill.var.meg:front> <skill.var.meg:jump>} @trigger #?!variableEquals{var=skill.meg:front;value=0}
+#      ]} @trigger ~onInteract

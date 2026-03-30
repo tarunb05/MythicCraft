@@ -1,0 +1,90 @@
+RatPickUpSkill:
+  Skills:
+# Order of operations matters whenever you use the delay mechanic. If you want a part of a skill to be delayed you want to put the delay above it. You can also put delays within a mechanic as well by adding delay=x or d=x as it is a universal attrobute for all mechanics. ex. - give{item=frat_launcher;amount=1;d=1} @trigger. I mention this because the delay you had was at the bottom of the list which is why it would still immideately throw the rat after they picked it up.
+#    - delay 1
+#    - give{item=frat_launcher;amount=1} @trigger
+# It seems that mythic has a quirk that whenever you give an item you have to refresh it by scrolling to another item in your hotbar and back to use said item's skill. Because of that I used a different method for picking up the rat. Mythic can be janky sometimes because they don't always have proper protocols in place for every situation. Sometimes their stuff just doesn't work at all. Because of that you have to sometimes find roundabout ways to solve your problems.
+# Using a command mechanic does work too, but it will display a message in chat whenever they obtain it. There are probably ways to prevent it but it is too much of a headache.
+#    - command{c="mm items give <target.name> frat_launcher"} @trigger ~onInteract
+#In the end I wapped it to the dropitem mechanic. The only issue with this method is that latency can make it so the player does not pick it up immediately and that if it manages to touch lava it will be burned. You will encounter situations like this where you will have different ways of achieving a goal that all have their own drawbacks and you sometimes just have to pick your poison.
+
+    - dropitem{i=frat_launcher} @trigger
+    - delay 1
+    - effect:sound{s=entity.enderman.teleport;v=1;p=0.2} @self
+#    - signal{signal=RatPickUp;duration=10} @trigger
+    - remove @self
+ 
+
+#Tip to help with troubleshooting, disable unused mechanics with #
+    
+    
+rat_fireball:
+  Skills:
+  - lunge{velocity=0;velocityY=0;repeat=4;repeatinterval=1} @forward{f=2;y=-0.1}
+  - sound{s=entity.silverfish.ambient;soundcategory=PLAYERS;v=1;p=1} @origin
+  - projectile{bulletType=MOB;mobType=fucking_rat_projectile;g=0.5;v=25;i=1;hR=1;vR=1;mr=200;hnp=true;hitPlayers=true;hitNonPlayers=true;hitGround=true;sE=true;sB=true;onTick=rat_tick;onEnd=rat_hit;onHit=rat_hit;inheritDirection=true;fromorigin=true;syo=1.5;tyo=1.5;pav=false;bspin=99} @Forward{f=20;y=2}
+
+
+
+rat_hit:
+  Skills:
+  - throw{v=50;vy=5} @PIR{r=10} @origin
+  - sound{s=entity.silverfish.hurt;v=5;p=4;soundcategory=PLAYERS}
+  - sound{s=entity.generic.explode;v=3;p=0;soundcategory=PLAYERS}
+
+  - effect:blockmask{m=magma_block;d=200;r=4;n=0.5} @origin
+  - effect:blockmask{m=coal_block;d=200;r=4;n=0.5} @origin
+  - effect:blockmask{m=netherrack;d=200;r=4;n=0.5} @origin
+  - effect:blockmask{m=deepslate;d=200;r=4;n=0.5} @origin
+  - effect:blockmask{m=barrier;d=200;r=4;n=0.5} @origin
+  - effect:particlesphere{particle=LAVA;amount=100;radius=3} @origin
+  - effect:particlesphere{particle=EXPLOSION_NORMAL;amount=50;radius=3} @origin
+  - effect:particlesphere{particle=EXPLOSION_HUGE;amount=1;radius=1} @origin
+  - damage{a="<caster.damage>";pi=true;ia=true} @ENO{r=4}
+  - ignite{ticks=40} @ENO{r=6}
+  - effect:particlesphere{particle=LAVA;radius=2;amount=30}
+  - delay 1
+  - effect:particlesphere{particle=LAVA;radius=4;amount=60}
+  - delay 1
+  - effect:particlesphere{particle=redstone;color=#ffe261;radius=4;amount=90}
+  - delay 1
+  - effect:particlesphere{particle=redstone;color=#ffe261;radius=6;amount=120}
+  - delay 1
+  - effect:particlesphere{particle=redstone;color=#ffe261;radius=7;amount=160}
+  - delay 1
+  - effect:particlesphere{particle=redstone;color=#ffe261;radius=8;amount=200}
+  - delay 1
+  - effect:particlesphere{particle=redstone;color=#ffe261;radius=10;amount=260}
+
+rat_tick:
+  Skills:
+  - sound{s=entity.endermite.step;soundcategory=PLAYERS;v=0.8;p=1} @origin
+  - effect:particles{p=SMOKE;amount=20;speed=0;hS=0.2;vS=0.2} @origin
+# Fate asked for less particles so you can see the rat better when you throw it.
+#  - effect:particles{p=SPELL;amount=20;speed=0;hS=0.2;vS=0.2} @origin
+#  - effect:particles{p=ENCHANTMENT_TABLE;amount=20;speed=0;hS=0.2;vS=0.2} @origin
+
+rat_react:
+  Skills:
+  - sound{s=entity.silverfish.hurt;v=1;p=1} @Self
+  - particlesphere{particle=Dust_Color_Transition;amount=100;r=0.5} @Target
+
+rat_attack:
+  Skills:
+  - sound{s=entity.silverfish.hurt;v=1;p=1} @Self
+  - potion{type=WEAKNESS;duration=20} @Trigger
+  - potion{type=POISON;duration=20} @Trigger
+  - potion{type=NAUSEA;duration=20} @Trigger
+  
+rat_teleport:
+  Skills:
+  - sound{s=entity.enderman.teleport;v=1;p=1} @Self
+  - particlesphere{particle=portal;amount=50;radius=0.5} @Self
+  - teleport{distance=5;angle=<random(360)>;vOffset=0} @Self
+
+
+
+
+
+
+

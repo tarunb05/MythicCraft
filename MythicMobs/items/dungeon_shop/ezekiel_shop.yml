@@ -1,0 +1,58 @@
+ez_dashboots:
+  Id: NETHERITE_BOOTS
+  Options:
+#    Repairable: false
+    PreventStacking: true
+  Attributes:
+    Feet:
+      Armor: 3
+      ArmorToughness: 3
+      KnockbackResistance: 0.1
+  Display: "&6ʜʏᴘᴇʀ ʟɪɢʜᴛ"
+  Lore:
+    - '&7Sneak to dash'
+#    - '&7Makes a mob smaller'
+  Skills:
+    - skill{s=wavedash_start} ~onCrouch
+#    - cancelevent{sync=true} @self ~onAttack
+
+ez_scythe:
+  Id: NETHERITE_AXE
+  CustomModelData: 2
+  Options:
+    Repairable: false
+    Unbreakable: true
+  Attributes:
+    MainHand:
+      damage: 10
+      AttackSpeed: -3.5 0
+  Enchantments:
+  - BREACH 1
+  Display: "&6ʀᴇᴄᴏɴᴄɪʟɪᴀᴛɪᴏɴ"
+  Lore:
+    - '&7Heals a certain amount of health on hit'
+#    - '&7Makes a mob smaller'
+  Skills:
+    - heal{a=5;cooldown=60} @self ~onAttack
+    - aura{bartimer=true;d=1200;cod=false;bartimercolor=WHITE;bartimerdisplay="&7Soul Drain Cooldown";cooldown=60} @self ~onAttack
+#    - cancelevent{sync=true} @self ~onAttackt
+
+ez_sword:
+  Id: NETHERITE_SWORD
+  CustomModelData: 1
+  Options:
+    Repairable: false
+    Unbreakable: true
+  Attributes:
+    MainHand:
+      Damage: 23
+      Armor: -20
+      AttackSpeed: -2 0
+  Display: "&6ᴛʀᴜᴛʜ"
+  Lore:
+    - '&7A blade crafted from Oboro'
+#    - '&7Makes a mob smaller'
+#  Skills:
+#    - heal{a=5;cooldown=60} @self ~onAttack
+#    - aura{bartimer=true;d=1200;cod=false;bartimercolor=WHITE;bartimerdisplay="&7Soul Drain Cooldown";cooldown=60} @self ~onAttack
+#    - cancelevent{sync=true} @self ~onAttackt

@@ -1,0 +1,154 @@
+skill_banjo:
+  Conditions:
+  - equipslot{slot=HAND} true
+  Skills:
+  - skill{skill=banjoA} @self
+  - skill{skill=banjoB} @self
+  - skill{skill=banjoC} @self
+  - skill{skill=banjoD} @self
+  - skill{skill=banjoE} @self
+  - skill{skill=banjoF} @self
+  - skill{skill=banjoG} @self
+  - skill{skill=banjoH} @self
+  - skill{skill=banjoI} @self
+  - skill{skill=banjoJ} @self
+  - skill{skill=banjoK} @self
+  - skill{skill=banjoL} @self
+  - skill{skill=banjoM} @self
+  - skill{skill=banjoN} @self
+  - skill{skill=banjoO} @self
+  - skill{skill=banjoP} @self
+  - skill{skill=banjoQ} @self
+  - skill{skill=banjoR} @self
+  - skill{skill=banjoS} @self
+  - skill{skill=banjoT} @self
+  - skill{skill=banjoU} @self
+  - skill{skill=banjoV} @self
+  - skill{skill=banjoW} @self
+  - skill{skill=banjoX} @self
+  - skill{skill=banjoY} @self
+banjoA:
+  Conditions:
+  - pitch{p=90to82.5} true
+  Skills:
+  - sound{s=minecraft:block.note_block.banjo;v=1;sc=PLAYERS;p=0.5} @self
+banjoB:
+  Conditions:
+  - pitch{p=82.4to75} true
+  Skills:
+  - sound{s=minecraft:block.note_block.banjo;v=1;sc=PLAYERS;p=0.529732} @self
+banjoC:
+  Conditions:
+  - pitch{p=74.9to67.5} true
+  Skills:
+  - sound{s=minecraft:block.note_block.banjo;v=1;sc=PLAYERS;p=0.561231} @self
+banjoD:
+  Conditions:
+  - pitch{p=67.4to60} true
+  Skills:
+  - sound{s=minecraft:block.note_block.banjo;v=1;sc=PLAYERS;p=0.594604} @self
+banjoE:
+  Conditions:
+  - pitch{p=59.9to52.5} true
+  Skills:
+  - sound{s=minecraft:block.note_block.banjo;v=1;sc=PLAYERS;p=0.629961} @self
+banjoF:
+  Conditions:
+  - pitch{p=52.4to45} true
+  Skills:
+  - sound{s=minecraft:block.note_block.banjo;v=1;sc=PLAYERS;p=0.667420} @self
+banjoG:
+  Conditions:
+  - pitch{p=44.9to37.5} true
+  Skills:
+  - sound{s=minecraft:block.note_block.banjo;v=1;sc=PLAYERS;p=0.707107} @self
+banjoH:
+  Conditions:
+  - pitch{p=37.4to30} true
+  Skills:
+  - sound{s=minecraft:block.note_block.banjo;v=1;sc=PLAYERS;p=0.749154} @self
+banjoI:
+  Conditions:
+  - pitch{p=29.9to22.5} true
+  Skills:
+  - sound{s=minecraft:block.note_block.banjo;v=1;sc=PLAYERS;p=0.793701} @self
+banjoJ:
+  Conditions:
+  - pitch{p=22.4to15} true
+  Skills:
+  - sound{s=minecraft:block.note_block.banjo;v=1;sc=PLAYERS;p=0.840896} @self
+banjoK:
+  Conditions:
+  - pitch{p=14.9to7.5} true
+  Skills:
+  - sound{s=minecraft:block.note_block.banjo;v=1;sc=PLAYERS;p=0.890899} @self
+banjoL:
+  Conditions:
+  - pitch{p=7.4to-0.0} true
+  Skills:
+  - sound{s=minecraft:block.note_block.banjo;v=1;sc=PLAYERS;p=0.943874} @self
+banjoM:
+  Conditions:
+  - pitch{p=-0.1to-7.5} true
+  Skills:
+  - sound{s=minecraft:block.note_block.banjo;v=1;sc=PLAYERS;p=1} @self
+banjoN:
+  Conditions:
+  - pitch{p=-7.6to-15} true
+  Skills:
+  - sound{s=minecraft:block.note_block.banjo;v=1;sc=PLAYERS;p=1.059463} @self
+banjoO:
+  Conditions:
+  - pitch{p=-15.1to-22.5} true
+  Skills:
+  - sound{s=minecraft:block.note_block.banjo;v=1;sc=PLAYERS;p=1.122462} @self
+banjoP:
+  Conditions:
+  - pitch{p=-22.6to-30} true
+  Skills:
+  - sound{s=minecraft:block.note_block.banjo;v=1;sc=PLAYERS;p=1.189207} @self
+banjoQ:
+  Conditions:
+  - pitch{p=-30.1to-37.5} true
+  Skills:
+  - sound{s=minecraft:block.note_block.banjo;v=1;sc=PLAYERS;p=1.259921} @self
+banjoR:
+  Conditions:
+  - pitch{p=-37.6to-45} true
+  Skills:
+  - sound{s=minecraft:block.note_block.banjo;v=1;sc=PLAYERS;p=1.334840} @self
+banjoS:
+ Conditions:
+ - pitch{p=-45.1to-52.5} true
+ Skills:
+ - sound{s=minecraft:block.note_block.banjo;v=1;sc=PLAYERS;p=1.414214} @self
+banjoT:
+  Conditions:
+  - pitch{p=-52.6to-60} true
+  Skills:
+  - sound{s=minecraft:block.note_block.banjo;v=1;sc=PLAYERS;p=1.498307} @self
+banjoU:
+  Conditions:
+  - pitch{p=-60.1to-67.5} true
+  Skills:
+  - sound{s=minecraft:block.note_block.banjo;v=1;sc=PLAYERS;p=1.587401} @self
+banjoV:
+  Conditions:
+  - pitch{p=-67.6to-75} true
+  Skills:
+  - sound{s=minecraft:block.note_block.banjo;v=1;sc=PLAYERS;p=1.681793} @self
+banjoW:
+  Conditions:
+  - pitch{p=-75.1to-82.5} true
+  Skills:
+  - sound{s=minecraft:block.note_block.banjo;v=1;sc=PLAYERS;p=1.781797} @self
+banjoX:
+  Conditions:
+  - pitch{p=-82.6to-89.9} true
+  Skills:
+  - sound{s=minecraft:block.note_block.banjo;v=1;sc=PLAYERS;p=1.887749} @self
+banjoY:
+  Conditions:
+  - pitch{p=-90} true
+  Skills:
+  - sound{s=minecraft:block.note_block.banjo;v=1;sc=PLAYERS;p=2} @self

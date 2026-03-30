@@ -1,0 +1,318 @@
+NULLS:
+  Skills:
+
+
+COWHOSTILE:
+  Cooldown: 10
+  Skills:
+  - damage{a=0} @MobsInRadius{r=30;t=S1COW}
+  - damage{a=0} @MobsInRadius{r=60;t=S1BUFFCOW}
+
+
+SHEEPHOSTILE:
+  Cooldown: 10
+  Skills:
+  - damage{a=0} @MobsInRadius{r=30;t=S1SHEEP}
+  - damage{a=0} @MobsInRadius{r=60;t=S1BUFFSHEEP}
+
+
+HORSEHOSTILE:
+  Cooldown: 10
+  Skills:
+  - damage{a=0} @MobsInRadius{r=30;t=S1HORSE}
+  - damage{a=0} @MobsInRadius{r=60;t=S1BUFFHORSE}
+
+
+CHICKENHOSTILE:
+  Skills:
+  - damage{a=0} @MobsInRadius{r=30;t=S1CHICKEN}
+
+
+
+DONKEYHOSTILE:
+  Skills:
+  - damage{a=0} @MobsInRadius{r=30;t=S1DONKEY}
+
+BUFFDEATHSPLOSION:
+  Skills:
+  - damage{a=30} @LivingEntitiesInRadius{r=5}
+  - throw{v=100} @LivingEntitiesInRadius{r=5}
+  - effect:particlesphere{particle=explosion_emitter;amount=200;radius=5} @self
+  - explosion @self
+
+
+
+
+BUFFDUNK:
+  Conditions:
+  - targetnotwithin{d=30} true
+  - outside{} true
+  Skills:
+  - look @target
+  - state{mid=buff_base_model;s=attack2} @self
+
+BUFFDUNKLEAP:
+  Skills:
+#  - leap{velocity=500} @Forward{f=5;y=20;sideOffset=0.0}
+#  - speak{m=ligma} @PIR
+  - jump{v=5} @self
+  - explosion @self
+
+
+BUFFDUNKSLAM:
+  Skills:
+  - leap{v=900} @target
+  - Aura{auraName=BUFFDUNKAURA;oT=BUFFDUNKHB;duration=50;ms=1;i=1} @modelpart{p=rightarmb}
+  - Aura{auraName=BUFFDUNKLANDAURA;oT=BUFFDUNKLAND;duration=50;ms=1;i=5} @self
+
+
+BUFFDUNKHB:
+  Conditions:
+  - onground{} false
+  Skills:
+  - damage{a=20} @LivingEntitiesInRadius{r=2}
+  - throw{v=20} @LivingEntitiesInRadius{r=2}
+  - explosion @modelpart{p=rightarmb}
+  - leap{v=9000} @target
+  - skill{s=WALLBREAK} @LivingEntitiesInRadius{r=3}
+
+
+BUFFDUNKLAND:
+  Conditions:
+  - onground{} true
+  Skills:
+  - CancelEvent
+  - state{mid=knight;s=slam} @self
+  - damage{a=60;preventimmunity=true} @PIR{r=5}
+  - throw{v=20} @LivingEntitiesInRadius{r=5}
+  - Aura{auraName=WALLBREAKAURA;oT=WALLBREAK_oT;duration=10;ms=1;i=5} @LivingEntitiesInRadius{r=5}
+  - Aura{auraName=WALLBREAKAURA;oT=WALLBREAK_oT;duration=10;ms=1;i=5} @self
+  - delay 1
+  - auraremove{aura=BUFFDUNKAURA;stacks=1} @self
+  - auraremove{aura=BUFFDUNKLANDAURA;stacks=1} @self
+
+
+STOMPPUNCHO:
+  Conditions:
+#  - targetnotwithin{d=3} true
+  - targetwithin{d=7}
+
+  Skills:
+
+  - state{mid=buff_base_model;s=otherattack} @self
+  - stun{d=60;f=true} @self
+
+BUFFSTOMP:
+  TargetConditions:
+#  - onground{} true
+#  - targetinlineofsight{} true
+  - altitude{h=0-0.1} true
+
+  Skills:
+#  - explosion @modelpart{p=rightlegb}
+  - throw{velocityY=10} @LivingInCone{a=45.0;r=7.0;rot=0.0}
+  - potion{type=SLOW_FALLING;duration=20;level=100} @LivingInCone{a=45.0;r=7.0;rot=0.0}
+  - damage{a=5} @LivingInCone{a=45.0;r=7.0;rot=0.0}
+  - effect:particleline{p=block_crack;m=DIRT;amount=100;speed=0.05;hS=0.3;vS=0.1} @Forward{f=7;y=0.0;sideOffset=0}
+  - effect:particleline{p=block_crack;m=DIRT;amount=100;speed=0.05;hS=0.1;vS=0.1} @Forward{f=7;y=0.0;sideOffset=2.0}
+  - effect:particleline{p=block_crack;m=DIRT;amount=100;speed=0.05;hS=0.1;vS=0.1} @Forward{f=7;y=0.0;sideOffset=-2.0}
+  - delay 3
+  - pull{v=6;to=true} @LivingInCone{a=45.0;r=7.0;rot=0.0}
+#  - effect:particleline{p=block_crack;m=DIRT;amount=100;speed=0.05;hS=0.1;vS=0.1} @Cone{angle=90;points=100;range=16;rotation=0;yoffset=-2}
+
+
+BUFFPONCH:
+  TargetConditions:
+#  - altitude{h=2-4} true
+  Skills:
+  - totem{md=2;c=10;oH=BUFFPONCH_oH;hnp=true;hp=true;hR=2;vR=2;i=1} @modelpart{p=leftarmb}
+  - Aura{auraName=WALLBREAKAURA;oT=WALLBREAK_oT;duration=10;ms=1;i=5} @self
+
+BUFFPONCH_oH:
+  Skills:
+  - damage{a=40}
+  - potion{type=SLOW_FALLING;duration=0;level=100}
+  - delay 1
+  - throw{v=500;velocityY=-400}
+  - Aura{auraName=WALLBREAKAURA;oT=WALLBREAK_oT;duration=10;ms=1;i=5}
+
+
+BUFFUPPERCUT:
+  Conditions:
+  - targetwithin{d=7}
+  Skills:
+  - state{mid=buff_base_model;s=uppercut} @self
+  - leap{v=300} @target
+  - look @target
+
+
+BUFFUPPERCUTHB:
+  Skills:
+  - Aura{auraName=BUFFUPPERCUT;oT=BUFFUPPERCUT_oT;duration=10;ms=1;i=1} @modelpart{p=leftarmb}
+  - explosion
+  - look @target
+
+
+
+BUFFUPPERCUT_oT:
+  Skills:
+  - damage{a=30} @LivingEntitiesInRadius{r=3}
+  - throw{v=20;velocityY=20} @LivingEntitiesInRadius{r=3}
+  - explosion @modelpart{p=leftarmb}
+
+###############
+
+GOLEMLEAP:
+  Conditions:
+  - targetnotwithin{d=10} true
+  - inCombat true
+  Skills:
+  - look @target
+  - state{mid=stone_golem;s=leap} @self
+
+GOLEMLEAPLEAP:
+  Skills:
+  - leap{v=500} @target
+  - jump{v=2} @self
+
+GOLEMLEAPHB:
+  Skills:
+  - Aura{auraName=GOLEMLEAP;oT=GOLEMLEAP_oT;duration=10;ms=1;i=1} @self
+#  - explosion
+  - look @target
+
+
+GOLEMLEAP_oT:
+  Conditions:
+  - onground{} false
+  Skills:
+  - damage{a=30} @LivingEntitiesInRadius{r=10}
+  - throw{v=20;velocityY=20} @LivingEntitiesInRadius{r=10}
+  - explosion @self
+  - potion{type=SLOW;duration=100;level=400}
+  - skill{s=WALLBREAK} @LivingEntitiesInRadius{r=3}
+  - Aura{auraName=WALLBREAKAURA;oT=WALLBREAK_oT;duration=10;ms=1;i=5}
+  - leap{v=500} @target
+
+
+
+GOLEMBODYSLAM:
+  Conditions:
+  - targetwithin{d=7}
+  Skills:
+  - stun{d=40;f=true} @self
+  - state{mid=stone_golem;s=bodyslam} @self
+
+
+GOLEMBODYSLAMHB:
+  Skills:
+  - totem{md=2;c=10;oH=GOLEMBODYSLAM_oT;hnp=true;hp=true;hR=3;vR=3;i=1} @modelpart{p=leftarma}
+  - totem{md=2;c=10;oH=GOLEMBODYSLAM_oT;hnp=true;hp=true;hR=3;vR=3;i=1} @modelpart{p=leftarmb}
+#  - Aura{auraName=GOLEMBDSLAM;oT=GOLEMBODYSLAM_oT;duration=100;ms=1;i=1} @modelpart{p=rightleg}
+  - look @target
+
+GOLEMBODYSLAM_oT:
+  Skills:
+  - damage{a=30}
+  - throw{v=20;velocityY=20} 
+  - explosion
+  - skill{s=WALLBREAK}
+  - Aura{auraName=WALLBREAKAURA;oT=WALLBREAK_oT;duration=10;ms=1;i=5}
+
+GOLEMPIMPSLAP:
+  Conditions:
+  - targetwithin{d=4}
+  Skills:
+  - state{mid=stone_golem;s=pimpslap} @self
+
+GOLEMPIMPSLAPHB:
+  TargetConditions:
+#  - altitude{h=2-4} true
+  Skills:
+  - totem{md=2;c=10;oH=GOLEMPIMPSLAP_oH;hnp=true;hp=true;hR=2;vR=2;i=1} @modelpart{p=leftarmb}
+
+GOLEMPIMPSLAP_oH:
+  Conditions:
+  Skills:
+  - damage{a=40}
+  - throw{v=500;velocityY=100}
+  - skill{s=WALLBREAK}
+  - Aura{auraName=WALLBREAKAURA;oT=WALLBREAK_oT;duration=10;ms=1;i=5}
+
+GOLEMSHOCKWAVE:
+  Skills:
+  - stun{d=40;f=true} @self
+  - state{mid=stone_golem;s=shockwave} @self
+
+GOLEMSHOCKWAVEHB:
+  Skills:
+  - totem{md=2;c=10;oH=BUFFPONCH_oH;hnp=true;hp=true;hR=2;vR=2;i=1} @modelpart{p=leftarmb}
+
+GOLEMSHOCKWAVE_oH:
+  Skills:
+  - damage{a=40;}
+  - throw{v=500;velocityY=-300}
+  - Aura{auraName=WALLBREAKAURA;oT=WALLBREAK_oT;duration=10;ms=1;i=5}
+
+
+GOLEMSHOCKWAVESWEET:
+  Skills:
+  - damage{a=40} @LivingInCone{a=15.0;r=15.0;rot=0.0}
+  - throw{v=50;velocityY=-30} @LivingInCone{a=15.0;r=15.0;rot=0.0}
+
+GOLEMSHOCKWAVESOUR:
+  Skills:
+  - damage{a=10} @LivingInCone{a=45.0;r=15.0;rot=0.0}
+  - throw{v=500;velocityY=100} @LivingInCone{a=45.0;r=15.0;rot=0.0}
+
+
+
+GOLEMEXPLOSIVEPUNCH:
+  Conditions:
+  - targetwithin{d=7}
+  Skills:
+  - state{mid=stone_golem;s=explosivepunch} @self
+
+GOLEMEXPLOSIVEPUNCHHB:
+  Skills:
+  - totem{md=2;c=10;oH=GOLEMEXPLOSIVEPUNCH_oH;hnp=true;hp=true;hR=2;vR=2;i=1} @modelpart{p=leftarmb}
+
+GOLEMEXPLOSIVEPUNCH_oH:
+  Skills:
+  - damage{a=40}
+  - throw{v=10;velocityY=10}
+  - skill{s=WALLBREAK} 
+  - Aura{auraName=WALLBREAKAURA;oT=WALLBREAK_oT;duration=10;ms=1;i=5}
+
+
+GOLEMEXPLOSIVEPUNCHSLAM:
+  Skills:
+  - totem{md=2;c=10;oH=GOLEMEXPLOSIVEPUNCHSLAM_oH;hnp=true;hp=true;hR=2;vR=2;i=1} @modelpart{p=leftarmb}
+
+
+GOLEMEXPLOSIVEPUNCHSLAM_oH:
+  Skills:
+  - damage{a=60}
+  - throw{v=500}
+  - skill{s=WALLBREAK}
+  - Aura{auraName=WALLBREAKAURA;oT=WALLBREAK_oT;duration=10;ms=1;i=5}
+
+
+WALLBREAK:
+  Skills:
+  - signal{s=WALLBREAK}
+
+WALLBREAKAURA:
+  Skills:
+  - Aura{auraName=WALLBREAKAURA;oT=WALLBREAK_oT;duration=10;ms=1;i=5}
+
+WALLBREAK_oT:
+  Skills:
+  - skill{s=WALLBREAK} @LivingEntitiesInRadius{r=3}
+
+
+BONFIREHEAL:
+  Cooldown: 60
+  Skills:
+  - healpercent{m=1} @self
+  - feed{amount=10} @self

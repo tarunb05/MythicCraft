@@ -1,0 +1,301 @@
+
+#  ============================== warden knight 
+
+waveKnightAttack:
+  Cooldown: 3
+  Conditions:
+  - offgcd
+  TargetConditions:
+  - distance{d=0to5} true
+  Skills:
+  - gcd{ticks=45} @self
+  - state{s=attack} @self
+  - setspeed{s=0.001} @self
+  - delay 12
+  - setspeed{s=3} @self
+  - delay 2
+  - sound{s=entity.player.attack.sweep;v=1.3;p=1.4} @self
+  - effect:sound{s=item.trident.throw;v=1.2;p=1.2} @self
+  - delay 2
+  - skill{s=waveKnightAttack1} @forward{a=3}
+  - setAI{ai=false} @self
+  - delay 24
+  - setAI{ai=true} @self
+  - setspeed{s=1.35} @self
+
+  
+waveKnightAttack1:
+  Skills:
+  - effect:particles{particle=reddust;color=#2f918d;amount=10;hs=0.7;vs=0.6;y=1.4;size=1} 
+  - totem{ch=1;onStart=waveKnightAttack1-2;int=1;hR=3;md=1} 
+  
+waveKnightAttack1-2:
+  Skills: 
+  - shieldbreak{duration=40} @eno{r=3}
+  - basedamage{m=1;pk=true;pi=true} @eno{r=3}
+  - throw{velocity=4;velocityY=0.4} @pir{r=3}
+  
+mf_warden_knight_heavy_slash:
+  Cooldown: 18
+  Conditions:
+  - offgcd
+  TargetConditions:
+  - distance{d=4to15} true
+  Skills:
+  - gcd{ticks=70} @self
+  - state{s=heavy_slash} @self
+  - setspeed{s=0.001} @self
+  - delay 15
+  - setspeed{s=2.7} @self
+  - effect:sound{s=item.trident.throw;v=1.5;p=1.1;delay=5} @self
+  - delay 11
+  - setspeed{s=4} @self
+  - delay 3
+  - skill{s=waveKnightHeavySlash1} @forward{a=4.5}
+  - effect:sound{s=entity.generic.explode;v=1.7;p=2} @self
+  - LockModel{l=true} @self
+  - setAI{ai=false} @self
+  - delay 41
+  - LockModel{l=false} @self
+  - setAI{ai=true} @self
+  - setspeed{s=1.35} @self
+
+  
+waveKnightHeavySlash1:
+  Skills:
+  - effect:particles{particle=reddust;color=#2f918d;amount=10;hs=0.7;vs=0.6;y=1.4;size=1} 
+  - totem{ch=1;onStart=waveKnightHeavySlash1-2;int=1;hR=3;md=1} 
+  
+waveKnightHeavySlash1-2:
+  Skills:
+  - shieldbreak{duration=100}
+  - basedamage{m=2;pk=true;pi=true} @eno{r=4.5}
+  - throw{velocity=14;velocityY=9.4} @pir{r=4.5} 
+  - summon{type=toro_deep_creature_debris_small;amount=1;radius=0} @target
+  
+#  ============================== warden archer 
+
+mf_warden_archer_attack:
+  Cooldown: 2.5
+  Conditions:
+  - offgcd
+  TargetConditions:
+  - distance{d=0to30} true
+  Skills:
+  - gcd{ticks=85} @self
+  - state{s=attack} @self
+  - setspeed{s=0.001} @self
+  - delay 39
+  - effect:sound{s=block.sculk.spread;v=1.2;p=2} @self
+  - effect:sound{s=entity.skeleton.shoot;v=2;p=0.8} @self
+  - projectile{bulletType=MOB;mob=mf_warden_archer_arrow;onTick=mf_warden_archer_attack-2;onHit=mf_warden_archer_attack-1;v=30;i=1;syo=1.5;hnp=false;sB=true} @target
+  - delay 40
+  - setAI{ai=true} @self
+  - setspeed{s=1.17} @self
+  
+  
+mf_warden_archer_attack-1:
+  Skills:
+  - shieldbreak{duration=90}
+  - basedamage{m=1;pk=false;pi=true}
+
+mf_warden_archer_attack-2:
+  Skills:
+  - effect:particles{particle=scrape;amount=1;hs=0.3;vs=0.3;delay=1} @origin
+  
+mf_warden_archer_kick:
+  Cooldown: 1
+  Conditions:
+  - offgcd
+  TargetConditions:
+  - distance{d=0to4} true
+  Skills:
+  - gcd{ticks=40} @self
+  - state{s=kick} @self
+  - setspeed{s=0.001} @self
+  - delay 18
+  - setspeed{s=3} @self
+  - effect:sound{s=item.trident.throw;v=1.2;p=1} @self
+  - lunge{velocity=1.4} @target
+  - delay 2
+  - effect:sound{s=entity.zombie.attack_wooden_door;v=1;p=1.2} @self
+  - skill{s=mf_warden_archer_kick-1} @forward{a=1.5}
+  - setAI{ai=false} @self
+  - delay 24
+  - setAI{ai=true} @self
+  - setspeed{s=1.17} @self
+  
+mf_warden_archer_kick-1:
+  Skills:
+  - effect:particles{particle=cloud;amount=10;hs=0.7;vs=0.6;y=1.2;size=1} 
+  - totem{ch=1;onStart=mf_warden_archer_kick-1-2;int=1;hR=3;md=1} 
+  
+mf_warden_archer_kick-1-2:
+  Skills:
+  - shieldbreak{duration=60} @eno{r=3.5} 
+  - basedamage{m=0.8;pk=false;pi=true} @eno{r=3.5} 
+  - throw{velocity=24;velocityY=1.4} @pir{r=3.5} 
+
+#  ============================== warden tank
+
+
+mf_warden_tank_attack:
+  Cooldown: 3
+  Conditions:
+  - offgcd
+  TargetConditions:
+  - distance{d=0to4} true
+  Skills:
+  - gcd{ticks=45} @self
+  - state{s=attack} @self
+  - setspeed{s=0.001} @self
+  - delay 12
+  - setspeed{s=3} @self
+  - delay 3
+  - sound{s=entity.warden.attack_impact;v=1.3;p=1.4} @self
+  - effect:sound{s=entity.zombie.attack_iron_door;v=0.7;p=1.5} @self
+  - delay 1
+  - skill{s=mf_warden_tank_attack-1} @forward{a=3}
+  - setAI{ai=false} @self
+  - delay 14
+  - setAI{ai=true} @self
+  - setspeed{s=1.25} @self
+  
+mf_warden_tank_attack-1:
+  Skills:
+  - effect:particles{particle=reddust;color=#2f918d;amount=10;hs=0.7;vs=0.6;y=1.4;size=1} 
+  - totem{ch=1;onStart=mf_warden_tank_attack-1-2;int=1;hR=3;md=1} 
+  
+mf_warden_tank_attack-1-2:
+  Skills:
+  - shieldbreak{duration=50} @eno{r=3} 
+  - basedamage{m=1;pk=true;pi=true} @eno{r=3} 
+  - throw{velocity=3;velocityY=5.9} @pir{r=3} 
+  
+mf_warden_tank_pillar:
+  Cooldown: 10
+  Conditions:
+  - offgcd
+  TargetConditions:
+  - distance{d=0to10} true
+  Skills:
+  - gcd{ticks=55} @self
+  - state{s=pillar} @self
+  - setspeed{s=0.001} @self
+  - delay 22
+  - effect:sound{s=entity.warden.agitated;v=1.1;p=1.2} @self
+  - summon{t=mf_warden_tank_pillar} @selflocation{forwardoffset=-5}
+  - skill{s=mf_warden_tank_pillar-1} @selflocation{forwardoffset=-5}
+  - setAI{ai=false} @self
+  - delay 28
+  - setAI{ai=true} @self
+  - setspeed{s=1.25} @self
+
+mf_warden_tank_pillar-1:
+  Skills:
+  - effect:particles{particle=reddust;color=#2f918d;amount=20;hs=4.7;vs=0.6;y=1.4;size=1} 
+  - totem{ch=1;onStart=mf_warden_tank_pillar-1-2;int=1;hR=3;md=1} 
+  
+mf_warden_tank_pillar-1-2:
+  Skills:
+  - shieldbreak{duration=100} @eno{r=3} 
+  - basedamage{m=1.2;pk=true;pi=true} @eno{r=4} 
+  - stun{d=50;f=true} @eno{r=4} 
+  
+  
+
+#  ============================== warden mage & tentacle
+
+
+
+mf_warden_mage_attack:
+  Cooldown: 3
+  Conditions:
+  - offgcd
+  TargetConditions:
+  - distance{d=0to30} true
+  Skills:
+  - gcd{ticks=45} @self
+  - state{s=attack} @self
+  - setspeed{s=0.001} @self
+  - delay 30 
+  - sound{s=item.firecharge.use;p=1.2;v=2} @self
+  - sound{s=entity.evoker.cast_spell;p=1.5;v=3} @self
+  - projectile{ot=mf_warden_mage_attack-1;oh=mf_warden_mage_attack-2;mr=40;i=1;v=18;hnp=false;sfo=0.5;syo=1.5} @target
+  - setAI{ai=false} @self
+  - delay 30
+  - setAI{ai=true} @self
+  - setspeed{s=1.17} @self
+  
+mf_warden_mage_attack-1:
+  Skills:
+  - effect:particles{particle=sonic_boom;amount=1;y=0.5} @origin
+
+mf_warden_mage_attack-2:
+  Skills:
+  - shieldbreak{duration=10} @eno{r=3} 
+  - damage{a=2;ia=true;pk=true;pi=true;ir=true;ie=true}
+  - throw{velocity=8;velocityY=0.5} @pno{r=3} 
+  - effect:sound{s=entity.generic.explode;v=1;p=1} @origin
+  - effect:particles{particle=reddust;color=#5af6f7;amount=44;vS=1.5;hS=1.5} @origin
+  
+mf_warden_mage_tentacle:
+  Cooldown: 1
+  Conditions:
+  - offgcd
+  TargetConditions:
+  - distance{d=0to9} true
+  Skills:
+  - gcd{ticks=45} @self
+  - state{s=tentacle} @self
+  - setspeed{s=0.001} @self
+  - sound{s=entity.warden.tendril_clicks;p=1.3;v=2.5;delay=30} @self
+  - delay 47
+  - setAI{ai=false} @self
+  - summon{t=mf_warden_tentacle} @target
+  - sound{s=entity.warden.heartbeat;p=1.1;v=2} @self
+  - delay 26
+  - setAI{ai=true} @self
+  - setspeed{s=1.17} @self
+  
+  #   tentacle
+  
+mf_warden_tentacle_spawn:
+  Skills:
+  - sound{s=entity.zombie.attack_wooden_door;p=0.8;v=1.4} @self
+  - gcd{ticks=60} @self
+  - delay 10
+  - shieldbreak{duration=10} @eno{r=3} 
+  - damage{a=3;ia=true;pk=true;pi=true;ir=true;is=true;ie=true} @PIR{r=3} 
+  - throw{velocity=2;velocityY=6.4} @pir{r=3} 
+  - delay 40
+  
+mf_warden_tentacle_attack:
+  Cooldown: 3
+  Conditions:
+  - offgcd
+  TargetConditions:
+  - distance{d=0to8} true
+  Skills:
+  - gcd{ticks=45} @self
+  - state{s=attack} @self
+  - delay 23
+  - sound{s=entity.slime.jump;p=0.7;v=2.5} @self
+  - sound{s=entity.zombie.attack_wooden_door;p=0.8;v=1} @self
+  - skill{s=mf_warden_tentacle_attack-1} @forward{a=2.5}
+  - setAI{ai=false} @self
+  - delay 37
+  - setAI{ai=true} @self
+
+  
+mf_warden_tentacle_attack-1:
+  Skills:
+  - effect:particles{particle=reddust;color=#2f918d;amount=10;hs=0.7;vs=0.6;y=1.4;size=1} 
+  - totem{ch=1;onStart=mf_warden_tentacle_attack-1-2;int=1;hR=3;md=1} 
+  
+mf_warden_tentacle_attack-1-2:
+  Skills: 
+  - shieldbreak{duration=10} @eno{r=3} 
+  - basedamage{m=1;ia=true;pk=true;pi=true;ir=true;ie=true} @eno{r=3} 
+  - throw{velocity=7;velocityY=0.4} @pir{r=3} 
+  

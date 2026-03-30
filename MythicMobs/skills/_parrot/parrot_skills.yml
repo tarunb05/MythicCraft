@@ -1,0 +1,27 @@
+PenguBall:
+  Conditions:
+    - playernotwithin{d=10} true
+  Cooldown:
+  Skills:
+      - projectile{onTick=PenguTick;onHit=PenguHit;onEnd=PenguEnd;v=20;i=1} @target
+PenguTick:
+  Conditions:
+  Cooldown:
+  Skills:
+    - effect:particles{p=reddust;amount=20;speed=1;hS=0.2;vS=0.2} @origin
+PenguHit:
+  Conditions:
+  Cooldown:
+  Skills:
+    - explosion{yeild=4}
+    - damage{a=2}
+PenguEnd:
+  Conditions:
+  Cooldown:
+  Skills:
+    - effect: particles{particle=LargeExplosion;amount=10;hS=2;vS=2} @origin
+ROB:
+  Skills:
+  - currencygive{amount=500}
+  - message{m="<yellow><bold>RICH</yellow><bold> Goblin</bold> >&6 Oh no my money!"}
+  - message{m="<green>+500$</green>"}

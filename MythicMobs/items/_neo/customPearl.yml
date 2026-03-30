@@ -1,0 +1,8 @@
+CustomPearl:
+  Id: ENDER_PEARL
+  Display: '&6Custom Pearl'
+  Lore:
+    - '&7 Deals 6 true damage'
+  Skills:
+    - skill{s=CustomPearlSkill} @self ~onUse
+

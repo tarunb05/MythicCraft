@@ -1,0 +1,5 @@
+RewardsInfo:
+  ==: net.playavalon.mythicdungeons.dungeons.rewards.PlayerLootData
+  Player: frames_tv
+  UUID: 9bbd11dd-e1fe-3e01-be33-e2d84bbc29bf
+  Loot: []

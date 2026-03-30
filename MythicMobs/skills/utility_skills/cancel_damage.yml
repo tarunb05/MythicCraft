@@ -1,0 +1,22 @@
+15_damage:
+  Conditions:
+  - damageamount{amount=>30} true
+  Skills:
+  - CancelEvent
+  - message{m="&cThis weapon is ineffective!"} @trigger
+
+
+axe_damage:
+  TriggerConditions:
+  - holding{m=WOODEN_AXE} castInstead damage_pass
+  - holding{m=STONE_AXE} castInstead damage_pass
+  - holding{m=IRON_AXE} castInstead damage_pass
+  - holding{m=GOLD_AXE} castInstead damage_pass
+  - holding{m=DIAMOND_AXE} castInstead damage_pass
+  - holding{m=NETHERITE_AXE} castInstead damage_pass
+  Skills:
+  - CancelEvent
+  - message{m="&cThis weapon is ineffective!"} @trigger
+
+damage_pass:
+  Skills:
